@@ -46,6 +46,8 @@ export type ErrorClassification = {
   nextStep: string;
 };
 
+const RETRYABLE_CATEGORIES = new Set<ErrorCategory>(["rate_limit", "server", "network", "timeout"]);
+
 const CATEGORY_NEXT_STEP: Record<ErrorCategory, string> = {
   auth: "Set a valid KIE_API_KEY and restart the MCP server. Retrying will not help.",
   input: "Fix the reported field and submit again. Retrying the same input will fail the same way.",
@@ -59,14 +61,82 @@ const CATEGORY_NEXT_STEP: Record<ErrorCategory, string> = {
 };
 
 /**
+ * Typed error with an explicit category and optional retryability/nextStep overrides.
+ * Used for validation, cancellation, deadlines, and ambiguous billable submissions so
+ * classification does not depend on brittle message matching.
+ */
+export class KieError extends Error {
+  readonly category: ErrorCategory;
+  readonly retryable: boolean;
+  readonly nextStep: string;
+
+  constructor(
+    message: string,
+    options: {
+      category: ErrorCategory;
+      retryable?: boolean;
+      nextStep?: string;
+      cause?: unknown;
+    }
+  ) {
+    super(message, options.cause !== undefined ? { cause: options.cause } : undefined);
+    this.name = "KieError";
+    this.category = options.category;
+    this.retryable = options.retryable ?? RETRYABLE_CATEGORIES.has(options.category);
+    this.nextStep = options.nextStep ?? CATEGORY_NEXT_STEP[options.category];
+  }
+}
+
+function errorCodesOf(error: Error): string[] {
+  const codes: string[] = [];
+  const direct = (error as { code?: unknown }).code;
+  if (typeof direct === "string" && direct.length > 0) codes.push(direct);
+  const cause = (error as { cause?: unknown }).cause;
+  if (cause && typeof cause === "object" && "code" in cause) {
+    const nested = (cause as { code?: unknown }).code;
+    if (typeof nested === "string" && nested.length > 0) codes.push(nested);
+  }
+  return codes;
+}
+
+function isTimeoutError(error: Error): boolean {
+  if (error.name === "TimeoutError" || error.name === "BodyTimeoutError" || error.name === "HeadersTimeoutError") {
+    return true;
+  }
+  if (/timed out|body timeout|headers timeout|connect timeout|deadline|exceeded the remaining/i.test(error.message)) {
+    return true;
+  }
+  return errorCodesOf(error).some((code) => /^UND_ERR_.*TIMEOUT$/.test(code) || code === "ETIMEDOUT");
+}
+
+function isNetworkError(error: Error): boolean {
+  if (error.name === "SocketError") return true;
+  if (/fetch failed|other side closed|premature close|socket hang up|terminated|ECONN|ENOTFOUND|EAI_AGAIN|EPIPE|socket|UND_ERR/i.test(error.message)) {
+    return true;
+  }
+  return errorCodesOf(error).some((code) =>
+    /^(ECONN|ENOTFOUND|EAI_AGAIN|EPIPE|EHOSTUNREACH|ENETUNREACH|ERR_STREAM_PREMATURE_CLOSE|UND_ERR_SOCKET|UND_ERR_CONNECT)/.test(
+      code
+    )
+  );
+}
+
+/**
  * Map an error onto a stable, machine-readable shape. Automated callers branch on `category`
  * and `retryable` instead of pattern-matching message strings.
  */
 export function classifyError(error: unknown): ErrorClassification {
+  if (error instanceof KieError) {
+    return {
+      category: error.category,
+      retryable: error.retryable,
+      nextStep: error.nextStep
+    };
+  }
   const category = categoryOf(error);
   return {
     category,
-    retryable: ["rate_limit", "server", "network", "timeout"].includes(category),
+    retryable: RETRYABLE_CATEGORIES.has(category),
     nextStep: CATEGORY_NEXT_STEP[category]
   };
 }
@@ -80,7 +150,7 @@ function categoryOf(error: unknown): ErrorCategory {
     if (codes.includes(402)) return "credits";
     if (codes.includes(429)) return "rate_limit";
     if (codes.includes(408) || codes.includes(504)) return "timeout";
-    if (codes.some((value) => value >= 500)) return "server";
+    if (codes.includes(455) || codes.some((value) => value >= 500)) return "server";
     if (codes.some((value) => value >= 400)) {
       return /credit|balance|insufficient|quota/i.test(error.message) ? "credits" : "input";
     }
@@ -88,12 +158,10 @@ function categoryOf(error: unknown): ErrorCategory {
   }
 
   if (error instanceof Error) {
-    if (error.name === "AbortError" || /cancelled the request/i.test(error.message)) return "cancelled";
-    if (/timed out|deadline|exceeded the remaining/i.test(error.message)) return "timeout";
-    if (error.name === "TimeoutError") return "timeout";
-    if (error.name === "TypeError" || /fetch failed|ECONN|ENOTFOUND|EAI_AGAIN|socket/i.test(error.message)) {
-      return "network";
-    }
+    if (error.name === "AbortError" || /cancelled/i.test(error.message)) return "cancelled";
+    if (isTimeoutError(error)) return "timeout";
+    if (isNetworkError(error)) return "network";
+    if (error instanceof TypeError) return "unknown";
     // Locally raised validation errors carry the field name in the message.
     if (/requires?d?|must be|does not accept|not support|invalid|at most|at least|mutually exclusive/i.test(error.message)) {
       return "input";

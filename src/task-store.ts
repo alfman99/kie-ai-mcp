@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { KieError } from "./errors.js";
 
 /**
  * Deterministic JSON with sorted keys, so `{a:1,b:2}` and `{b:2,a:1}` hash identically.
@@ -75,6 +76,40 @@ class TtlMap<T> {
 
 export type SubmissionRecord = { taskId?: string; payload: unknown };
 
+type InFlightSubmission = {
+  promise: Promise<SubmissionRecord>;
+  controller: AbortController;
+  activeWaiters: number;
+  settled: boolean;
+};
+
+function awaitWithSignal<T>(promise: Promise<T>, signal: AbortSignal | undefined, onCallerAbort: () => void): Promise<T> {
+  if (!signal) return promise;
+  if (signal.aborted) {
+    onCallerAbort();
+    return Promise.reject(
+      new KieError("Request cancelled while waiting for deduplicated KIE submission.", { category: "cancelled" })
+    );
+  }
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = () => {
+      onCallerAbort();
+      reject(new KieError("Request cancelled while waiting for deduplicated KIE submission.", { category: "cancelled" }));
+    };
+    signal.addEventListener("abort", onAbort, { once: true });
+    promise.then(
+      (value) => {
+        signal.removeEventListener("abort", onAbort);
+        resolve(value);
+      },
+      (error) => {
+        signal.removeEventListener("abort", onAbort);
+        reject(error);
+      }
+    );
+  });
+}
+
 /**
  * Shared per-server memory for two things automated callers need:
  *
@@ -88,7 +123,7 @@ export type SubmissionRecord = { taskId?: string; payload: unknown };
 export class TaskStore {
   private readonly submissions: TtlMap<SubmissionRecord>;
   private readonly results: TtlMap<unknown>;
-  private readonly inFlight = new Map<string, Promise<SubmissionRecord>>();
+  private readonly inFlight = new Map<string, InFlightSubmission>();
 
   constructor(args: {
     submissionTtlMs: number;
@@ -102,13 +137,27 @@ export class TaskStore {
   /**
    * Run `submit` unless an identical submission is already known or in flight.
    * Returns the record plus whether it came from a previous call.
+   *
+   * When multiple callers share one in-flight submission, cancelling one caller rejects only that
+   * caller; the underlying request is aborted only if every waiting caller cancels.
    */
   async submitOnce(
     fingerprint: string | undefined,
-    submit: () => Promise<SubmissionRecord>
+    submit: (sharedSignal: AbortSignal) => Promise<SubmissionRecord>,
+    signal?: AbortSignal
   ): Promise<SubmissionRecord & { deduplicated: boolean }> {
+    if (signal?.aborted) {
+      throw new KieError("Request cancelled before submitting KIE task.", { category: "cancelled" });
+    }
     if (!fingerprint) {
-      return { ...(await submit()), deduplicated: false };
+      const controller = new AbortController();
+      const onAbort = () => controller.abort(signal?.reason);
+      signal?.addEventListener("abort", onAbort, { once: true });
+      try {
+        return { ...(await submit(controller.signal)), deduplicated: false };
+      } finally {
+        signal?.removeEventListener("abort", onAbort);
+      }
     }
 
     const remembered = this.submissions.get(fingerprint);
@@ -116,12 +165,37 @@ export class TaskStore {
       return { ...remembered, deduplicated: true };
     }
 
-    const pending = this.inFlight.get(fingerprint);
-    if (pending) {
-      return { ...(await pending), deduplicated: true };
+    const existing = this.inFlight.get(fingerprint);
+    if (existing && !existing.controller.signal.aborted) {
+      existing.activeWaiters += 1;
+      let released = false;
+      const releaseWaiter = () => {
+        if (released) return;
+        released = true;
+        existing.activeWaiters -= 1;
+        if (!existing.settled && existing.activeWaiters <= 0) {
+          if (this.inFlight.get(fingerprint) === existing) {
+            this.inFlight.delete(fingerprint);
+          }
+          existing.controller.abort();
+        }
+      };
+      try {
+        const result = await awaitWithSignal(existing.promise, signal, releaseWaiter);
+        return { ...result, deduplicated: true };
+      } finally {
+        releaseWaiter();
+      }
     }
 
-    const started = submit()
+    const controller = new AbortController();
+    const entry: InFlightSubmission = {
+      controller,
+      activeWaiters: 1,
+      settled: false,
+      promise: Promise.resolve({ payload: undefined })
+    };
+    entry.promise = submit(controller.signal)
       .then((record) => {
         // Only a submission that produced a task ID is worth replaying; a failed call should
         // be retryable rather than permanently cached as a failure.
@@ -131,10 +205,33 @@ export class TaskStore {
         return record;
       })
       .finally(() => {
-        this.inFlight.delete(fingerprint);
+        entry.settled = true;
+        if (this.inFlight.get(fingerprint) === entry) {
+          this.inFlight.delete(fingerprint);
+        }
       });
-    this.inFlight.set(fingerprint, started);
-    return { ...(await started), deduplicated: false };
+    // Prevent an unhandled rejection if every caller disconnects before the shared promise rejects.
+    entry.promise.catch(() => undefined);
+    this.inFlight.set(fingerprint, entry);
+
+    let released = false;
+    const releaseWaiter = () => {
+      if (released) return;
+      released = true;
+      entry.activeWaiters -= 1;
+      if (!entry.settled && entry.activeWaiters <= 0) {
+        if (this.inFlight.get(fingerprint) === entry) {
+          this.inFlight.delete(fingerprint);
+        }
+        entry.controller.abort();
+      }
+    };
+    try {
+      const result = await awaitWithSignal(entry.promise, signal, releaseWaiter);
+      return { ...result, deduplicated: false };
+    } finally {
+      releaseWaiter();
+    }
   }
 
   rememberResult(taskId: string, payload: unknown): void {

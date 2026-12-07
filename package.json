@@ -1,6 +1,6 @@
 {
   "name": "kie-ai-mcp",
-  "version": "1.2.6",
+  "version": "1.3.0",
   "description": "Open-source KIE.ai MCP server for AI image, video, and voice generation in Claude Code, Codex, Cursor, and VS Code.",
   "type": "module",
   "license": "MIT",
@@ -62,17 +62,17 @@
     "bundle:claude:info": "npx --yes @anthropic-ai/mcpb@2.1.2 info release/kie-ai-mcp.mcpb"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19.0"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.30.0",
-    "yaml": "^2.9.0",
-    "zod": "^3.25.76"
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^24.0.10",
-    "tsx": "^4.20.3",
-    "typescript": "^5.8.3",
-    "vitest": "^4.1.11"
+    "@types/node": "^24.19.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
   }
 }

@@ -31,7 +31,7 @@ requests to go directly from your computer to KIE.
 
 Start a new chat after connecting and ask:
 
-> Use Seedream 5.0 Pro to create a square photo of a red ceramic mug on a wooden table in morning light.
+> Use Seedream 5.5 to create a square photo of a red ceramic mug on a wooden table in morning light.
 
 The agent submits the request and returns an image link. This uses your KIE credits.
 
@@ -49,7 +49,7 @@ See the [creator guide](docs/CREATOR_GUIDE.md) for models, references, and costs
 
 - Claude Desktop: [download the extension](https://github.com/alfman99/kie-ai-mcp/releases/latest/download/kie-ai-mcp.mcpb)
   and follow the [installation steps](docs/INSTALL_OTHER_APPS.md#claude).
-- Other apps: [build from source](docs/INSTALL_OTHER_APPS.md#one-time-source-setup) with Node.js 20 or newer.
+- Other apps: [build from source](docs/INSTALL_OTHER_APPS.md#one-time-source-setup) with Node.js 20.19 or newer.
 
 Local installations can upload files from a folder you select. The hosted server cannot read your disk.
 Check [client compatibility](docs/CLIENT_COMPATIBILITY.md) before connecting a web chat app.

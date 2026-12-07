@@ -98,11 +98,14 @@ KIE upload URLs are temporary; they are not permanent file storage.
 
 ## State and storage
 
-Each request creates an MCP server for that caller's key. Task submissions and finished results
-are cached in memory per caller, using a SHA-256 hash of the key as the identifier. The tenant cache
-is bounded and expires after an hour of inactivity. Restarting the relay clears its caches;
-accepted tasks still run at KIE and can be checked by task ID.
+Each request creates a short-lived MCP server for that caller's key. Task submissions, finished results,
+the concurrency gate, and the generation rate-limit window stay in memory per caller under a SHA-256
+hash of the key. Raw keys never stay in memory between requests. The tenant cache holds up to 2000
+callers and drops idle entries after one hour. A server restart clears its memory caches and closes
+open waits after a 15-second graceful shutdown window. Accepted tasks still run at KIE, and you can
+check them by task ID.
 
-The relay does not store media or allow remote callers to read its disk.
+The relay does not store media or allow remote callers to read its disk. Responses carry standard
+security and `Cache-Control` headers.
 
 [Documentation index](README.md)

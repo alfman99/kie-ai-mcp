@@ -1,7 +1,7 @@
 import { pollPlanFromConfig } from "./config.js";
 import { normalizeError } from "./errors.js";
 import type { KieHttpClient } from "./http.js";
-import { validateMarketInput } from "./registry.js";
+import { resolveCanonicalMarketModel, validateMarketInput } from "./registry.js";
 import { submissionFingerprint, type TaskStore } from "./task-store.js";
 import { waitForMarketTask, type MarketTaskProgress } from "./task.js";
 import type { KieConfig, MarketModelRecord } from "./types.js";
@@ -26,8 +26,9 @@ export async function createMarketTask(args: {
   signal?: AbortSignal;
   timeoutMs?: number;
 }): Promise<unknown> {
+  const canonicalModel = resolveCanonicalMarketModel(args.model, args.marketModels);
   if (args.validateKnownModel ?? true) {
-    validateMarketInput(args.model, args.input, args.marketModels);
+    validateMarketInput(canonicalModel, args.input, args.marketModels);
   }
 
   return args.client.requestJson({
@@ -35,7 +36,7 @@ export async function createMarketTask(args: {
     path: "/api/v1/jobs/createTask",
     rateLimitClass: "generation",
     body: {
-      model: args.model,
+      model: canonicalModel,
       ...(args.callBackUrl ? { callBackUrl: args.callBackUrl } : {}),
       input: args.input
     },
@@ -60,51 +61,57 @@ export async function createAndMaybeWaitForMarketTask(args: {
   onProgress?: (update: MarketTaskProgress) => Promise<void> | void;
   signal?: AbortSignal;
 }): Promise<Record<string, unknown>> {
+  const canonicalModel = resolveCanonicalMarketModel(args.model, args.marketModels);
   const plan = pollPlanFromConfig(args.config, args.intervalMs);
   // A retried automated call must not pay for the same generation twice. With an idempotency
   // key, an identical submission returns the original task instead of creating a second one.
   const fingerprint = args.idempotencyKey
-    ? submissionFingerprint({ model: args.model, input: args.input, idempotencyKey: args.idempotencyKey })
+    ? submissionFingerprint({ model: canonicalModel, input: args.input, idempotencyKey: args.idempotencyKey })
     : undefined;
-  const submit = async () => {
+  const submit = async (submitSignal?: AbortSignal) => {
     const payload = await createMarketTask({
       client: args.client,
-      model: args.model,
+      model: canonicalModel,
       input: args.input,
       callBackUrl: args.callBackUrl,
       marketModels: args.marketModels,
-      signal: args.signal,
-      timeoutMs: plan.requestTimeoutMs
+      signal: submitSignal
     });
     return { taskId: extractTaskId(payload), payload };
   };
   const submission = args.store
-    ? await args.store.submitOnce(fingerprint, submit)
-    : { ...(await submit()), deduplicated: false };
+    ? await args.store.submitOnce(fingerprint, (sharedSignal) => submit(sharedSignal), args.signal)
+    : { ...(await submit(args.signal)), deduplicated: false };
   const createTask = submission.payload;
   const taskId = submission.taskId;
   const base = {
     kind: args.kind,
-    model: args.model,
+    model: canonicalModel,
     input: args.input,
     taskId,
     ...(submission.deduplicated ? { deduplicated: true } : {}),
     createTask
   };
 
-  if (!args.waitForResult) {
-    return {
-      ...base,
-      status: "submitted",
-      nextStep: taskId ? "Call kie_get_creation with this taskId to retrieve the result." : undefined
-    };
-  }
-
   if (!taskId) {
     return {
       ...base,
       status: "submitted_without_task_id",
-      warning: "KIE accepted the task request, but this server could not find a taskId in the response."
+      waitError: {
+        category: "unknown",
+        retryable: false,
+        message: "KIE accepted the task request, but this server could not find a taskId in the response.",
+        nextStep:
+          "The task may have been accepted and billed without returning a taskId. Check KIE logs before resubmitting to avoid paying twice."
+      }
+    };
+  }
+
+  if (!args.waitForResult) {
+    return {
+      ...base,
+      status: "submitted",
+      nextStep: "Call kie_get_creation with this taskId to retrieve the result."
     };
   }
 

@@ -32,13 +32,14 @@ export function verifyWebhookSignature(args: {
   const received = Buffer.from(args.signature);
 
   if (expected.length !== received.length) {
-    return { valid: false, taskId, expectedSignature, reason: "Signature length mismatch." };
+    return { valid: false, taskId, reason: "Signature length mismatch." };
   }
 
+  const valid = timingSafeEqual(expected, received);
   return {
-    valid: timingSafeEqual(expected, received),
+    valid,
     taskId,
-    expectedSignature
+    ...(valid ? { expectedSignature } : { reason: "Signature mismatch." })
   };
 }
 

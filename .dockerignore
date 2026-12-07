@@ -3,6 +3,7 @@ dist
 release
 outputs
 .git
+.claude
 .env
 .env.*
 !.env.example

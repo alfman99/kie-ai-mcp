@@ -19,10 +19,21 @@ describe("webhook verification", () => {
       taskId: "task_123"
     });
 
-    expect(verifyWebhookSignature({ payload, timestamp, key, signature: "bad" })).toMatchObject({
+    const mismatch = verifyWebhookSignature({ payload, timestamp, key, signature: "bad" });
+    expect(mismatch).toMatchObject({
       valid: false,
       reason: "Signature length mismatch."
     });
+    expect(mismatch).not.toHaveProperty("expectedSignature");
+
+    const sameLengthWrong = verifyWebhookSignature({
+      payload,
+      timestamp,
+      key,
+      signature: `${signature.slice(0, -2)}AA`
+    });
+    expect(sameLengthWrong).toMatchObject({ valid: false, reason: "Signature mismatch." });
+    expect(sameLengthWrong).not.toHaveProperty("expectedSignature");
   });
 });
 

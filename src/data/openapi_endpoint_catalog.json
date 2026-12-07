@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-25T20:37:23.926Z",
+  "generated_at": "2026-12-07T17:29:16.697Z",
   "source_index": "https://docs.kie.ai/llms.txt",
   "endpoints": [
     {
@@ -538,11 +538,12 @@
                   },
                   "size": {
                     "type": "string",
-                    "description": "输出图像的清晰度档位，影响积分消耗。默认 `2K`。",
+                    "description": "输出图像的清晰度档位，影响积分消耗。默认 `2K`。\n\n`3K` 约 800 万像素，各比例输出尺寸固定：1:1 = 2880×2880、16:9 = 3840×2160、9:16 = 2160×3840、4:3 = 3264×2448、3:4 = 2448×3264、3:2 = 3504×2336、2:3 = 2336×3504、21:9 = 4368×1872。`3K` 即模型官方最高输出规格，16:9 下为 3840×2160，符合 4K UHD（UHD-1）标准。",
                     "enum": [
                       "1K",
                       "1.5K",
-                      "2K"
+                      "2K",
+                      "3K"
                     ],
                     "examples": [
                       "2K"
@@ -560,6 +561,11 @@
                       },
                       {
                         "value": "2K",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "3K",
                         "name": "",
                         "description": ""
                       }
@@ -1330,6 +1336,853 @@
       ]
     },
     {
+      "source_title": "Seed Audio 1.5 Audio Separation",
+      "source_url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-audio-separation.md",
+      "source_file": "/market/bytedance/seed-audio-1-5-audio-separation.md",
+      "servers": [
+        "https://api.kie.ai"
+      ],
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "summary": "Seed Audio 1.5 Audio Separation",
+      "operationId": "bytedance-seed-audio-1-5-audio-separation",
+      "tags": [
+        "docs/en/Market/Music Models/Bytedance"
+      ],
+      "parameters": [],
+      "request": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "model",
+              "input"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "description": "The model name used for generation. This endpoint must use `bytedance/seed-audio-1-5-audio-separation`.",
+                "enum": [
+                  "bytedance/seed-audio-1-5-audio-separation"
+                ],
+                "default": "bytedance/seed-audio-1-5-audio-separation",
+                "x-apidog-enum": [
+                  {
+                    "value": "bytedance/seed-audio-1-5-audio-separation",
+                    "name": "",
+                    "description": ""
+                  }
+                ],
+                "examples": [
+                  "bytedance/seed-audio-1-5-audio-separation"
+                ]
+              },
+              "callBackUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "Callback URL for task completion notifications. Optional parameter. If provided, the system will send a POST request to this URL when the task completes, whether it succeeds or fails. If omitted, no callback notification will be sent.",
+                "examples": [
+                  "https://your-domain.com/api/callback"
+                ]
+              },
+              "input": {
+                "type": "object",
+                "description": "Input parameters for the generation task.",
+                "required": [
+                  "audio_url"
+                ],
+                "properties": {
+                  "audio_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Required. The audio to separate: MP3 / WAV, 2-360 s, up to 90 MB.",
+                    "examples": [
+                      "https://example.com/your-audio.mp3"
+                    ]
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "description": "Optional. Up to 10000 characters. Describe the tracks you want. If omitted, the audio is split into dialogue or vocals, sound effects and music.",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  },
+                  "output_format": {
+                    "type": "string",
+                    "enum": [
+                      "mp3",
+                      "wav"
+                    ],
+                    "x-apidog-enum": [
+                      {
+                        "value": "mp3",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "wav",
+                        "name": "",
+                        "description": ""
+                      }
+                    ],
+                    "description": "Optional. Output audio format: `mp3` (default) or `wav`.",
+                    "default": "mp3",
+                    "examples": [
+                      "mp3"
+                    ]
+                  }
+                },
+                "x-apidog-orders": [
+                  "audio_url",
+                  "prompt",
+                  "output_format"
+                ],
+                "x-apidog-ignore-properties": []
+              }
+            },
+            "x-apidog-orders": [
+              "model",
+              "callBackUrl",
+              "input"
+            ],
+            "x-apidog-ignore-properties": []
+          },
+          "example": {
+            "model": "bytedance/seed-audio-1-5-audio-separation",
+            "callBackUrl": "https://your-domain.com/api/callback",
+            "input": {
+              "audio_url": "https://example.com/your-audio.mp3",
+              "output_format": "mp3"
+            }
+          },
+          "examples": null
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Request successful",
+          "content_types": [
+            "application/json"
+          ]
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": [],
+          "x-apidog": {
+            "schemeGroups": [
+              {
+                "id": "kn8M4YUlc5i0A0179ezwx",
+                "schemeIds": [
+                  "BearerAuth"
+                ]
+              }
+            ],
+            "required": true,
+            "use": {
+              "id": "kn8M4YUlc5i0A0179ezwx"
+            },
+            "scopes": {
+              "kn8M4YUlc5i0A0179ezwx": {
+                "BearerAuth": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_title": "Seed Audio 1.5 Text to Audio",
+      "source_url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio.md",
+      "source_file": "/market/bytedance/seed-audio-1-5-text-to-audio.md",
+      "servers": [
+        "https://api.kie.ai"
+      ],
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "summary": "Seed Audio 1.5 Text to Audio",
+      "operationId": "bytedance-seed-audio-1-5-text-to-audio",
+      "tags": [
+        "docs/en/Market/Music Models/Bytedance"
+      ],
+      "parameters": [],
+      "request": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "model",
+              "input"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "description": "The model name used for generation. This endpoint must use `bytedance/seed-audio-1-5-text-to-audio`.",
+                "enum": [
+                  "bytedance/seed-audio-1-5-text-to-audio"
+                ],
+                "default": "bytedance/seed-audio-1-5-text-to-audio",
+                "x-apidog-enum": [
+                  {
+                    "value": "bytedance/seed-audio-1-5-text-to-audio",
+                    "name": "",
+                    "description": ""
+                  }
+                ],
+                "examples": [
+                  "bytedance/seed-audio-1-5-text-to-audio"
+                ]
+              },
+              "callBackUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "Callback URL for task completion notifications. Optional parameter. If provided, the system will send a POST request to this URL when the task completes, whether it succeeds or fails. If omitted, no callback notification will be sent.",
+                "examples": [
+                  "https://your-domain.com/api/callback"
+                ]
+              },
+              "input": {
+                "type": "object",
+                "description": "Input parameters for the generation task.",
+                "required": [
+                  "prompt"
+                ],
+                "properties": {
+                  "prompt": {
+                    "type": "string",
+                    "description": "Required. Up to 10000 characters. Must contain the exact words to be spoken, in quotes; prompts with only music or sound effects are rejected. Describe who speaks, the emotion and pace, sound effects and music. You can add a timeline, e.g. `00:02-00:05 Woman (surprised): \"What are you doing here?\"`.",
+                    "minLength": 1,
+                    "maxLength": 10000,
+                    "examples": [
+                      "Film scene, about 20 seconds. Only speak the quoted lines.\n[Speakers]\nWoman: young adult female, soft, hesitant.\nMan: man in his 40s, low, slightly hoarse voice.\n[Timeline]\n00:00-00:20 [Background] A quiet apartment at night, steady rain against the window, low volume.\n00:00-00:02 [Sound Effect] Three light knocks on a wooden door, then the door slowly creaks open.\n00:02-00:05 Woman (surprised, hesitant): \"What are you doing here?\"\n00:06-00:10 Man (low, tired, sincere): \"I was afraid you were still waiting for me.\"\n00:10-00:20 [Music] A soft, slow solo piano enters and stays gentle under everything until the end.\n00:12-00:15 Woman (voice trembling slightly): \"Come in. It's cold out there.\"\n00:15-00:17 [Sound Effect] The door closes with a soft click, footsteps on a wooden floor.\n00:17-00:20 [Ending] Rain and piano continue softly, then fade."
+                    ]
+                  },
+                  "reference_audio_urls": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "maxItems": 6,
+                    "description": "Optional. An array of up to 6 reference voice URLs (MP3 / WAV, 2-30 s and up to 15 MB each, 180 s in total). Refer to them in the prompt in upload order, for example which speaker uses which reference. Cannot be combined with `reference_image_url`.",
+                    "examples": [
+                      [
+                        "https://example.com/voice-1.mp3",
+                        "https://example.com/voice-2.wav"
+                      ]
+                    ]
+                  },
+                  "reference_image_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Optional. One reference image URL for the scene (JPEG / PNG / WEBP / BMP / TIFF / GIF / HEIC / HEIF, under 10 MB, 300-6000 px per side, aspect ratio 0.4-2.5). Cannot be combined with `reference_audio_urls`.",
+                    "examples": [
+                      "https://example.com/scene.png"
+                    ]
+                  },
+                  "output_format": {
+                    "type": "string",
+                    "enum": [
+                      "mp3",
+                      "wav"
+                    ],
+                    "x-apidog-enum": [
+                      {
+                        "value": "mp3",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "wav",
+                        "name": "",
+                        "description": ""
+                      }
+                    ],
+                    "description": "Optional. Output audio format: `mp3` (default) or `wav`.",
+                    "default": "mp3",
+                    "examples": [
+                      "mp3"
+                    ]
+                  }
+                },
+                "x-apidog-orders": [
+                  "prompt",
+                  "reference_audio_urls",
+                  "reference_image_url",
+                  "output_format"
+                ],
+                "x-apidog-ignore-properties": []
+              }
+            },
+            "x-apidog-orders": [
+              "model",
+              "callBackUrl",
+              "input"
+            ],
+            "x-apidog-ignore-properties": []
+          },
+          "example": {
+            "model": "bytedance/seed-audio-1-5-text-to-audio",
+            "callBackUrl": "https://your-domain.com/api/callback",
+            "input": {
+              "prompt": "Film scene, about 20 seconds. Only speak the quoted lines.\n[Speakers]\nWoman: young adult female, soft, hesitant.\nMan: man in his 40s, low, slightly hoarse voice.\n[Timeline]\n00:00-00:20 [Background] A quiet apartment at night, steady rain against the window, low volume.\n00:00-00:02 [Sound Effect] Three light knocks on a wooden door, then the door slowly creaks open.\n00:02-00:05 Woman (surprised, hesitant): \"What are you doing here?\"\n00:06-00:10 Man (low, tired, sincere): \"I was afraid you were still waiting for me.\"\n00:10-00:20 [Music] A soft, slow solo piano enters and stays gentle under everything until the end.\n00:12-00:15 Woman (voice trembling slightly): \"Come in. It's cold out there.\"\n00:15-00:17 [Sound Effect] The door closes with a soft click, footsteps on a wooden floor.\n00:17-00:20 [Ending] Rain and piano continue softly, then fade.",
+              "output_format": "mp3"
+            }
+          },
+          "examples": null
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Request successful",
+          "content_types": [
+            "application/json"
+          ]
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": [],
+          "x-apidog": {
+            "schemeGroups": [
+              {
+                "id": "kn8M4YUlc5i0A0179ezwx",
+                "schemeIds": [
+                  "BearerAuth"
+                ]
+              }
+            ],
+            "required": true,
+            "use": {
+              "id": "kn8M4YUlc5i0A0179ezwx"
+            },
+            "scopes": {
+              "kn8M4YUlc5i0A0179ezwx": {
+                "BearerAuth": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_title": "Seed Audio 1.5 Video Dubbing",
+      "source_url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-dubbing.md",
+      "source_file": "/market/bytedance/seed-audio-1-5-video-dubbing.md",
+      "servers": [
+        "https://api.kie.ai"
+      ],
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "summary": "Seed Audio 1.5 Video Dubbing",
+      "operationId": "bytedance-seed-audio-1-5-video-dubbing",
+      "tags": [
+        "docs/en/Market/Music Models/Bytedance"
+      ],
+      "parameters": [],
+      "request": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "model",
+              "input"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "description": "The model name used for generation. This endpoint must use `bytedance/seed-audio-1-5-video-dubbing`.",
+                "enum": [
+                  "bytedance/seed-audio-1-5-video-dubbing"
+                ],
+                "default": "bytedance/seed-audio-1-5-video-dubbing",
+                "x-apidog-enum": [
+                  {
+                    "value": "bytedance/seed-audio-1-5-video-dubbing",
+                    "name": "",
+                    "description": ""
+                  }
+                ],
+                "examples": [
+                  "bytedance/seed-audio-1-5-video-dubbing"
+                ]
+              },
+              "callBackUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "Callback URL for task completion notifications. Optional parameter. If provided, the system will send a POST request to this URL when the task completes, whether it succeeds or fails. If omitted, no callback notification will be sent.",
+                "examples": [
+                  "https://your-domain.com/api/callback"
+                ]
+              },
+              "input": {
+                "type": "object",
+                "description": "Input parameters for the generation task.",
+                "required": [
+                  "video_url",
+                  "target_language"
+                ],
+                "properties": {
+                  "video_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Required. MP4 / MOV, 4-360 s, up to 200 MB, 12-60 fps, width x height 407,696-2,086,876 pixels (about 480p to 1080p; 2K / 4K not supported). Its speech is translated into `target_language`.",
+                    "examples": [
+                      "https://example.com/your-video.mp4"
+                    ]
+                  },
+                  "target_language": {
+                    "type": "string",
+                    "enum": [
+                      "zh",
+                      "en",
+                      "ja",
+                      "ko",
+                      "de",
+                      "fr",
+                      "pt-BR",
+                      "th",
+                      "id",
+                      "vi",
+                      "ms",
+                      "fil",
+                      "it",
+                      "ru",
+                      "nl",
+                      "pl",
+                      "tr",
+                      "sv",
+                      "es-ES",
+                      "es-MX",
+                      "ar",
+                      "pt-PT",
+                      "fi",
+                      "da",
+                      "no",
+                      "cs",
+                      "hu",
+                      "el",
+                      "ro",
+                      "hi"
+                    ],
+                    "x-apidog-enum": [
+                      {
+                        "value": "zh",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "en",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "ja",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "ko",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "de",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "fr",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "pt-BR",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "th",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "id",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "vi",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "ms",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "fil",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "it",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "ru",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "nl",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "pl",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "tr",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "sv",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "es-ES",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "es-MX",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "ar",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "pt-PT",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "fi",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "da",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "no",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "cs",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "hu",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "el",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "ro",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "hi",
+                        "name": "",
+                        "description": ""
+                      }
+                    ],
+                    "description": "Required. The language to dub into. The source speech must be Chinese or English (detected automatically).\n\nOptions: zh = Chinese; en = English; ja = Japanese; ko = Korean; de = German; fr = French; pt-BR = Portuguese (Brazil); th = Thai; id = Indonesian; vi = Vietnamese; ms = Malay; fil = Filipino; it = Italian; ru = Russian; nl = Dutch; pl = Polish; tr = Turkish; sv = Swedish; es-ES = Spanish (Spain); es-MX = Spanish (Mexico); ar = Arabic; pt-PT = Portuguese (Portugal); fi = Finnish; da = Danish; no = Norwegian; cs = Czech; hu = Hungarian; el = Greek; ro = Romanian; hi = Hindi",
+                    "examples": [
+                      "ja"
+                    ]
+                  },
+                  "output_format": {
+                    "type": "string",
+                    "enum": [
+                      "mp3",
+                      "wav"
+                    ],
+                    "x-apidog-enum": [
+                      {
+                        "value": "mp3",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "wav",
+                        "name": "",
+                        "description": ""
+                      }
+                    ],
+                    "description": "Optional. Output audio format: `mp3` (default) or `wav`.",
+                    "default": "mp3",
+                    "examples": [
+                      "mp3"
+                    ]
+                  }
+                },
+                "x-apidog-orders": [
+                  "video_url",
+                  "target_language",
+                  "output_format"
+                ],
+                "x-apidog-ignore-properties": []
+              }
+            },
+            "x-apidog-orders": [
+              "model",
+              "callBackUrl",
+              "input"
+            ],
+            "x-apidog-ignore-properties": []
+          },
+          "example": {
+            "model": "bytedance/seed-audio-1-5-video-dubbing",
+            "callBackUrl": "https://your-domain.com/api/callback",
+            "input": {
+              "video_url": "https://example.com/your-video.mp4",
+              "target_language": "ja",
+              "output_format": "mp3"
+            }
+          },
+          "examples": null
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Request successful",
+          "content_types": [
+            "application/json"
+          ]
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": [],
+          "x-apidog": {
+            "schemeGroups": [
+              {
+                "id": "kn8M4YUlc5i0A0179ezwx",
+                "schemeIds": [
+                  "BearerAuth"
+                ]
+              }
+            ],
+            "required": true,
+            "use": {
+              "id": "kn8M4YUlc5i0A0179ezwx"
+            },
+            "scopes": {
+              "kn8M4YUlc5i0A0179ezwx": {
+                "BearerAuth": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_title": "Seed Audio 1.5 Video to Audio",
+      "source_url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-to-audio.md",
+      "source_file": "/market/bytedance/seed-audio-1-5-video-to-audio.md",
+      "servers": [
+        "https://api.kie.ai"
+      ],
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "summary": "Seed Audio 1.5 Video to Audio",
+      "operationId": "bytedance-seed-audio-1-5-video-to-audio",
+      "tags": [
+        "docs/en/Market/Music Models/Bytedance"
+      ],
+      "parameters": [],
+      "request": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "model",
+              "input"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "description": "The model name used for generation. This endpoint must use `bytedance/seed-audio-1-5-video-to-audio`.",
+                "enum": [
+                  "bytedance/seed-audio-1-5-video-to-audio"
+                ],
+                "default": "bytedance/seed-audio-1-5-video-to-audio",
+                "x-apidog-enum": [
+                  {
+                    "value": "bytedance/seed-audio-1-5-video-to-audio",
+                    "name": "",
+                    "description": ""
+                  }
+                ],
+                "examples": [
+                  "bytedance/seed-audio-1-5-video-to-audio"
+                ]
+              },
+              "callBackUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "Callback URL for task completion notifications. Optional parameter. If provided, the system will send a POST request to this URL when the task completes, whether it succeeds or fails. If omitted, no callback notification will be sent.",
+                "examples": [
+                  "https://your-domain.com/api/callback"
+                ]
+              },
+              "input": {
+                "type": "object",
+                "description": "Input parameters for the generation task.",
+                "required": [
+                  "prompt",
+                  "video_url"
+                ],
+                "properties": {
+                  "prompt": {
+                    "type": "string",
+                    "description": "Required. Up to 10000 characters. Must contain the exact words to be spoken, in quotes; prompts with only music or sound effects are rejected. Describe who speaks, the emotion and pace, sound effects and music. You can add a timeline, e.g. `00:02-00:05 Woman (surprised): \"What are you doing here?\"`.",
+                    "minLength": 1,
+                    "maxLength": 10000,
+                    "examples": [
+                      "Film scene, about 20 seconds. Only speak the quoted lines.\n[Speakers]\nWoman: young adult female, soft, hesitant.\nMan: man in his 40s, low, slightly hoarse voice.\n[Timeline]\n00:00-00:20 [Background] A quiet apartment at night, steady rain against the window, low volume.\n00:00-00:02 [Sound Effect] Three light knocks on a wooden door, then the door slowly creaks open.\n00:02-00:05 Woman (surprised, hesitant): \"What are you doing here?\"\n00:06-00:10 Man (low, tired, sincere): \"I was afraid you were still waiting for me.\"\n00:10-00:20 [Music] A soft, slow solo piano enters and stays gentle under everything until the end.\n00:12-00:15 Woman (voice trembling slightly): \"Come in. It's cold out there.\"\n00:15-00:17 [Sound Effect] The door closes with a soft click, footsteps on a wooden floor.\n00:17-00:20 [Ending] Rain and piano continue softly, then fade."
+                    ]
+                  },
+                  "video_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Required. MP4 / MOV, 4-360 s, up to 200 MB, 12-60 fps, width x height 407,696-2,086,876 pixels (about 480p to 1080p; 2K / 4K not supported). A soundtrack is created for this video.",
+                    "examples": [
+                      "https://example.com/your-video.mp4"
+                    ]
+                  },
+                  "reference_audio_urls": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "maxItems": 6,
+                    "description": "Optional. An array of up to 6 reference voice URLs (MP3 / WAV, 2-30 s and up to 15 MB each, 180 s in total). Refer to them in the prompt in upload order, for example which speaker uses which reference.",
+                    "examples": [
+                      [
+                        "https://example.com/voice-1.mp3",
+                        "https://example.com/voice-2.wav"
+                      ]
+                    ]
+                  },
+                  "output_format": {
+                    "type": "string",
+                    "enum": [
+                      "mp3",
+                      "wav"
+                    ],
+                    "x-apidog-enum": [
+                      {
+                        "value": "mp3",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "wav",
+                        "name": "",
+                        "description": ""
+                      }
+                    ],
+                    "description": "Optional. Output audio format: `mp3` (default) or `wav`.",
+                    "default": "mp3",
+                    "examples": [
+                      "mp3"
+                    ]
+                  }
+                },
+                "x-apidog-orders": [
+                  "prompt",
+                  "video_url",
+                  "reference_audio_urls",
+                  "output_format"
+                ],
+                "x-apidog-ignore-properties": []
+              }
+            },
+            "x-apidog-orders": [
+              "model",
+              "callBackUrl",
+              "input"
+            ],
+            "x-apidog-ignore-properties": []
+          },
+          "example": {
+            "model": "bytedance/seed-audio-1-5-video-to-audio",
+            "callBackUrl": "https://your-domain.com/api/callback",
+            "input": {
+              "prompt": "Film scene, about 20 seconds. Only speak the quoted lines.\n[Speakers]\nWoman: young adult female, soft, hesitant.\nMan: man in his 40s, low, slightly hoarse voice.\n[Timeline]\n00:00-00:20 [Background] A quiet apartment at night, steady rain against the window, low volume.\n00:00-00:02 [Sound Effect] Three light knocks on a wooden door, then the door slowly creaks open.\n00:02-00:05 Woman (surprised, hesitant): \"What are you doing here?\"\n00:06-00:10 Man (low, tired, sincere): \"I was afraid you were still waiting for me.\"\n00:10-00:20 [Music] A soft, slow solo piano enters and stays gentle under everything until the end.\n00:12-00:15 Woman (voice trembling slightly): \"Come in. It's cold out there.\"\n00:15-00:17 [Sound Effect] The door closes with a soft click, footsteps on a wooden floor.\n00:17-00:20 [Ending] Rain and piano continue softly, then fade.",
+              "video_url": "https://example.com/your-video.mp4",
+              "output_format": "mp3"
+            }
+          },
+          "examples": null
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Request successful",
+          "content_types": [
+            "application/json"
+          ]
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": [],
+          "x-apidog": {
+            "schemeGroups": [
+              {
+                "id": "kn8M4YUlc5i0A0179ezwx",
+                "schemeIds": [
+                  "BearerAuth"
+                ]
+              }
+            ],
+            "required": true,
+            "use": {
+              "id": "kn8M4YUlc5i0A0179ezwx"
+            },
+            "scopes": {
+              "kn8M4YUlc5i0A0179ezwx": {
+                "BearerAuth": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "source_title": "Bytedance Seedance 2.5 Draft",
       "source_url": "https://docs.kie.ai/market/bytedance/seedance-2-5-draft.md",
       "source_file": "/market/bytedance/seedance-2-5-draft.md",
@@ -1390,16 +2243,22 @@
                   "resolution": {
                     "type": "string",
                     "enum": [
-                      "1080p"
+                      "1080p",
+                      "4k"
                     ],
                     "x-apidog-enum": [
                       {
                         "value": "1080p",
                         "name": "1080p",
                         "description": ""
+                      },
+                      {
+                        "value": "4k",
+                        "name": "4k",
+                        "description": ""
                       }
                     ],
-                    "description": "output video resolution."
+                    "description": "Output video resolution. Supports 1080p or 4k (native 4K). Defaults to 1080p."
                   },
                   "output_format": {
                     "type": "string",
@@ -5229,6 +6088,634 @@
         },
         "500": {
           "description": "Server error.",
+          "content_types": [
+            "application/json"
+          ]
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": [],
+          "x-apidog": {
+            "schemeGroups": [
+              {
+                "id": "kn8M4YUlc5i0A0179ezwx",
+                "schemeIds": [
+                  "BearerAuth"
+                ]
+              }
+            ],
+            "required": true,
+            "use": {
+              "id": "kn8M4YUlc5i0A0179ezwx"
+            },
+            "scopes": {
+              "kn8M4YUlc5i0A0179ezwx": {
+                "BearerAuth": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_title": "Elevenlabs Text to Speech V4 Turbo",
+      "source_url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo.md",
+      "source_file": "/market/elevenlabs/text-to-speech-v4-turbo.md",
+      "servers": [
+        "https://api.kie.ai"
+      ],
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "summary": "Elevenlabs Text to Speech V4 Turbo",
+      "operationId": "createTask_text_to_speech_v4_turbo",
+      "tags": [
+        "docs/en/Market/Music Models/ElevenLabs"
+      ],
+      "parameters": [],
+      "request": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "model",
+              "input"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "enum": [
+                  "elevenlabs/text-to-speech-v4-turbo"
+                ],
+                "default": "elevenlabs/text-to-speech-v4-turbo",
+                "description": "The model name used for generation. This endpoint must use `elevenlabs/text-to-speech-v4-turbo`."
+              },
+              "callBackUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "Callback URL for task completion notifications. Optional parameter. If provided, the system will send a POST request to this URL when the task completes, whether it succeeds or fails. If omitted, no callback notification will be sent.",
+                "example": "https://your-domain.com/api/callback"
+              },
+              "input": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Input parameters for the generation task.",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "description": "Text to convert to speech with a single voice. **Required when `dialogue` is not provided.** Up to 10,000 characters. Ignored when `dialogue` is provided.\n\nSupports inline audio tags to control delivery, for example `[laughs]`, `[whispers]`, `[sighs]`, `[excitedly]`. Tags count toward the length like normal characters.",
+                    "maxLength": 10000,
+                    "example": "[warmly] Welcome to Kie.ai! [laughs] I can speak many languages, whisper, sigh, and switch emotions naturally."
+                  },
+                  "voice": {
+                    "type": "string",
+                    "description": "Voice ID for `text`. **Required when `dialogue` is not provided.**\n\nBuilt-in voices (preview: `https://static.aiquickdraw.com/elevenlabs/voice/<voice_id>.mp3`): `pNInz6obpgDQGcFmaJgB` Adam; `Xb7hH8MSUJpSbSDYk0k2` Alice; `pqHfZKP75CvOlQylNhV4` Bill; `nPczCjzI2devNBz1zQrb` Brian; `N2lVS1w4EtoT3dr4eOWO` Callum; `IKne3meq5aSn9XLyUdCD` Charlie; `iP95p4xoKVk53GoZ742B` Chris; `onwK4e9ZLuTAKqWW03F9` Daniel; `cjVigY5qzO86Huf0OWal` Eric; `JBFqnCBsd6RMkjVDRZzb` George; `SOYHLrjzK2X1ezoPC6cr` Harry; `cgSgspJ2msm6clMCkdW9` Jessica; `FGY2WhTYpPnrIDTdsKH5` Laura; `TX3LPaxmHKxFdv7VOQHJ` Liam; `pFZP5JQG7iQjIQuC4Bku` Lily; `XrExE9yKIg1WjnnlVkGX` Matilda; `SAz9YHcvj6GT2YYXdXww` River; `CwhRBWXzGAHq8TQ4Fs17` Roger; `EXAVITQu4vr4xnSDxMaL` Sarah; `bIHbv24MWmeRgasZH58o` Will. You can also pass the voice name from this list, for example `Liam`.",
+                    "example": "TX3LPaxmHKxFdv7VOQHJ"
+                  },
+                  "dialogue": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "description": "Text for this segment. The combined length of all segments is up to 10,000 characters. Supports audio tags such as `[laughs]`, `[whispers]`, `[sighs]`; tags count toward the length like normal characters.",
+                          "maxLength": 10000,
+                          "example": "Hello! [laughs] Nice to meet you."
+                        },
+                        "voice": {
+                          "type": "string",
+                          "description": "Voice ID for this segment. Required. Uses the same voice list as the top-level `voice`.",
+                          "example": "TX3LPaxmHKxFdv7VOQHJ"
+                        }
+                      },
+                      "required": [
+                        "text",
+                        "voice"
+                      ]
+                    },
+                    "minItems": 1,
+                    "description": "Multi-speaker dialogue, spoken in order; at least 1 segment. Each segment requires `text` and `voice`.\n\nThe combined `text` of all segments is up to 10,000 characters. When `dialogue` is provided, the top-level `text` and `voice` are not needed; if both `text` and `dialogue` are sent, `dialogue` is used and `text` is ignored."
+                  },
+                  "stability": {
+                    "type": "number",
+                    "description": "Voice stability, from 0 to 1. Default 0.5.\n\n- Lower than 0.5 (**Creative**): more expressive and varied, but less consistent between generations\n- Higher than 0.5 (**Robust**): steadier and more consistent, but less emotional range",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "example": 0.5,
+                    "default": 0.5
+                  },
+                  "similarity_boost": {
+                    "type": "number",
+                    "description": "How closely the output should match the original voice, from 0 to 1. Default 0.75. Higher values stay closer to the reference voice.",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "example": 0.75,
+                    "default": 0.75
+                  },
+                  "language_code": {
+                    "type": "string",
+                    "enum": [
+                      "af",
+                      "am",
+                      "ar",
+                      "hy",
+                      "as",
+                      "ast",
+                      "az",
+                      "be",
+                      "bn",
+                      "bs",
+                      "bg",
+                      "my",
+                      "yue",
+                      "ca",
+                      "ceb",
+                      "ny",
+                      "hr",
+                      "cs",
+                      "da",
+                      "nl",
+                      "en",
+                      "et",
+                      "fil",
+                      "fi",
+                      "fr",
+                      "ff",
+                      "gl",
+                      "ka",
+                      "de",
+                      "el",
+                      "gu",
+                      "ha",
+                      "he",
+                      "hi",
+                      "hu",
+                      "is",
+                      "id",
+                      "ga",
+                      "it",
+                      "ja",
+                      "jv",
+                      "kam",
+                      "kn",
+                      "kk",
+                      "ky",
+                      "ko",
+                      "lo",
+                      "lv",
+                      "ln",
+                      "lt",
+                      "lg",
+                      "lb",
+                      "mk",
+                      "ms",
+                      "ml",
+                      "mt",
+                      "zh",
+                      "mi",
+                      "mr",
+                      "mn",
+                      "ne",
+                      "no",
+                      "oc",
+                      "or",
+                      "ps",
+                      "fa",
+                      "pl",
+                      "pt",
+                      "pa",
+                      "ro",
+                      "ru",
+                      "sr",
+                      "sn",
+                      "sd",
+                      "sk",
+                      "sl",
+                      "so",
+                      "ckb",
+                      "es",
+                      "sw",
+                      "sv",
+                      "tg",
+                      "ta",
+                      "te",
+                      "th",
+                      "tr",
+                      "uk",
+                      "ur",
+                      "uz",
+                      "vi",
+                      "cy",
+                      "wo",
+                      "yo",
+                      "zu"
+                    ],
+                    "description": "Language code used for pronunciation and text normalization. **Omit this field for automatic detection.** Set it explicitly when the text is short or mixes languages and detection picks the wrong one.\n\nOptions: af = Afrikaans; am = Amharic; ar = Arabic; hy = Armenian; as = Assamese; ast = Asturian; az = Azerbaijani; be = Belarusian; bn = Bengali; bs = Bosnian; bg = Bulgarian; my = Burmese; yue = Cantonese; ca = Catalan; ceb = Cebuano; ny = Chichewa; hr = Croatian; cs = Czech; da = Danish; nl = Dutch; en = English; et = Estonian; fil = Filipino; fi = Finnish; fr = French; ff = Fula (Pulaar); gl = Galician; ka = Georgian; de = German; el = Greek; gu = Gujarati; ha = Hausa; he = Hebrew; hi = Hindi; hu = Hungarian; is = Icelandic; id = Indonesian; ga = Irish; it = Italian; ja = Japanese; jv = Javanese; kam = Kamba; kn = Kannada; kk = Kazakh; ky = Kirghiz; ko = Korean; lo = Lao; lv = Latvian; ln = Lingala; lt = Lithuanian; lg = Luganda; lb = Luxembourgish; mk = Macedonian; ms = Malay; ml = Malayalam; mt = Maltese; zh = Mandarin Chinese; mi = Maori; mr = Marathi; mn = Mongolian; ne = Nepali; no = Norwegian; oc = Occitan; or = Odia; ps = Pashto; fa = Persian; pl = Polish; pt = Portuguese; pa = Punjabi; ro = Romanian; ru = Russian; sr = Serbian; sn = Shona; sd = Sindhi; sk = Slovak; sl = Slovenian; so = Somali; ckb = Sorani Kurdish; es = Spanish; sw = Swahili; sv = Swedish; tg = Tajik; ta = Tamil; te = Telugu; th = Thai; tr = Turkish; uk = Ukrainian; ur = Urdu; uz = Uzbek; vi = Vietnamese; cy = Welsh; wo = Wolof; yo = Yoruba; zu = Zulu"
+                  },
+                  "audio_effects": {
+                    "type": "object",
+                    "properties": {
+                      "filter_preset_id": {
+                        "type": "string",
+                        "description": "Filter applied to the voice. `old_radio` old radio; `robot` robot; `cheap_microphone` cheap microphone; `phone` phone call; `low_quality_phone` poor-signal phone; `bright_phone` brighter phone band.",
+                        "enum": [
+                          "old_radio",
+                          "robot",
+                          "cheap_microphone",
+                          "phone",
+                          "low_quality_phone",
+                          "bright_phone"
+                        ]
+                      },
+                      "background_noise_id": {
+                        "type": "string",
+                        "description": "Background noise looped under the voice. `call_center` call center; `cafe` cafe; `city` city street; `keyboard` keyboard typing.",
+                        "enum": [
+                          "call_center",
+                          "cafe",
+                          "city",
+                          "keyboard"
+                        ]
+                      },
+                      "environment_id": {
+                        "type": "string",
+                        "description": "Space (room reverb). `small_room` small room; `big_room` big room; `hall` hall; `tunnel` tunnel; `street` street; `valley` valley; `forest` forest.",
+                        "enum": [
+                          "small_room",
+                          "big_room",
+                          "hall",
+                          "tunnel",
+                          "street",
+                          "valley",
+                          "forest"
+                        ]
+                      },
+                      "distance": {
+                        "type": "number",
+                        "description": "Speaker distance from the microphone, from 0 to 1. 0 is close to the mic. Website presets: Near = 0.25, Medium = 0.6, Far = 1.",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "default": 0
+                      },
+                      "send_level": {
+                        "type": "number",
+                        "description": "Advanced. Takes effect when `environment_id` is set: how much of the voice is sent to the reverb, from 0 (reverb off) to 1 (all).",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "default": 1
+                      },
+                      "pan": {
+                        "type": "number",
+                        "description": "Advanced. Stereo position of the voice, from -1 (far left) through 0 (center) to 1 (far right).",
+                        "minimum": -1,
+                        "maximum": 1,
+                        "default": 0
+                      }
+                    },
+                    "description": "Optional audio effects, matching the Filter, Noise, Space and Distance effects on the ElevenLabs website. Each type can be used alone or combined, at no extra cost. **Omit the whole object when you don't need effects.** `distance`, `send_level` and `pan` must be numbers."
+                  }
+                }
+              }
+            }
+          },
+          "example": {
+            "model": "elevenlabs/text-to-speech-v4-turbo",
+            "callBackUrl": "https://your-domain.com/api/callback",
+            "input": {
+              "text": "Good morning! [laughs] This message is coming to you through an old phone line.",
+              "voice": "TX3LPaxmHKxFdv7VOQHJ",
+              "stability": 0.5,
+              "similarity_boost": 0.75,
+              "language_code": "en",
+              "audio_effects": {
+                "filter_preset_id": "phone",
+                "environment_id": "small_room",
+                "distance": 0.25
+              }
+            }
+          },
+          "examples": null
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Request Successful",
+          "content_types": [
+            "application/json"
+          ]
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": [],
+          "x-apidog": {
+            "schemeGroups": [
+              {
+                "id": "kn8M4YUlc5i0A0179ezwx",
+                "schemeIds": [
+                  "BearerAuth"
+                ]
+              }
+            ],
+            "required": true,
+            "use": {
+              "id": "kn8M4YUlc5i0A0179ezwx"
+            },
+            "scopes": {
+              "kn8M4YUlc5i0A0179ezwx": {
+                "BearerAuth": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_title": "Elevenlabs Text to Speech V4",
+      "source_url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-v4.md",
+      "source_file": "/market/elevenlabs/text-to-speech-v4.md",
+      "servers": [
+        "https://api.kie.ai"
+      ],
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "summary": "Elevenlabs Text to Speech V4",
+      "operationId": "createTask_text_to_speech_v4",
+      "tags": [
+        "docs/en/Market/Music Models/ElevenLabs"
+      ],
+      "parameters": [],
+      "request": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "model",
+              "input"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "enum": [
+                  "elevenlabs/text-to-speech-v4"
+                ],
+                "default": "elevenlabs/text-to-speech-v4",
+                "description": "The model name used for generation. This endpoint must use `elevenlabs/text-to-speech-v4`."
+              },
+              "callBackUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "Callback URL for task completion notifications. Optional parameter. If provided, the system will send a POST request to this URL when the task completes, whether it succeeds or fails. If omitted, no callback notification will be sent.",
+                "example": "https://your-domain.com/api/callback"
+              },
+              "input": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Input parameters for the generation task.",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "description": "Text to convert to speech with a single voice. **Required when `dialogue` is not provided.** Up to 10,000 characters. Ignored when `dialogue` is provided.\n\nSupports inline audio tags to control delivery, for example `[laughs]`, `[whispers]`, `[sighs]`, `[excitedly]`. Tags count toward the length like normal characters.",
+                    "maxLength": 10000,
+                    "example": "[warmly] Welcome to Kie.ai! [laughs] I can speak many languages, whisper, sigh, and switch emotions naturally."
+                  },
+                  "voice": {
+                    "type": "string",
+                    "description": "Voice ID for `text`. **Required when `dialogue` is not provided.**\n\nBuilt-in voices (preview: `https://static.aiquickdraw.com/elevenlabs/voice/<voice_id>.mp3`): `pNInz6obpgDQGcFmaJgB` Adam; `Xb7hH8MSUJpSbSDYk0k2` Alice; `pqHfZKP75CvOlQylNhV4` Bill; `nPczCjzI2devNBz1zQrb` Brian; `N2lVS1w4EtoT3dr4eOWO` Callum; `IKne3meq5aSn9XLyUdCD` Charlie; `iP95p4xoKVk53GoZ742B` Chris; `onwK4e9ZLuTAKqWW03F9` Daniel; `cjVigY5qzO86Huf0OWal` Eric; `JBFqnCBsd6RMkjVDRZzb` George; `SOYHLrjzK2X1ezoPC6cr` Harry; `cgSgspJ2msm6clMCkdW9` Jessica; `FGY2WhTYpPnrIDTdsKH5` Laura; `TX3LPaxmHKxFdv7VOQHJ` Liam; `pFZP5JQG7iQjIQuC4Bku` Lily; `XrExE9yKIg1WjnnlVkGX` Matilda; `SAz9YHcvj6GT2YYXdXww` River; `CwhRBWXzGAHq8TQ4Fs17` Roger; `EXAVITQu4vr4xnSDxMaL` Sarah; `bIHbv24MWmeRgasZH58o` Will. You can also pass the voice name from this list, for example `Liam`.",
+                    "example": "TX3LPaxmHKxFdv7VOQHJ"
+                  },
+                  "dialogue": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "description": "Text for this segment. The combined length of all segments is up to 10,000 characters. Supports audio tags such as `[laughs]`, `[whispers]`, `[sighs]`; tags count toward the length like normal characters.",
+                          "maxLength": 10000,
+                          "example": "Hello! [laughs] Nice to meet you."
+                        },
+                        "voice": {
+                          "type": "string",
+                          "description": "Voice ID for this segment. Required. Uses the same voice list as the top-level `voice`.",
+                          "example": "TX3LPaxmHKxFdv7VOQHJ"
+                        }
+                      },
+                      "required": [
+                        "text",
+                        "voice"
+                      ]
+                    },
+                    "minItems": 1,
+                    "description": "Multi-speaker dialogue, spoken in order; at least 1 segment. Each segment requires `text` and `voice`.\n\nThe combined `text` of all segments is up to 10,000 characters. When `dialogue` is provided, the top-level `text` and `voice` are not needed; if both `text` and `dialogue` are sent, `dialogue` is used and `text` is ignored."
+                  },
+                  "stability": {
+                    "type": "number",
+                    "description": "Voice stability, from 0 to 1. Default 0.5.\n\n- Lower than 0.5 (**Creative**): more expressive and varied, but less consistent between generations\n- Higher than 0.5 (**Robust**): steadier and more consistent, but less emotional range",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "example": 0.5,
+                    "default": 0.5
+                  },
+                  "similarity_boost": {
+                    "type": "number",
+                    "description": "How closely the output should match the original voice, from 0 to 1. Default 0.75. Higher values stay closer to the reference voice.",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "example": 0.75,
+                    "default": 0.75
+                  },
+                  "language_code": {
+                    "type": "string",
+                    "enum": [
+                      "af",
+                      "am",
+                      "ar",
+                      "hy",
+                      "as",
+                      "ast",
+                      "az",
+                      "be",
+                      "bn",
+                      "bs",
+                      "bg",
+                      "my",
+                      "yue",
+                      "ca",
+                      "ceb",
+                      "ny",
+                      "hr",
+                      "cs",
+                      "da",
+                      "nl",
+                      "en",
+                      "et",
+                      "fil",
+                      "fi",
+                      "fr",
+                      "ff",
+                      "gl",
+                      "ka",
+                      "de",
+                      "el",
+                      "gu",
+                      "ha",
+                      "he",
+                      "hi",
+                      "hu",
+                      "is",
+                      "id",
+                      "ga",
+                      "it",
+                      "ja",
+                      "jv",
+                      "kam",
+                      "kn",
+                      "kk",
+                      "ky",
+                      "ko",
+                      "lo",
+                      "lv",
+                      "ln",
+                      "lt",
+                      "lg",
+                      "lb",
+                      "mk",
+                      "ms",
+                      "ml",
+                      "mt",
+                      "zh",
+                      "mi",
+                      "mr",
+                      "mn",
+                      "ne",
+                      "no",
+                      "oc",
+                      "or",
+                      "ps",
+                      "fa",
+                      "pl",
+                      "pt",
+                      "pa",
+                      "ro",
+                      "ru",
+                      "sr",
+                      "sn",
+                      "sd",
+                      "sk",
+                      "sl",
+                      "so",
+                      "ckb",
+                      "es",
+                      "sw",
+                      "sv",
+                      "tg",
+                      "ta",
+                      "te",
+                      "th",
+                      "tr",
+                      "uk",
+                      "ur",
+                      "uz",
+                      "vi",
+                      "cy",
+                      "wo",
+                      "yo",
+                      "zu"
+                    ],
+                    "description": "Language code used for pronunciation and text normalization. **Omit this field for automatic detection.** Set it explicitly when the text is short or mixes languages and detection picks the wrong one.\n\nOptions: af = Afrikaans; am = Amharic; ar = Arabic; hy = Armenian; as = Assamese; ast = Asturian; az = Azerbaijani; be = Belarusian; bn = Bengali; bs = Bosnian; bg = Bulgarian; my = Burmese; yue = Cantonese; ca = Catalan; ceb = Cebuano; ny = Chichewa; hr = Croatian; cs = Czech; da = Danish; nl = Dutch; en = English; et = Estonian; fil = Filipino; fi = Finnish; fr = French; ff = Fula (Pulaar); gl = Galician; ka = Georgian; de = German; el = Greek; gu = Gujarati; ha = Hausa; he = Hebrew; hi = Hindi; hu = Hungarian; is = Icelandic; id = Indonesian; ga = Irish; it = Italian; ja = Japanese; jv = Javanese; kam = Kamba; kn = Kannada; kk = Kazakh; ky = Kirghiz; ko = Korean; lo = Lao; lv = Latvian; ln = Lingala; lt = Lithuanian; lg = Luganda; lb = Luxembourgish; mk = Macedonian; ms = Malay; ml = Malayalam; mt = Maltese; zh = Mandarin Chinese; mi = Maori; mr = Marathi; mn = Mongolian; ne = Nepali; no = Norwegian; oc = Occitan; or = Odia; ps = Pashto; fa = Persian; pl = Polish; pt = Portuguese; pa = Punjabi; ro = Romanian; ru = Russian; sr = Serbian; sn = Shona; sd = Sindhi; sk = Slovak; sl = Slovenian; so = Somali; ckb = Sorani Kurdish; es = Spanish; sw = Swahili; sv = Swedish; tg = Tajik; ta = Tamil; te = Telugu; th = Thai; tr = Turkish; uk = Ukrainian; ur = Urdu; uz = Uzbek; vi = Vietnamese; cy = Welsh; wo = Wolof; yo = Yoruba; zu = Zulu"
+                  },
+                  "audio_effects": {
+                    "type": "object",
+                    "properties": {
+                      "filter_preset_id": {
+                        "type": "string",
+                        "description": "Filter applied to the voice. `old_radio` old radio; `robot` robot; `cheap_microphone` cheap microphone; `phone` phone call; `low_quality_phone` poor-signal phone; `bright_phone` brighter phone band.",
+                        "enum": [
+                          "old_radio",
+                          "robot",
+                          "cheap_microphone",
+                          "phone",
+                          "low_quality_phone",
+                          "bright_phone"
+                        ]
+                      },
+                      "background_noise_id": {
+                        "type": "string",
+                        "description": "Background noise looped under the voice. `call_center` call center; `cafe` cafe; `city` city street; `keyboard` keyboard typing.",
+                        "enum": [
+                          "call_center",
+                          "cafe",
+                          "city",
+                          "keyboard"
+                        ]
+                      },
+                      "environment_id": {
+                        "type": "string",
+                        "description": "Space (room reverb). `small_room` small room; `big_room` big room; `hall` hall; `tunnel` tunnel; `street` street; `valley` valley; `forest` forest.",
+                        "enum": [
+                          "small_room",
+                          "big_room",
+                          "hall",
+                          "tunnel",
+                          "street",
+                          "valley",
+                          "forest"
+                        ]
+                      },
+                      "distance": {
+                        "type": "number",
+                        "description": "Speaker distance from the microphone, from 0 to 1. 0 is close to the mic. Website presets: Near = 0.25, Medium = 0.6, Far = 1.",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "default": 0
+                      },
+                      "send_level": {
+                        "type": "number",
+                        "description": "Advanced. Takes effect when `environment_id` is set: how much of the voice is sent to the reverb, from 0 (reverb off) to 1 (all).",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "default": 1
+                      },
+                      "pan": {
+                        "type": "number",
+                        "description": "Advanced. Stereo position of the voice, from -1 (far left) through 0 (center) to 1 (far right).",
+                        "minimum": -1,
+                        "maximum": 1,
+                        "default": 0
+                      }
+                    },
+                    "description": "Optional audio effects, matching the Filter, Noise, Space and Distance effects on the ElevenLabs website. Each type can be used alone or combined, at no extra cost. **Omit the whole object when you don't need effects.** `distance`, `send_level` and `pan` must be numbers."
+                  }
+                }
+              }
+            }
+          },
+          "example": {
+            "model": "elevenlabs/text-to-speech-v4",
+            "callBackUrl": "https://your-domain.com/api/callback",
+            "input": {
+              "text": "Good morning! [laughs] This message is coming to you through an old phone line.",
+              "voice": "TX3LPaxmHKxFdv7VOQHJ",
+              "stability": 0.5,
+              "similarity_boost": 0.75,
+              "language_code": "en",
+              "audio_effects": {
+                "filter_preset_id": "phone",
+                "environment_id": "small_room",
+                "distance": 0.25
+              }
+            }
+          },
+          "examples": null
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Request Successful",
           "content_types": [
             "application/json"
           ]
@@ -12013,6 +13500,17 @@
         "application/json": {
           "schema": {
             "properties": {
+              "model": {
+                "default": "gpt-image/1.5-text-to-image",
+                "description": "The model name to use for generation. Required field.\n\n- Must be `gpt-image/1.5-text-to-image` for this endpoint",
+                "enum": [
+                  "gpt-image/1.5-text-to-image"
+                ],
+                "examples": [
+                  "gpt-image/1.5-text-to-image"
+                ],
+                "type": "string"
+              },
               "callBackUrl": {
                 "description": "The URL to receive generation task completion updates. Optional but recommended for production use.\n\n- System will POST task status and results to this URL when generation completes\n- Callback includes generated content URLs and task information\n- Your callback endpoint should accept POST requests with JSON payload containing results\n- Alternatively, use the Get Task Details endpoint to poll task status\n- To ensure callback security, see [Webhook Verification Guide](/common-api/webhook-verification) for signature verification implementation",
                 "examples": [
@@ -12024,6 +13522,13 @@
               "input": {
                 "description": "Input parameters for the generation task",
                 "properties": {
+                  "prompt": {
+                    "description": "A text description of the image you want to generate",
+                    "examples": [
+                      "Create a photorealistic candid photograph of an elderly sailor standing on a small fishing boat.  He has weathered skin with visible wrinkles, pores, and sun texture, and a few faded traditional sailor tattoos on his arms. He is calmly adjusting a net while his dog sits nearby on the deck. Shot like a 35mm film photograph, medium close-up at eye level, using a 50mm lens. The image should feel honest and unposed, with real skin texture, worn materials, and everyday detail. No glamorization, no heavy retouching. "
+                    ],
+                    "type": "string"
+                  },
                   "aspect_ratio": {
                     "description": "Required. Width-height ratio of the image, determining its visual form.",
                     "enum": [
@@ -12033,13 +13538,6 @@
                     ],
                     "examples": [
                       "1:1"
-                    ],
-                    "type": "string"
-                  },
-                  "prompt": {
-                    "description": "A text description of the image you want to generate",
-                    "examples": [
-                      "Create a photorealistic candid photograph of an elderly sailor standing on a small fishing boat.  He has weathered skin with visible wrinkles, pores, and sun texture, and a few faded traditional sailor tattoos on his arms. He is calmly adjusting a net while his dog sits nearby on the deck. Shot like a 35mm film photograph, medium close-up at eye level, using a 50mm lens. The image should feel honest and unposed, with real skin texture, worn materials, and everyday detail. No glamorization, no heavy retouching. "
                     ],
                     "type": "string"
                   },
@@ -12056,8 +13554,8 @@
                   }
                 },
                 "required": [
-                  "aspect_ratio",
                   "prompt",
+                  "aspect_ratio",
                   "quality"
                 ],
                 "type": "object",
@@ -12066,28 +13564,12 @@
                   "aspect_ratio",
                   "quality"
                 ],
-                "x--orders": [
-                  "aspect_ratio",
-                  "prompt",
-                  "quality"
-                ],
-                "x--ignore-properties": []
-              },
-              "model": {
-                "default": "gpt-image/1.5-text-to-image",
-                "description": "The model name to use for generation. Required field.\n\n- Must be `gpt-image/1.5-text-to-image` for this endpoint",
-                "enum": [
-                  "gpt-image/1.5-text-to-image"
-                ],
-                "examples": [
-                  "gpt-image/1.5-text-to-image"
-                ],
-                "type": "string"
+                "x-apidog-ignore-properties": []
               }
             },
             "required": [
-              "input",
-              "model"
+              "model",
+              "input"
             ],
             "type": "object",
             "x-apidog-orders": [
@@ -12095,12 +13577,7 @@
               "callBackUrl",
               "input"
             ],
-            "x--orders": [
-              "callBackUrl",
-              "input",
-              "model"
-            ],
-            "x--ignore-properties": []
+            "x-apidog-ignore-properties": []
           },
           "example": {
             "model": "gpt-image/1.5-text-to-image",
@@ -15770,20 +17247,6 @@
                       "Recreate the Titanic movie poster with two adorable anthropomorphic cats in the same romantic pose at the bow of the ship. The male cat is an orange tabby wearing a vest, standing behind a white long-haired female cat in a lace dress, holding her paws as they stretch forward in the wind. Both cats are photorealistic with detailed fur, wind-swept hair, and dramatic sunset lighting (warm golden highlights, cool blue shadows). Background: the Titanic ship at dusk with four smokestacks, glowing deck lights, calm ocean, and orange-pink sunset sky. Center title: “CATANIC” in the same gold metallic serif style as Titanic, same size and position."
                     ]
                   },
-                  "image_urls": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "format": "uri"
-                    },
-                    "description": "An array containing up to 5 and at least 1 URL strings pointing to a reference image.",
-                    "maxItems": 5,
-                    "examples": [
-                      [
-                        "https://static.aiquickdraw.com/tools/example/1767602105243_0MmMCrwq.png"
-                      ]
-                    ]
-                  },
                   "aspect_ratio": {
                     "type": "string",
                     "description": "Specifies the width-to-height ratio of the generated image. Controls the aspect ratio of the output. This field is required.",
@@ -15827,11 +17290,25 @@
                         "description": ""
                       }
                     ]
+                  },
+                  "image_urls": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "description": "An array containing up to 5 and at least 1 URL strings pointing to a reference image.",
+                    "maxItems": 5,
+                    "examples": [
+                      [
+                        "https://static.aiquickdraw.com/tools/example/1767602105243_0MmMCrwq.png"
+                      ]
+                    ]
                   }
                 },
                 "required": [
-                  "image_urls",
-                  "aspect_ratio"
+                  "aspect_ratio",
+                  "image_urls"
                 ],
                 "x-apidog-orders": [
                   "prompt",
@@ -15839,12 +17316,7 @@
                   "image_urls"
                 ],
                 "x-apidog-refs": {},
-                "x--orders": [
-                  "prompt",
-                  "image_urls",
-                  "aspect_ratio"
-                ],
-                "x--ignore-properties": []
+                "x-apidog-ignore-properties": []
               }
             },
             "x-apidog-orders": [
@@ -15852,12 +17324,7 @@
               "callBackUrl",
               "input"
             ],
-            "x--orders": [
-              "model",
-              "callBackUrl",
-              "input"
-            ],
-            "x--ignore-properties": []
+            "x-apidog-ignore-properties": []
           },
           "example": {
             "model": "grok-imagine-image-2-0/image-edit",
@@ -17927,6 +19394,10 @@
                     "examples": [
                       true
                     ]
+                  },
+                  "nsfw_checker": {
+                    "type": "boolean",
+                    "description": "Defaults to false. When false, no additional content filtering is applied and results are returned directly by the model."
                   }
                 },
                 "required": [
@@ -17942,11 +19413,9 @@
                     "$ref": "#/components/schemas/nsfw_checker"
                   }
                 },
-                "x--orders": [
-                  "prompt",
-                  "prompt_optimizer"
-                ],
-                "x--ignore-properties": []
+                "x-apidog-ignore-properties": [
+                  "nsfw_checker"
+                ]
               }
             },
             "x-apidog-orders": [
@@ -17954,12 +19423,7 @@
               "callBackUrl",
               "input"
             ],
-            "x--orders": [
-              "model",
-              "callBackUrl",
-              "input"
-            ],
-            "x--ignore-properties": []
+            "x-apidog-ignore-properties": []
           },
           "example": {
             "model": "hailuo/02-text-to-video-pro",
@@ -18077,6 +19541,10 @@
                     "examples": [
                       true
                     ]
+                  },
+                  "nsfw_checker": {
+                    "type": "boolean",
+                    "description": "Defaults to false. When false, no additional content filtering is applied and results are returned directly by the model."
                   }
                 },
                 "required": [
@@ -18094,12 +19562,9 @@
                     "$ref": "#/components/schemas/nsfw_checker"
                   }
                 },
-                "x--orders": [
-                  "prompt",
-                  "duration",
-                  "prompt_optimizer"
-                ],
-                "x--ignore-properties": []
+                "x-apidog-ignore-properties": [
+                  "nsfw_checker"
+                ]
               }
             },
             "x-apidog-orders": [
@@ -18107,12 +19572,7 @@
               "callBackUrl",
               "input"
             ],
-            "x--orders": [
-              "model",
-              "callBackUrl",
-              "input"
-            ],
-            "x--ignore-properties": []
+            "x-apidog-ignore-properties": []
           },
           "example": {
             "model": "hailuo/02-text-to-video-standard",
@@ -18207,9 +19667,9 @@
                 "description": "Input parameters for the generation task",
                 "properties": {
                   "prompt": {
-                    "description": "Text prompt describing the desired video animation (Max length: 5000 characters)",
+                    "description": "Text prompt describing the desired video animation (Max length: 3000 characters)",
                     "type": "string",
-                    "maxLength": 5000,
+                    "maxLength": 3000,
                     "examples": [
                       "A graceful geisha performs a traditional Japanese dance indoors. She wears a luxurious red kimono with golden floral embroidery, white obi belt, and white tabi socks. Soft and elegant hand movements, expressive pose, sleeves flowing naturally. Scene set in a Japanese tatami room with warm ambient lighting, shoji paper sliding doors, and cherry blossom branches hanging in the foreground. Cinematic, soft depth of field, high detail fabric texture, hyper-realistic, smooth motion."
                     ]
@@ -18372,9 +19832,9 @@
                 "description": "Input parameters for the generation task",
                 "properties": {
                   "prompt": {
-                    "description": "Text prompt describing the desired video animation (Max length: 5000 characters)",
+                    "description": "Text prompt describing the desired video animation (Max length: 3000 characters)",
                     "type": "string",
-                    "maxLength": 5000,
+                    "maxLength": 3000,
                     "examples": [
                       "Two armored medieval knights clash in an intense duel at sunset, cinematic lighting.  Metal armor reflects warm golden light from the sun and the glowing swords. Sparks explode as the swords collide. Dynamic camera movement, shallow depth of field, dramatic slow motion. The scene takes place in an open desert battlefield, dust in the air, warm orange sun behind them, epic atmosphere.  Highly detailed armor textures, realistic reflections, volumetric lighting, cinematic quality."
                     ]
@@ -19815,6 +21275,762 @@
             "scopes": {
               "-Yz2q-5I6ZVGijqnMaLUt": {
                 "undefined": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_title": "HappyWan - Video Prime",
+      "source_url": "https://docs.kie.ai/market/happywan/video-prime.md",
+      "source_file": "/market/happywan/video-prime.md",
+      "servers": [
+        "https://api.kie.ai"
+      ],
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "summary": "HappyWan - Video Prime",
+      "operationId": "happywan-video-prime",
+      "tags": [
+        "docs/en/Market/Video Models/HappyWan"
+      ],
+      "parameters": [],
+      "request": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "type": "string",
+                "description": "The name of the model used to generate videos. This field is required.\n\n- This endpoint must be `happywan/video-prime`",
+                "enum": [
+                  "happywan/video-prime"
+                ],
+                "examples": [
+                  "happywan/video-prime"
+                ],
+                "x-apidog-enum": [
+                  {
+                    "value": "happywan/video-prime",
+                    "name": "",
+                    "description": ""
+                  }
+                ]
+              },
+              "callBackUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "Callback URL for task completion notifications. This parameter is optional. If provided, the system sends a POST request to this URL when the task is completed, regardless of whether it succeeds or fails. If not provided, no callback notification is sent."
+              },
+              "input": {
+                "type": "object",
+                "description": "Parameters for HappyWan Video Prime generation.",
+                "properties": {
+                  "prompt": {
+                    "type": "string",
+                    "maxLength": 20000,
+                    "description": "Text prompt describing the video, up to 20,000 characters. Refer to reference media in array order as Image1, Image2 …, Video1, Video2 … and Audio1, Audio2 …. Optional when at least one image, video or audio input is provided.",
+                    "examples": [
+                      "A red vintage tram climbs a steep street in Lisbon at golden hour, passengers waving from the windows, the bell ringing as it passes the camera. Cinematic, smooth tracking shot."
+                    ]
+                  },
+                  "first_frame_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "URL of the first-frame image (JPG / PNG / WEBP / BMP), used as the first frame of the video. Cannot be used together with `reference_image_urls`, `reference_video_urls` or `reference_audio_urls`."
+                  },
+                  "last_frame_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "URL of the last-frame image (JPG / PNG / WEBP / BMP). Requires `first_frame_url`. Cannot be used together with `reference_image_urls`, `reference_video_urls` or `reference_audio_urls`."
+                  },
+                  "reference_image_urls": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "description": "Up to 10 reference image URLs (JPG / PNG / WEBP / BMP), referred to in the prompt as Image1, Image2 … in array order. Cannot be used together with `first_frame_url` / `last_frame_url`."
+                  },
+                  "reference_video_urls": {
+                    "type": "array",
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "description": "Up to 5 reference video URLs (MP4 / MOV), referred to in the prompt as Video1, Video2 … in array order. Required when `reference_task_type` is `edit` or `extend`. The duration of the input videos is also billed. Cannot be used together with `first_frame_url` / `last_frame_url`."
+                  },
+                  "reference_audio_urls": {
+                    "type": "array",
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "description": "Up to 5 reference audio URLs (MP3 / WAV), referred to in the prompt as Audio1, Audio2 … in array order. Cannot be used together with `first_frame_url` / `last_frame_url`."
+                  },
+                  "reference_task_type": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "reference",
+                      "edit",
+                      "extend"
+                    ],
+                    "default": "auto",
+                    "description": "How the input media are used: `auto` (default, decided by the model), `reference` (use the inputs as references), `edit` (edit the input video) or `extend` (continue the input video). `edit` and `extend` require `reference_video_urls` and only support `aspect_ratio: adaptive`; `edit` only supports `duration: -1`.",
+                    "x-apidog-enum": [
+                      {
+                        "value": "auto",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "reference",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "edit",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "extend",
+                        "name": "",
+                        "description": ""
+                      }
+                    ]
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "enum": [
+                      "480P",
+                      "720P",
+                      "1080P"
+                    ],
+                    "default": "1080P",
+                    "description": "Output resolution. Default: **1080P**. The price depends on the resolution.",
+                    "x-apidog-enum": [
+                      {
+                        "value": "480P",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "720P",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "1080P",
+                        "name": "",
+                        "description": ""
+                      }
+                    ]
+                  },
+                  "aspect_ratio": {
+                    "type": "string",
+                    "enum": [
+                      "adaptive",
+                      "21:9",
+                      "16:9",
+                      "4:3",
+                      "1:1",
+                      "3:4",
+                      "9:16"
+                    ],
+                    "default": "adaptive",
+                    "description": "Aspect ratio of the output video. `adaptive` (default) picks the ratio from the input media and prompt. `edit` and `extend` only support `adaptive`.",
+                    "x-apidog-enum": [
+                      {
+                        "value": "adaptive",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "21:9",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "16:9",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "4:3",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "1:1",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "3:4",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "9:16",
+                        "name": "",
+                        "description": ""
+                      }
+                    ]
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "minimum": -1,
+                    "maximum": 45,
+                    "default": -1,
+                    "description": "Length of the output video in seconds: `-1` (default, the model picks a suitable length) or a whole number from 2 to 45. When `reference_task_type` is `edit`, only `-1` is supported.",
+                    "examples": [
+                      -1
+                    ]
+                  },
+                  "audio": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Whether the output video has sound. Default: true. Set to false for a video without an audio track."
+                  },
+                  "nsfw_checker": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Defaults to false. When false, no additional content filtering is applied and results are returned directly by the model."
+                  }
+                },
+                "x-apidog-orders": [
+                  "prompt",
+                  "first_frame_url",
+                  "last_frame_url",
+                  "reference_image_urls",
+                  "reference_video_urls",
+                  "reference_audio_urls",
+                  "reference_task_type",
+                  "resolution",
+                  "aspect_ratio",
+                  "duration",
+                  "audio",
+                  "nsfw_checker"
+                ],
+                "x-apidog-ignore-properties": []
+              }
+            },
+            "x-apidog-refs": {},
+            "x-apidog-orders": [
+              "model",
+              "callBackUrl",
+              "input"
+            ],
+            "required": [
+              "model",
+              "input"
+            ],
+            "x-apidog-ignore-properties": []
+          },
+          "example": null,
+          "examples": {
+            "1": {
+              "value": {
+                "model": "happywan/video-prime",
+                "callBackUrl": "https://your-domain.com/api/callback",
+                "input": {
+                  "prompt": "A red vintage tram climbs a steep street in Lisbon at golden hour, passengers waving from the windows, the bell ringing as it passes the camera. Cinematic, smooth tracking shot.",
+                  "resolution": "1080P",
+                  "aspect_ratio": "16:9",
+                  "duration": 10,
+                  "audio": true
+                }
+              },
+              "summary": "Text to Video"
+            },
+            "2": {
+              "value": {
+                "model": "happywan/video-prime",
+                "callBackUrl": "https://your-domain.com/api/callback",
+                "input": {
+                  "prompt": "The girl slowly turns toward the camera and smiles as the light shifts from cool to warm.",
+                  "first_frame_url": "https://example.com/first-frame.png",
+                  "last_frame_url": "https://example.com/last-frame.png",
+                  "resolution": "720P",
+                  "aspect_ratio": "adaptive",
+                  "duration": 5,
+                  "audio": true
+                }
+              },
+              "summary": "First and last frames to Video"
+            },
+            "3": {
+              "value": {
+                "model": "happywan/video-prime",
+                "callBackUrl": "https://your-domain.com/api/callback",
+                "input": {
+                  "prompt": "The woman in Image1 walks into the cafe in Image2 and sings along to Audio1, the camera slowly circling her.",
+                  "reference_image_urls": [
+                    "https://example.com/person.png",
+                    "https://example.com/cafe.png"
+                  ],
+                  "reference_audio_urls": [
+                    "https://example.com/song.mp3"
+                  ],
+                  "reference_task_type": "reference",
+                  "resolution": "1080P",
+                  "aspect_ratio": "9:16",
+                  "duration": 8,
+                  "audio": true
+                }
+              },
+              "summary": "Reference images and audio"
+            },
+            "4": {
+              "value": {
+                "model": "happywan/video-prime",
+                "callBackUrl": "https://your-domain.com/api/callback",
+                "input": {
+                  "prompt": "Change the season in Video1 to winter: snow on the ground and falling snowflakes, keep the people and camera movement the same.",
+                  "reference_video_urls": [
+                    "https://example.com/input-video.mp4"
+                  ],
+                  "reference_task_type": "edit",
+                  "resolution": "720P",
+                  "aspect_ratio": "adaptive",
+                  "duration": -1,
+                  "audio": true
+                }
+              },
+              "summary": "Edit a video"
+            },
+            "5": {
+              "value": {
+                "model": "happywan/video-prime",
+                "callBackUrl": "https://your-domain.com/api/callback",
+                "input": {
+                  "prompt": "Continue Video1: the drone keeps flying over the coastline and rises to reveal the whole bay at sunset.",
+                  "reference_video_urls": [
+                    "https://example.com/input-video.mp4"
+                  ],
+                  "reference_task_type": "extend",
+                  "resolution": "1080P",
+                  "aspect_ratio": "adaptive",
+                  "duration": 10,
+                  "audio": true
+                }
+              },
+              "summary": "Extend a video"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Request successful.",
+          "content_types": [
+            "application/json"
+          ]
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": [],
+          "x-apidog": {
+            "schemeGroups": [
+              {
+                "id": "kn8M4YUlc5i0A0179ezwx",
+                "schemeIds": [
+                  "BearerAuth"
+                ]
+              }
+            ],
+            "required": true,
+            "use": {
+              "id": "kn8M4YUlc5i0A0179ezwx"
+            },
+            "scopes": {
+              "kn8M4YUlc5i0A0179ezwx": {
+                "BearerAuth": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_title": "HappyWan - Video",
+      "source_url": "https://docs.kie.ai/market/happywan/video.md",
+      "source_file": "/market/happywan/video.md",
+      "servers": [
+        "https://api.kie.ai"
+      ],
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "summary": "HappyWan - Video",
+      "operationId": "happywan-video",
+      "tags": [
+        "docs/en/Market/Video Models/HappyWan"
+      ],
+      "parameters": [],
+      "request": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "type": "string",
+                "description": "The name of the model used to generate videos. This field is required.\n\n- This endpoint must be `happywan/video`",
+                "enum": [
+                  "happywan/video"
+                ],
+                "examples": [
+                  "happywan/video"
+                ],
+                "x-apidog-enum": [
+                  {
+                    "value": "happywan/video",
+                    "name": "",
+                    "description": ""
+                  }
+                ]
+              },
+              "callBackUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "The callback URL for task completion notifications. This parameter is optional. If provided, the system will send a POST request to this URL when the task is completed, regardless of whether it succeeds or fails. If not provided, no callback notification will be sent."
+              },
+              "input": {
+                "type": "object",
+                "description": "Parameters for HappyWan Video generation.",
+                "properties": {
+                  "prompt": {
+                    "type": "string",
+                    "maxLength": 20000,
+                    "description": "Text prompt describing the video, up to 20,000 characters. Refer to reference media in array order as Image1, Image2 …, Video1, Video2 … and Audio1, Audio2 …. Optional when at least one image, video or audio input is provided.",
+                    "examples": [
+                      "A red vintage tram climbs a steep street in Lisbon at golden hour, passengers waving from the windows, the bell ringing as it passes the camera. Cinematic, smooth tracking shot."
+                    ]
+                  },
+                  "first_frame_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "URL of the first-frame image (JPG / PNG / WEBP / BMP), used as the first frame of the video. Cannot be used together with `reference_image_urls`, `reference_video_urls` or `reference_audio_urls`."
+                  },
+                  "last_frame_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "URL of the last-frame image (JPG / PNG / WEBP / BMP). Requires `first_frame_url`. Cannot be used together with `reference_image_urls`, `reference_video_urls` or `reference_audio_urls`."
+                  },
+                  "reference_image_urls": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "description": "Up to 10 reference image URLs (JPG / PNG / WEBP / BMP), referred to in the prompt as Image1, Image2 … in array order. Cannot be used together with `first_frame_url` / `last_frame_url`."
+                  },
+                  "reference_video_urls": {
+                    "type": "array",
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "description": "Up to 5 reference video URLs (MP4 / MOV), referred to in the prompt as Video1, Video2 … in array order. Required when `reference_task_type` is `edit` or `extend`. The duration of the input videos is also billed. Cannot be used together with `first_frame_url` / `last_frame_url`."
+                  },
+                  "reference_audio_urls": {
+                    "type": "array",
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "description": "Up to 5 reference audio URLs (MP3 / WAV), referred to in the prompt as Audio1, Audio2 … in array order. Cannot be used together with `first_frame_url` / `last_frame_url`."
+                  },
+                  "reference_task_type": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "reference",
+                      "edit",
+                      "extend"
+                    ],
+                    "default": "auto",
+                    "description": "How the input media are used: `auto` (default, decided by the model), `reference` (use the inputs as references), `edit` (edit the input video) or `extend` (continue the input video). `edit` and `extend` require `reference_video_urls` and only support `aspect_ratio: adaptive`; `edit` only supports `duration: -1`.",
+                    "x-apidog-enum": [
+                      {
+                        "value": "auto",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "reference",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "edit",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "extend",
+                        "name": "",
+                        "description": ""
+                      }
+                    ]
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "enum": [
+                      "480P",
+                      "720P",
+                      "1080P"
+                    ],
+                    "default": "1080P",
+                    "description": "Output resolution. Default: **1080P**. The price depends on the resolution.",
+                    "x-apidog-enum": [
+                      {
+                        "value": "480P",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "720P",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "1080P",
+                        "name": "",
+                        "description": ""
+                      }
+                    ]
+                  },
+                  "aspect_ratio": {
+                    "type": "string",
+                    "enum": [
+                      "adaptive",
+                      "21:9",
+                      "16:9",
+                      "4:3",
+                      "1:1",
+                      "3:4",
+                      "9:16"
+                    ],
+                    "default": "adaptive",
+                    "description": "Aspect ratio of the output video. `adaptive` (default) picks the ratio from the input media and prompt. `edit` and `extend` only support `adaptive`.",
+                    "x-apidog-enum": [
+                      {
+                        "value": "adaptive",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "21:9",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "16:9",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "4:3",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "1:1",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "3:4",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "9:16",
+                        "name": "",
+                        "description": ""
+                      }
+                    ]
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "minimum": -1,
+                    "maximum": 45,
+                    "default": -1,
+                    "description": "Length of the output video in seconds: `-1` (default, the model picks a suitable length) or a whole number from 2 to 45. When `reference_task_type` is `edit`, only `-1` is supported.",
+                    "examples": [
+                      -1
+                    ]
+                  },
+                  "audio": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Whether the output video has sound. Default: true. Set to false for a video without an audio track."
+                  },
+                  "nsfw_checker": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Defaults to false. When false, no additional content filtering is applied and results are returned directly by the model."
+                  }
+                },
+                "x-apidog-orders": [
+                  "prompt",
+                  "first_frame_url",
+                  "last_frame_url",
+                  "reference_image_urls",
+                  "reference_video_urls",
+                  "reference_audio_urls",
+                  "reference_task_type",
+                  "resolution",
+                  "aspect_ratio",
+                  "duration",
+                  "audio",
+                  "nsfw_checker"
+                ],
+                "x-apidog-ignore-properties": []
+              }
+            },
+            "x-apidog-refs": {},
+            "x-apidog-orders": [
+              "model",
+              "callBackUrl",
+              "input"
+            ],
+            "required": [
+              "model",
+              "input"
+            ],
+            "x-apidog-ignore-properties": []
+          },
+          "example": null,
+          "examples": {
+            "1": {
+              "value": {
+                "model": "happywan/video",
+                "callBackUrl": "https://your-domain.com/api/callback",
+                "input": {
+                  "prompt": "A red vintage tram climbs a steep street in Lisbon at golden hour, passengers waving from the windows, the bell ringing as it passes the camera. Cinematic, smooth tracking shot.",
+                  "resolution": "1080P",
+                  "aspect_ratio": "16:9",
+                  "duration": 10,
+                  "audio": true
+                }
+              },
+              "summary": "Text to Video"
+            },
+            "2": {
+              "value": {
+                "model": "happywan/video",
+                "callBackUrl": "https://your-domain.com/api/callback",
+                "input": {
+                  "prompt": "The girl slowly turns toward the camera and smiles as the light shifts from cool to warm.",
+                  "first_frame_url": "https://example.com/first-frame.png",
+                  "last_frame_url": "https://example.com/last-frame.png",
+                  "resolution": "720P",
+                  "aspect_ratio": "adaptive",
+                  "duration": 5,
+                  "audio": true
+                }
+              },
+              "summary": "First and last frames to Video"
+            },
+            "3": {
+              "value": {
+                "model": "happywan/video",
+                "callBackUrl": "https://your-domain.com/api/callback",
+                "input": {
+                  "prompt": "The woman in Image1 walks into the cafe in Image2 and sings along to Audio1, the camera slowly circling her.",
+                  "reference_image_urls": [
+                    "https://example.com/person.png",
+                    "https://example.com/cafe.png"
+                  ],
+                  "reference_audio_urls": [
+                    "https://example.com/song.mp3"
+                  ],
+                  "reference_task_type": "reference",
+                  "resolution": "1080P",
+                  "aspect_ratio": "9:16",
+                  "duration": 8,
+                  "audio": true
+                }
+              },
+              "summary": "Reference images and audio"
+            },
+            "4": {
+              "value": {
+                "model": "happywan/video",
+                "callBackUrl": "https://your-domain.com/api/callback",
+                "input": {
+                  "prompt": "Change the season in Video1 to winter: snow on the ground and falling snowflakes, keep the people and camera movement the same.",
+                  "reference_video_urls": [
+                    "https://example.com/input-video.mp4"
+                  ],
+                  "reference_task_type": "edit",
+                  "resolution": "720P",
+                  "aspect_ratio": "adaptive",
+                  "duration": -1,
+                  "audio": true
+                }
+              },
+              "summary": "Edit a video"
+            },
+            "5": {
+              "value": {
+                "model": "happywan/video",
+                "callBackUrl": "https://your-domain.com/api/callback",
+                "input": {
+                  "prompt": "Continue Video1: the drone keeps flying over the coastline and rises to reveal the whole bay at sunset.",
+                  "reference_video_urls": [
+                    "https://example.com/input-video.mp4"
+                  ],
+                  "reference_task_type": "extend",
+                  "resolution": "1080P",
+                  "aspect_ratio": "adaptive",
+                  "duration": 10,
+                  "audio": true
+                }
+              },
+              "summary": "Extend a video"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Request successful.",
+          "content_types": [
+            "application/json"
+          ]
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": [],
+          "x-apidog": {
+            "schemeGroups": [
+              {
+                "id": "kn8M4YUlc5i0A0179ezwx",
+                "schemeIds": [
+                  "BearerAuth"
+                ]
+              }
+            ],
+            "required": true,
+            "use": {
+              "id": "kn8M4YUlc5i0A0179ezwx"
+            },
+            "scopes": {
+              "kn8M4YUlc5i0A0179ezwx": {
+                "BearerAuth": []
               }
             }
           }
@@ -24119,6 +26335,13 @@
                       "https://file.aiquickdraw.com/custom-page/akr/section-images/1755256297923kmjpynul.png"
                     ]
                   },
+                  "tail_image_url": {
+                    "type": "string",
+                    "description": "Tail frame image of video (File URL after upload, not file content; Accepted types: image/jpeg, image/png; Max size: 10.0MB)",
+                    "examples": [
+                      "https://file.aiquickdraw.com/custom-page/akr/section-images/1755256297923kmjpynul.png"
+                    ]
+                  },
                   "duration": {
                     "description": "Required. \"5\" or \"10\" (seconds).",
                     "type": "string",
@@ -24147,13 +26370,6 @@
                     "examples": [
                       0.5
                     ]
-                  },
-                  "tail_image_url": {
-                    "type": "string",
-                    "description": "Tail frame image of video (File URL after upload, not file content; Accepted types: image/jpeg, image/png; Max size: 10.0MB)",
-                    "examples": [
-                      "https://file.aiquickdraw.com/custom-page/akr/section-images/1755256297923kmjpynul.png"
-                    ]
                   }
                 },
                 "required": [
@@ -24169,15 +26385,7 @@
                   "negative_prompt",
                   "cfg_scale"
                 ],
-                "x--orders": [
-                  "prompt",
-                  "image_url",
-                  "duration",
-                  "negative_prompt",
-                  "cfg_scale",
-                  "tail_image_url"
-                ],
-                "x--ignore-properties": []
+                "x-apidog-ignore-properties": []
               }
             },
             "x-apidog-orders": [
@@ -24185,12 +26393,7 @@
               "callBackUrl",
               "input"
             ],
-            "x--orders": [
-              "model",
-              "callBackUrl",
-              "input"
-            ],
-            "x--ignore-properties": []
+            "x-apidog-ignore-properties": []
           },
           "example": {
             "model": "kling/v2-5-turbo-image-to-video-pro",
@@ -28243,6 +30446,178 @@
       ]
     },
     {
+      "source_title": "LongCat Avatar 1.6",
+      "source_url": "https://docs.kie.ai/market/longcat/avatar-1-6.md",
+      "source_file": "/market/longcat/avatar-1-6.md",
+      "servers": [
+        "https://api.kie.ai"
+      ],
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "summary": "LongCat Avatar 1.6",
+      "operationId": "longcat-avatar-1-6",
+      "tags": [
+        "docs/en/Market/Video Models/LongCat"
+      ],
+      "parameters": [],
+      "request": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "model",
+              "input"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "description": "The name of the model used for the generation task. Used for LongCat Avatar 1.6.",
+                "enum": [
+                  "longcat/avatar-1-6"
+                ],
+                "default": "longcat/avatar-1-6",
+                "x-apidog-enum": [
+                  {
+                    "value": "longcat/avatar-1-6",
+                    "name": "",
+                    "description": ""
+                  }
+                ]
+              },
+              "callBackUrl": {
+                "type": "string",
+                "description": "The callback URL after the task is completed.",
+                "format": "uri"
+              },
+              "input": {
+                "type": "object",
+                "required": [
+                  "image_url",
+                  "audio_url"
+                ],
+                "properties": {
+                  "image_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Public URL of one image of a single speaking subject (person, cartoon or 3D character). JPG / PNG / WEBP, up to 20 MB, width and height at least 256 px. The video follows the image's aspect ratio (center-cropped to the nearest supported size).",
+                    "examples": [
+                      "https://static.aiquickdraw.com/tools/example/1796631642253_pp0GxvLx.jpg"
+                    ]
+                  },
+                  "audio_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Public URL of the speech or singing audio, 1–180 seconds, up to 50 MB. The video is as long as the audio and keeps it as the soundtrack.",
+                    "examples": [
+                      "https://static.aiquickdraw.com/tools/example/1796631650110_4atCpS80.wav"
+                    ]
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "description": "Optional, up to 2,000 characters (English recommended). Describe the speaker's expression, head and hand movement and the camera. If omitted, the subject talks naturally.",
+                    "examples": [
+                      "She speaks warmly to the camera with natural head movement and a gentle smile. Static medium close-up."
+                    ]
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "enum": [
+                      "480p",
+                      "720p"
+                    ],
+                    "default": "720p",
+                    "description": "Output resolution, lowercase: 480p or 720p. Billing depends on resolution. Output is 25 fps.",
+                    "examples": [
+                      "720p"
+                    ],
+                    "x-apidog-enum": [
+                      {
+                        "value": "480p",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "720p",
+                        "name": "",
+                        "description": ""
+                      }
+                    ]
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647,
+                    "description": "Optional random seed (0–2147483647). The same seed with the same inputs gives the same video. Random if omitted."
+                  },
+                  "nsfw_checker": {
+                    "type": "boolean",
+                    "description": "Optional. Every request's prompt and image are reviewed before generation, whether this is true, false or omitted; a flagged request fails and is not charged."
+                  }
+                },
+                "x-apidog-orders": [
+                  "image_url",
+                  "audio_url",
+                  "prompt",
+                  "resolution",
+                  "seed",
+                  "nsfw_checker"
+                ],
+                "x-apidog-ignore-properties": []
+              }
+            },
+            "x-apidog-orders": [
+              "model",
+              "callBackUrl",
+              "input"
+            ],
+            "examples": [
+              {
+                "model": "longcat/avatar-1-6",
+                "callBackUrl": "https://your-domain.com/api/callback",
+                "input": {
+                  "image_url": "https://static.aiquickdraw.com/tools/example/1796631642253_pp0GxvLx.jpg",
+                  "audio_url": "https://static.aiquickdraw.com/tools/example/1796631650110_4atCpS80.wav",
+                  "prompt": "She speaks warmly to the camera with natural head movement and a gentle smile. Static medium close-up.",
+                  "resolution": "720p"
+                }
+              }
+            ],
+            "x-apidog-ignore-properties": []
+          },
+          "example": null,
+          "examples": {}
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "success",
+          "content_types": [
+            "application/json"
+          ]
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": [],
+          "x-apidog": {
+            "schemeGroups": [
+              {
+                "id": "e5011825f4be4df6ad511",
+                "schemeIds": [
+                  "BearerAuth"
+                ]
+              }
+            ],
+            "required": true,
+            "use": {
+              "id": "e5011825f4be4df6ad511"
+            }
+          }
+        }
+      ]
+    },
+    {
       "source_title": "LTX 2.5 Fast Audio-to-Video",
       "source_url": "https://docs.kie.ai/market/ltx/2-5-fast-audio-to-video.md",
       "source_file": "/market/ltx/2-5-fast-audio-to-video.md",
@@ -29476,682 +31851,6 @@
                   "fps": 24,
                   "duration": 10,
                   "aspect_ratio": "16:9"
-                }
-              }
-            ],
-            "x-apidog-ignore-properties": []
-          },
-          "example": null,
-          "examples": {}
-        }
-      },
-      "responses": {
-        "200": {
-          "description": "success",
-          "content_types": [
-            "application/json"
-          ]
-        }
-      },
-      "security": [
-        {
-          "BearerAuth": [],
-          "x-apidog": {
-            "schemeGroups": [
-              {
-                "id": "e5011825f4be4df6ad511",
-                "schemeIds": [
-                  "BearerAuth"
-                ]
-              }
-            ],
-            "required": true,
-            "use": {
-              "id": "e5011825f4be4df6ad511"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "source_title": "MAGI-2 Image-to-Video",
-      "source_url": "https://docs.kie.ai/market/magi-2/image-to-video.md",
-      "source_file": "/market/magi-2/image-to-video.md",
-      "servers": [
-        "https://api.kie.ai"
-      ],
-      "method": "POST",
-      "path": "/api/v1/jobs/createTask",
-      "summary": "MAGI-2 Image-to-Video",
-      "operationId": "magi-2-image-to-video",
-      "tags": [
-        "docs/en/Market/Video Models/MAGI-2"
-      ],
-      "parameters": [],
-      "request": {
-        "application/json": {
-          "schema": {
-            "type": "object",
-            "required": [
-              "model",
-              "input"
-            ],
-            "properties": {
-              "model": {
-                "type": "string",
-                "description": "The name of the model used for the generation task. Used for MAGI-2 image-to-video.",
-                "enum": [
-                  "magi-2/image-to-video"
-                ],
-                "default": "magi-2/image-to-video",
-                "x-apidog-enum": [
-                  {
-                    "value": "magi-2/image-to-video",
-                    "name": "",
-                    "description": ""
-                  }
-                ]
-              },
-              "callBackUrl": {
-                "type": "string",
-                "description": "The callback URL after the task is completed.",
-                "format": "uri"
-              },
-              "input": {
-                "type": "object",
-                "required": [
-                  "first_frame_url"
-                ],
-                "properties": {
-                  "first_frame_url": {
-                    "type": "string",
-                    "format": "uri",
-                    "description": "Public URL of the first-frame image (JPG / PNG / WEBP). The video starts from this image, and the output follows its aspect ratio.",
-                    "examples": [
-                      "https://static.aiquickdraw.com/tools/example/1795511889736_JtvqK0LK.jpg"
-                    ]
-                  },
-                  "last_frame_url": {
-                    "type": "string",
-                    "format": "uri",
-                    "description": "Optional. Public URL of the last-frame image (JPG / PNG / WEBP). If provided, the video ends on this image.",
-                    "examples": [
-                      "https://example.com/last-frame.jpg"
-                    ]
-                  },
-                  "prompt": {
-                    "type": "string",
-                    "maxLength": 15000,
-                    "description": "Optional text prompt, up to 15,000 characters. Describe the motion, camera moves and sound; put dialogue in quotes. If omitted, the image is animated on its own.",
-                    "examples": [
-                      "The scene comes to life from the first frame: the camera slowly pushes in while the main subject moves naturally and light and background details shift gently. Sound: ambience that matches the scene, continuing to the very last frame."
-                    ]
-                  },
-                  "duration": {
-                    "type": "integer",
-                    "minimum": 4,
-                    "maximum": 30,
-                    "default": 5,
-                    "description": "Video length in seconds: any whole number from 4 to 30. Billed per second of video.",
-                    "examples": [
-                      5
-                    ]
-                  },
-                  "resolution": {
-                    "type": "string",
-                    "enum": [
-                      "1080p"
-                    ],
-                    "default": "1080p",
-                    "description": "Output resolution. Only 1080p is available.",
-                    "examples": [
-                      "1080p"
-                    ],
-                    "x-apidog-enum": [
-                      {
-                        "value": "1080p",
-                        "name": "",
-                        "description": ""
-                      }
-                    ]
-                  },
-                  "generate_audio": {
-                    "type": "boolean",
-                    "default": true,
-                    "description": "Whether to generate sound with the video (dialogue, sound effects, ambience). Set to false for a silent video; the price is the same.",
-                    "examples": [
-                      true
-                    ]
-                  },
-                  "seed": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 2147483647,
-                    "description": "Optional random seed (0–2147483647). Random if omitted."
-                  }
-                },
-                "x-apidog-orders": [
-                  "first_frame_url",
-                  "last_frame_url",
-                  "prompt",
-                  "duration",
-                  "resolution",
-                  "generate_audio",
-                  "seed"
-                ],
-                "x-apidog-ignore-properties": []
-              }
-            },
-            "x-apidog-orders": [
-              "model",
-              "callBackUrl",
-              "input"
-            ],
-            "examples": [
-              {
-                "model": "magi-2/image-to-video",
-                "callBackUrl": "https://example.com/callback",
-                "input": {
-                  "first_frame_url": "https://static.aiquickdraw.com/tools/example/1795511889736_JtvqK0LK.jpg",
-                  "prompt": "The scene comes to life from the first frame: the camera slowly pushes in while the main subject moves naturally and light and background details shift gently. Sound: ambience that matches the scene, continuing to the very last frame.",
-                  "duration": 5,
-                  "resolution": "1080p",
-                  "generate_audio": true
-                }
-              }
-            ],
-            "x-apidog-ignore-properties": []
-          },
-          "example": null,
-          "examples": {}
-        }
-      },
-      "responses": {
-        "200": {
-          "description": "success",
-          "content_types": [
-            "application/json"
-          ]
-        }
-      },
-      "security": [
-        {
-          "BearerAuth": [],
-          "x-apidog": {
-            "schemeGroups": [
-              {
-                "id": "e5011825f4be4df6ad511",
-                "schemeIds": [
-                  "BearerAuth"
-                ]
-              }
-            ],
-            "required": true,
-            "use": {
-              "id": "e5011825f4be4df6ad511"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "source_title": "MAGI-2 Reference-to-Video",
-      "source_url": "https://docs.kie.ai/market/magi-2/reference-to-video.md",
-      "source_file": "/market/magi-2/reference-to-video.md",
-      "servers": [
-        "https://api.kie.ai"
-      ],
-      "method": "POST",
-      "path": "/api/v1/jobs/createTask",
-      "summary": "MAGI-2 Reference-to-Video",
-      "operationId": "magi-2-reference-to-video",
-      "tags": [
-        "docs/en/Market/Video Models/MAGI-2"
-      ],
-      "parameters": [],
-      "request": {
-        "application/json": {
-          "schema": {
-            "type": "object",
-            "required": [
-              "model",
-              "input"
-            ],
-            "properties": {
-              "model": {
-                "type": "string",
-                "description": "The name of the model used for the generation task. Used for MAGI-2 reference-to-video.",
-                "enum": [
-                  "magi-2/reference-to-video"
-                ],
-                "default": "magi-2/reference-to-video",
-                "x-apidog-enum": [
-                  {
-                    "value": "magi-2/reference-to-video",
-                    "name": "",
-                    "description": ""
-                  }
-                ]
-              },
-              "callBackUrl": {
-                "type": "string",
-                "description": "The callback URL after the task is completed.",
-                "format": "uri"
-              },
-              "input": {
-                "type": "object",
-                "required": [
-                  "prompt"
-                ],
-                "properties": {
-                  "prompt": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 15000,
-                    "description": "Text prompt, up to 15,000 characters. Describe the subjects, action, camera moves and sound, and how the reference files should be used; put dialogue in quotes.",
-                    "examples": [
-                      "Use the person in the first reference image as the lead and keep her face, hair and outfit exactly the same. She walks into a sunlit flower market, picks up a bunch of white tulips, turns to the camera and says: \"These are for you.\" Slow tracking shot, shallow depth of field. Sound: soft market chatter, birdsong and her voice, continuing to the very last frame."
-                    ]
-                  },
-                  "reference_image_urls": {
-                    "type": "array",
-                    "description": "Reference images: up to 10 public URLs (JPG / PNG / WEBP). Provide at least one reference image, video or audio clip.",
-                    "maxItems": 10,
-                    "items": {
-                      "type": "string",
-                      "format": "uri",
-                      "pattern": "^https?://"
-                    },
-                    "examples": [
-                      [
-                        "https://static.aiquickdraw.com/tools/example/1795511889736_JtvqK0LK.jpg"
-                      ]
-                    ]
-                  },
-                  "reference_video_urls": {
-                    "type": "array",
-                    "description": "Reference videos: up to 5 public URLs (MP4 / MOV). Each video must be 2–30 seconds long, and all reference videos together at most 30 seconds. Provide at least one reference image, video or audio clip.",
-                    "maxItems": 5,
-                    "items": {
-                      "type": "string",
-                      "format": "uri",
-                      "pattern": "^https?://"
-                    },
-                    "examples": [
-                      [
-                        "https://example.com/reference-video.mp4"
-                      ]
-                    ]
-                  },
-                  "reference_audio_urls": {
-                    "type": "array",
-                    "description": "Reference audio clips: up to 5 public URLs (MP3 / WAV). Each clip must be 2–30 seconds long, and all reference audio clips together at most 30 seconds. Provide at least one reference image, video or audio clip.",
-                    "maxItems": 5,
-                    "items": {
-                      "type": "string",
-                      "format": "uri",
-                      "pattern": "^https?://"
-                    },
-                    "examples": [
-                      [
-                        "https://static.aiquickdraw.com/tools/example/1795511918570_9Zj2ucrL.wav"
-                      ]
-                    ]
-                  },
-                  "duration": {
-                    "type": "integer",
-                    "minimum": 4,
-                    "maximum": 30,
-                    "default": 5,
-                    "description": "Video length in seconds: any whole number from 4 to 30. Billed per second of video; reference files do not add to the price.",
-                    "examples": [
-                      5
-                    ]
-                  },
-                  "aspect_ratio": {
-                    "type": "string",
-                    "enum": [
-                      "21:9",
-                      "16:9",
-                      "4:3",
-                      "1:1",
-                      "3:4",
-                      "9:16"
-                    ],
-                    "default": "16:9",
-                    "description": "Aspect ratio of the video.",
-                    "examples": [
-                      "16:9"
-                    ],
-                    "x-apidog-enum": [
-                      {
-                        "value": "21:9",
-                        "name": "",
-                        "description": ""
-                      },
-                      {
-                        "value": "16:9",
-                        "name": "",
-                        "description": ""
-                      },
-                      {
-                        "value": "4:3",
-                        "name": "",
-                        "description": ""
-                      },
-                      {
-                        "value": "1:1",
-                        "name": "",
-                        "description": ""
-                      },
-                      {
-                        "value": "3:4",
-                        "name": "",
-                        "description": ""
-                      },
-                      {
-                        "value": "9:16",
-                        "name": "",
-                        "description": ""
-                      }
-                    ]
-                  },
-                  "resolution": {
-                    "type": "string",
-                    "enum": [
-                      "1080p"
-                    ],
-                    "default": "1080p",
-                    "description": "Output resolution. Only 1080p is available.",
-                    "examples": [
-                      "1080p"
-                    ],
-                    "x-apidog-enum": [
-                      {
-                        "value": "1080p",
-                        "name": "",
-                        "description": ""
-                      }
-                    ]
-                  },
-                  "generate_audio": {
-                    "type": "boolean",
-                    "default": true,
-                    "description": "Whether to generate sound with the video (dialogue, sound effects, ambience). Set to false for a silent video; the price is the same.",
-                    "examples": [
-                      true
-                    ]
-                  },
-                  "seed": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 2147483647,
-                    "description": "Optional random seed (0–2147483647). Random if omitted."
-                  }
-                },
-                "allOf": [
-                  {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "string"
-                      }
-                    ]
-                  }
-                ],
-                "x-apidog-orders": [
-                  "prompt",
-                  "reference_image_urls",
-                  "reference_video_urls",
-                  "reference_audio_urls",
-                  "duration",
-                  "aspect_ratio",
-                  "resolution",
-                  "generate_audio",
-                  "seed"
-                ],
-                "x-apidog-ignore-properties": []
-              }
-            },
-            "x-apidog-orders": [
-              "model",
-              "callBackUrl",
-              "input"
-            ],
-            "examples": [
-              {
-                "model": "magi-2/reference-to-video",
-                "callBackUrl": "https://example.com/callback",
-                "input": {
-                  "prompt": "Use the person in the first reference image as the lead and keep her face, hair and outfit exactly the same. She walks into a sunlit flower market, picks up a bunch of white tulips, turns to the camera and says: \"These are for you.\" Slow tracking shot, shallow depth of field. Sound: soft market chatter, birdsong and her voice, continuing to the very last frame.",
-                  "reference_image_urls": [
-                    "https://static.aiquickdraw.com/tools/example/1795511889736_JtvqK0LK.jpg"
-                  ],
-                  "reference_audio_urls": [
-                    "https://static.aiquickdraw.com/tools/example/1795511918570_9Zj2ucrL.wav"
-                  ],
-                  "duration": 5,
-                  "aspect_ratio": "16:9",
-                  "resolution": "1080p",
-                  "generate_audio": true
-                }
-              }
-            ],
-            "x-apidog-ignore-properties": []
-          },
-          "example": null,
-          "examples": {}
-        }
-      },
-      "responses": {
-        "200": {
-          "description": "success",
-          "content_types": [
-            "application/json"
-          ]
-        }
-      },
-      "security": [
-        {
-          "BearerAuth": [],
-          "x-apidog": {
-            "schemeGroups": [
-              {
-                "id": "e5011825f4be4df6ad511",
-                "schemeIds": [
-                  "BearerAuth"
-                ]
-              }
-            ],
-            "required": true,
-            "use": {
-              "id": "e5011825f4be4df6ad511"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "source_title": "MAGI-2 Text-to-Video",
-      "source_url": "https://docs.kie.ai/market/magi-2/text-to-video.md",
-      "source_file": "/market/magi-2/text-to-video.md",
-      "servers": [
-        "https://api.kie.ai"
-      ],
-      "method": "POST",
-      "path": "/api/v1/jobs/createTask",
-      "summary": "MAGI-2 Text-to-Video",
-      "operationId": "magi-2-text-to-video",
-      "tags": [
-        "docs/en/Market/Video Models/MAGI-2"
-      ],
-      "parameters": [],
-      "request": {
-        "application/json": {
-          "schema": {
-            "type": "object",
-            "required": [
-              "model",
-              "input"
-            ],
-            "properties": {
-              "model": {
-                "type": "string",
-                "description": "The name of the model used for the generation task. Used for MAGI-2 text-to-video.",
-                "enum": [
-                  "magi-2/text-to-video"
-                ],
-                "default": "magi-2/text-to-video",
-                "x-apidog-enum": [
-                  {
-                    "value": "magi-2/text-to-video",
-                    "name": "",
-                    "description": ""
-                  }
-                ]
-              },
-              "callBackUrl": {
-                "type": "string",
-                "description": "The callback URL after the task is completed.",
-                "format": "uri"
-              },
-              "input": {
-                "type": "object",
-                "required": [
-                  "prompt"
-                ],
-                "properties": {
-                  "prompt": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 15000,
-                    "description": "Text prompt, up to 15,000 characters. Describe the subjects, action, camera moves and sound; put dialogue in quotes.",
-                    "examples": [
-                      "Shot 1: A wide shot of a tiny noodle stall in a rainy night market, steam rising from the pots under a glowing red neon sign with exactly three capital letters, K, I and E, spelling the short word \"KIE\" and nothing else, with no fourth letter. Hard cut to Shot 2: a close-up of the cook, a woman in her fifties in a white headscarf, flipping noodles in a flaming wok; she looks up at the camera, grins and says: \"Best noodles in town!\" Sound: rain drumming on the canvas awning, the wok sizzling, distant traffic and her clear voice, continuing to the very last frame."
-                    ]
-                  },
-                  "duration": {
-                    "type": "integer",
-                    "minimum": 4,
-                    "maximum": 30,
-                    "default": 5,
-                    "description": "Video length in seconds: any whole number from 4 to 30. Billed per second of video.",
-                    "examples": [
-                      5
-                    ]
-                  },
-                  "aspect_ratio": {
-                    "type": "string",
-                    "enum": [
-                      "21:9",
-                      "16:9",
-                      "4:3",
-                      "1:1",
-                      "3:4",
-                      "9:16"
-                    ],
-                    "default": "16:9",
-                    "description": "Aspect ratio of the video.",
-                    "examples": [
-                      "16:9"
-                    ],
-                    "x-apidog-enum": [
-                      {
-                        "value": "21:9",
-                        "name": "",
-                        "description": ""
-                      },
-                      {
-                        "value": "16:9",
-                        "name": "",
-                        "description": ""
-                      },
-                      {
-                        "value": "4:3",
-                        "name": "",
-                        "description": ""
-                      },
-                      {
-                        "value": "1:1",
-                        "name": "",
-                        "description": ""
-                      },
-                      {
-                        "value": "3:4",
-                        "name": "",
-                        "description": ""
-                      },
-                      {
-                        "value": "9:16",
-                        "name": "",
-                        "description": ""
-                      }
-                    ]
-                  },
-                  "resolution": {
-                    "type": "string",
-                    "enum": [
-                      "1080p"
-                    ],
-                    "default": "1080p",
-                    "description": "Output resolution. Only 1080p is available.",
-                    "examples": [
-                      "1080p"
-                    ],
-                    "x-apidog-enum": [
-                      {
-                        "value": "1080p",
-                        "name": "",
-                        "description": ""
-                      }
-                    ]
-                  },
-                  "generate_audio": {
-                    "type": "boolean",
-                    "default": true,
-                    "description": "Whether to generate sound with the video (dialogue, sound effects, ambience). Set to false for a silent video; the price is the same.",
-                    "examples": [
-                      true
-                    ]
-                  },
-                  "seed": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 2147483647,
-                    "description": "Optional random seed (0–2147483647). Random if omitted."
-                  }
-                },
-                "x-apidog-orders": [
-                  "prompt",
-                  "duration",
-                  "aspect_ratio",
-                  "resolution",
-                  "generate_audio",
-                  "seed"
-                ],
-                "x-apidog-ignore-properties": []
-              }
-            },
-            "x-apidog-orders": [
-              "model",
-              "callBackUrl",
-              "input"
-            ],
-            "examples": [
-              {
-                "model": "magi-2/text-to-video",
-                "callBackUrl": "https://example.com/callback",
-                "input": {
-                  "prompt": "Shot 1: A wide shot of a tiny noodle stall in a rainy night market, steam rising from the pots under a glowing red neon sign with exactly three capital letters, K, I and E, spelling the short word \"KIE\" and nothing else, with no fourth letter. Hard cut to Shot 2: a close-up of the cook, a woman in her fifties in a white headscarf, flipping noodles in a flaming wok; she looks up at the camera, grins and says: \"Best noodles in town!\" Sound: rain drumming on the canvas awning, the wok sizzling, distant traffic and her clear voice, continuing to the very last frame.",
-                  "duration": 5,
-                  "aspect_ratio": "16:9",
-                  "resolution": "1080p",
-                  "generate_audio": true
                 }
               }
             ],
@@ -33107,12 +34806,7 @@
                         "type",
                         "ref_name"
                       ],
-                      "x--orders": [
-                        "image_url",
-                        "type",
-                        "ref_name"
-                      ],
-                      "x--ignore-properties": []
+                      "x-apidog-ignore-properties": []
                     },
                     "examples": [
                       [
@@ -33266,16 +34960,7 @@
                   "quality",
                   "duration"
                 ],
-                "x--orders": [
-                  "prompt",
-                  "image_references",
-                  "aspect_ratio",
-                  "quality",
-                  "duration",
-                  "generate_audio_switch",
-                  "seed"
-                ],
-                "x--ignore-properties": []
+                "x-apidog-ignore-properties": []
               }
             },
             "x-apidog-orders": [
@@ -33283,12 +34968,7 @@
               "callBackUrl",
               "input"
             ],
-            "x--orders": [
-              "model",
-              "callBackUrl",
-              "input"
-            ],
-            "x--ignore-properties": []
+            "x-apidog-ignore-properties": []
           },
           "example": {
             "model": "pixverse-v6/reference-to-video",
@@ -37733,7 +39413,7 @@
                   },
                   "aspect_ratio": {
                     "type": "string",
-                    "description": "Aspect ratio of the output image. Defaults to `auto` (decided by the model).",
+                    "description": "Aspect ratio of the output image. Defaults to `auto` (decided by the model). `auto` is not supported when `size` is `3K`; choose a fixed aspect ratio.",
                     "enum": [
                       "1:1",
                       "4:3",
@@ -37799,11 +39479,12 @@
                   },
                   "size": {
                     "type": "string",
-                    "description": "Resolution tier of the output image. Affects the credit cost. Defaults to `2K`.",
+                    "description": "Resolution tier of the output image. Affects the credit cost. Defaults to `2K`.\n\n`3K` outputs about 8 MP at a fixed size per aspect ratio: 1:1 = 2880×2880, 16:9 = 3840×2160, 9:16 = 2160×3840, 4:3 = 3264×2448, 3:4 = 2448×3264, 3:2 = 3504×2336, 2:3 = 2336×3504, 21:9 = 4368×1872. `3K` is the model's official maximum output; at 16:9 it is 3840×2160, which meets the 4K UHD (UHD-1) standard. `3K` requires a fixed `aspect_ratio`; if `aspect_ratio` is `auto` or omitted, the request returns 422.",
                     "enum": [
                       "1K",
                       "1.5K",
-                      "2K"
+                      "2K",
+                      "3K"
                     ],
                     "examples": [
                       "2K"
@@ -37821,6 +39502,11 @@
                       },
                       {
                         "value": "2K",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "3K",
                         "name": "",
                         "description": ""
                       }
@@ -38335,11 +40021,12 @@
                   },
                   "size": {
                     "type": "string",
-                    "description": "Resolution tier of the output image. Affects the credit cost. Defaults to `2K`.",
+                    "description": "Resolution tier of the output image. Affects the credit cost. Defaults to `2K`.\n\n`3K` outputs about 8 MP at a fixed size per aspect ratio: 1:1 = 2880×2880, 16:9 = 3840×2160, 9:16 = 2160×3840, 4:3 = 3264×2448, 3:4 = 2448×3264, 3:2 = 3504×2336, 2:3 = 2336×3504, 21:9 = 4368×1872. `3K` is the model's official maximum output; at 16:9 it is 3840×2160, which meets the 4K UHD (UHD-1) standard.",
                     "enum": [
                       "1K",
                       "1.5K",
-                      "2K"
+                      "2K",
+                      "3K"
                     ],
                     "examples": [
                       "2K"
@@ -38357,6 +40044,11 @@
                       },
                       {
                         "value": "2K",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "3K",
                         "name": "",
                         "description": ""
                       }
@@ -42829,6 +44521,10 @@
                     "examples": [
                       false
                     ]
+                  },
+                  "nsfw_checker": {
+                    "type": "boolean",
+                    "description": "Defaults to false. When false, no additional content filtering is applied and results are returned directly by the model."
                   }
                 },
                 "required": [
@@ -42850,15 +44546,9 @@
                     "$ref": "#/components/schemas/nsfw_checker"
                   }
                 },
-                "x--orders": [
-                  "prompt",
-                  "image_urls",
-                  "duration",
-                  "resolution",
-                  "audio",
-                  "multi_shots"
-                ],
-                "x--ignore-properties": []
+                "x-apidog-ignore-properties": [
+                  "nsfw_checker"
+                ]
               }
             },
             "x-apidog-orders": [
@@ -42866,12 +44556,7 @@
               "callBackUrl",
               "input"
             ],
-            "x--orders": [
-              "model",
-              "callBackUrl",
-              "input"
-            ],
-            "x--ignore-properties": []
+            "x-apidog-ignore-properties": []
           },
           "example": {
             "model": "wan/2-6-flash-image-to-video",
@@ -43394,6 +45079,10 @@
                     "type": "boolean",
                     "default": false,
                     "description": "The multi shots parameter controls the shot composition style during AI video generation, determining whether the generated video is a single continuous shot or multiple shots with transitions."
+                  },
+                  "nsfw_checker": {
+                    "type": "boolean",
+                    "description": "Defaults to false. When false, no additional content filtering is applied and results are returned directly by the model."
                   }
                 },
                 "required": [
@@ -43411,13 +45100,9 @@
                     "$ref": "#/components/schemas/nsfw_checker"
                   }
                 },
-                "x--orders": [
-                  "prompt",
-                  "duration",
-                  "resolution",
-                  "multi_shots"
-                ],
-                "x--ignore-properties": []
+                "x-apidog-ignore-properties": [
+                  "nsfw_checker"
+                ]
               }
             },
             "x-apidog-orders": [
@@ -43425,12 +45110,7 @@
               "callBackUrl",
               "input"
             ],
-            "x--orders": [
-              "model",
-              "callBackUrl",
-              "input"
-            ],
-            "x--ignore-properties": []
+            "x-apidog-ignore-properties": []
           },
           "example": {
             "model": "wan/2-6-text-to-video",
@@ -62678,7 +64358,8 @@
                                 "x-apidog-orders": [
                                   "type",
                                   "text"
-                                ]
+                                ],
+                                "x-apidog-ignore-properties": []
                               },
                               {
                                 "type": "object",
@@ -62706,7 +64387,8 @@
                                     ],
                                     "x-apidog-orders": [
                                       "url"
-                                    ]
+                                    ],
+                                    "x-apidog-ignore-properties": []
                                   }
                                 },
                                 "required": [
@@ -62716,7 +64398,8 @@
                                 "x-apidog-orders": [
                                   "type",
                                   "image_url"
-                                ]
+                                ],
+                                "x-apidog-ignore-properties": []
                               }
                             ]
                           }
@@ -62730,9 +64413,102 @@
                   "x-apidog-orders": [
                     "01M65R3WMGR73BE1MKKE1C155F"
                   ],
-                  "properties": {},
-                  "x--orders": [],
-                  "x--ignore-properties": []
+                  "properties": {
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "developer",
+                        "system",
+                        "user",
+                        "assistant",
+                        "tool"
+                      ],
+                      "description": "Message role\n\n- **developer**: Developer-provided instructions that the model should follow, regardless of user messages.\n- **system**: Developer-provided instructions that the model should follow, regardless of user messages.\n- **user**: Messages sent by end users, containing prompts or additional context information.\n- **assistant**: Messages sent by the model in response to user messages.\n- **tool**: Content of tool messages."
+                    },
+                    "content": {
+                      "type": "array",
+                      "description": "Message content array that can contain text and image objects. Up to 10 files are supported; more than 10 files will cause an error.\n\n**Unified media file format:**\n\nAll media files use the same structure, whether they are images, videos, audio, or other documents:\n\n- The `type` field is always `\"image_url\"`\n- The `image_url` field name stays the same\n- Only the `url` value changes, pointing to the corresponding media file\n\nFor example, images, videos, audio, PDFs, and other documents all use `{ type: 'image_url', image_url: { url: '...' } }`.",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "text"
+                                ],
+                                "examples": [
+                                  "text"
+                                ]
+                              },
+                              "text": {
+                                "type": "string",
+                                "description": "Text content of the message"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "text"
+                            ],
+                            "x-apidog-orders": [
+                              "type",
+                              "text"
+                            ],
+                            "x-apidog-ignore-properties": []
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "image_url"
+                                ],
+                                "examples": [
+                                  "image_url"
+                                ]
+                              },
+                              "image_url": {
+                                "type": "object",
+                                "properties": {
+                                  "url": {
+                                    "type": "string",
+                                    "format": "uri",
+                                    "description": "URL of the media file"
+                                  }
+                                },
+                                "required": [
+                                  "url"
+                                ],
+                                "x-apidog-orders": [
+                                  "url"
+                                ],
+                                "x-apidog-ignore-properties": []
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "image_url"
+                            ],
+                            "x-apidog-orders": [
+                              "type",
+                              "image_url"
+                            ],
+                            "x-apidog-ignore-properties": []
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "role",
+                    "content"
+                  ],
+                  "x-apidog-ignore-properties": [
+                    "role",
+                    "content"
+                  ]
                 },
                 "minItems": 1
               },
@@ -62852,14 +64628,7 @@
                 }
               }
             ],
-            "x--orders": [
-              "messages",
-              "stream",
-              "tools",
-              "include_thoughts",
-              "reasoning_effort"
-            ],
-            "x--ignore-properties": []
+            "x-apidog-ignore-properties": []
           },
           "example": {
             "messages": [
@@ -67458,6 +69227,11 @@
                   "grok-4-7"
                 ]
               },
+              "stream": {
+                "type": "boolean",
+                "description": "When true, responses stream in real time as server-sent events. When false, the full response is returned at once after completion. Default is true.",
+                "default": true
+              },
               "input": {
                 "oneOf": [
                   {
@@ -67485,8 +69259,7 @@
                             "type": "object",
                             "properties": {},
                             "x-apidog-orders": [],
-                            "x--orders": [],
-                            "x--ignore-properties": []
+                            "x-apidog-ignore-properties": []
                           }
                         }
                       },
@@ -67494,11 +69267,7 @@
                         "role",
                         "content"
                       ],
-                      "x--orders": [
-                        "role",
-                        "content"
-                      ],
-                      "x--ignore-properties": []
+                      "x-apidog-ignore-properties": []
                     },
                     "minItems": 1
                   }
@@ -67547,10 +69316,7 @@
                 "x-apidog-orders": [
                   "effort"
                 ],
-                "x--orders": [
-                  "effort"
-                ],
-                "x--ignore-properties": []
+                "x-apidog-ignore-properties": []
               },
               "tools": {
                 "type": "array",
@@ -67562,11 +69328,6 @@
                     }
                   ]
                 }
-              },
-              "stream": {
-                "type": "boolean",
-                "description": "When true, responses stream in real time as server-sent events. When false, the full response is returned at once after completion. Default is true.",
-                "default": true
               },
               "text": {
                 "$ref": "#/components/schemas/Structured%20outputs"
@@ -67585,15 +69346,7 @@
               "tools",
               "text"
             ],
-            "x--orders": [
-              "model",
-              "input",
-              "reasoning",
-              "tools",
-              "stream",
-              "text"
-            ],
-            "x--ignore-properties": []
+            "x-apidog-ignore-properties": []
           },
           "example": {
             "model": "grok-4-7",
@@ -69758,6 +71511,42 @@
       },
       {
         "method": "POST",
+        "summary": "Seed Audio 1.5 Audio Separation",
+        "operationId": "bytedance-seed-audio-1-5-audio-separation",
+        "source_url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-audio-separation.md",
+        "servers": [
+          "https://api.kie.ai"
+        ]
+      },
+      {
+        "method": "POST",
+        "summary": "Seed Audio 1.5 Text to Audio",
+        "operationId": "bytedance-seed-audio-1-5-text-to-audio",
+        "source_url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio.md",
+        "servers": [
+          "https://api.kie.ai"
+        ]
+      },
+      {
+        "method": "POST",
+        "summary": "Seed Audio 1.5 Video Dubbing",
+        "operationId": "bytedance-seed-audio-1-5-video-dubbing",
+        "source_url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-dubbing.md",
+        "servers": [
+          "https://api.kie.ai"
+        ]
+      },
+      {
+        "method": "POST",
+        "summary": "Seed Audio 1.5 Video to Audio",
+        "operationId": "bytedance-seed-audio-1-5-video-to-audio",
+        "source_url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-to-audio.md",
+        "servers": [
+          "https://api.kie.ai"
+        ]
+      },
+      {
+        "method": "POST",
         "summary": "Bytedance Seedance 2.5 Draft",
         "operationId": "bytedance-seedance-2-5-draft",
         "source_url": "https://docs.kie.ai/market/bytedance/seedance-2-5-draft.md",
@@ -69887,6 +71676,24 @@
         "summary": "elevenlabs/text-to-speech-turbo-2-5",
         "operationId": "elevenlabs-text-to-speech-turbo-2-5",
         "source_url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-turbo-2-5.md",
+        "servers": [
+          "https://api.kie.ai"
+        ]
+      },
+      {
+        "method": "POST",
+        "summary": "Elevenlabs Text to Speech V4 Turbo",
+        "operationId": "createTask_text_to_speech_v4_turbo",
+        "source_url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo.md",
+        "servers": [
+          "https://api.kie.ai"
+        ]
+      },
+      {
+        "method": "POST",
+        "summary": "Elevenlabs Text to Speech V4",
+        "operationId": "createTask_text_to_speech_v4",
+        "source_url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-v4.md",
         "servers": [
           "https://api.kie.ai"
         ]
@@ -70442,6 +72249,24 @@
       },
       {
         "method": "POST",
+        "summary": "HappyWan - Video Prime",
+        "operationId": "happywan-video-prime",
+        "source_url": "https://docs.kie.ai/market/happywan/video-prime.md",
+        "servers": [
+          "https://api.kie.ai"
+        ]
+      },
+      {
+        "method": "POST",
+        "summary": "HappyWan - Video",
+        "operationId": "happywan-video",
+        "source_url": "https://docs.kie.ai/market/happywan/video.md",
+        "servers": [
+          "https://api.kie.ai"
+        ]
+      },
+      {
+        "method": "POST",
         "summary": "Ideogram - Character Edit",
         "operationId": "ideogram-character-edit",
         "source_url": "https://docs.kie.ai/market/ideogram/character-edit.md",
@@ -70757,6 +72582,15 @@
       },
       {
         "method": "POST",
+        "summary": "LongCat Avatar 1.6",
+        "operationId": "longcat-avatar-1-6",
+        "source_url": "https://docs.kie.ai/market/longcat/avatar-1-6.md",
+        "servers": [
+          "https://api.kie.ai"
+        ]
+      },
+      {
+        "method": "POST",
         "summary": "LTX 2.5 Fast Audio-to-Video",
         "operationId": "ltx-2-5-fast-audio-to-video",
         "source_url": "https://docs.kie.ai/market/ltx/2-5-fast-audio-to-video.md",
@@ -70796,33 +72630,6 @@
         "summary": "LTX 2.5 Pro Text-to-Video",
         "operationId": "ltx-2-5-pro-text-to-video",
         "source_url": "https://docs.kie.ai/market/ltx/2-5-pro-text-to-video.md",
-        "servers": [
-          "https://api.kie.ai"
-        ]
-      },
-      {
-        "method": "POST",
-        "summary": "MAGI-2 Image-to-Video",
-        "operationId": "magi-2-image-to-video",
-        "source_url": "https://docs.kie.ai/market/magi-2/image-to-video.md",
-        "servers": [
-          "https://api.kie.ai"
-        ]
-      },
-      {
-        "method": "POST",
-        "summary": "MAGI-2 Reference-to-Video",
-        "operationId": "magi-2-reference-to-video",
-        "source_url": "https://docs.kie.ai/market/magi-2/reference-to-video.md",
-        "servers": [
-          "https://api.kie.ai"
-        ]
-      },
-      {
-        "method": "POST",
-        "summary": "MAGI-2 Text-to-Video",
-        "operationId": "magi-2-text-to-video",
-        "source_url": "https://docs.kie.ai/market/magi-2/text-to-video.md",
         "servers": [
           "https://api.kie.ai"
         ]

@@ -6,6 +6,14 @@ import { z } from "zod";
 export { classifyTaskState, isFailedStatus, isSuccessStatus, isTerminalStatus };
 
 export const GenerationKindSchema = z.enum(["image", "video", "audio", "file"]);
+const MAX_ECHOED_PROMPT_CHARS = 240;
+
+export function summarizePrompt(prompt: string | undefined): string | undefined {
+  if (!prompt) return undefined;
+  if (prompt.length <= MAX_ECHOED_PROMPT_CHARS) return prompt;
+  return `${prompt.slice(0, MAX_ECHOED_PROMPT_CHARS - 1)}…`;
+}
+
 export const GenerationViewSchema = z.object({
   taskId: z.string(),
   label: z.string().optional(),
@@ -19,13 +27,16 @@ export const GenerationViewSchema = z.object({
       "Normalized reading of the KIE task state. Branch on this, not on `status`: only \"success\" means the asset is ready, and only \"pending\" means checking again can help."
     ),
   progress: z.number().optional(),
-  outputUrls: z.array(z.string().url()),
+  outputUrls: z.array(z.string()),
   resultObject: z
     .unknown()
     .optional()
     .describe("Non-URL result payload, for models documented to return {resultObject: {...}} instead of media URLs."),
   error: z.string().optional(),
   errorCode: z.string().optional(),
+  errorCategory: z.string().optional(),
+  retryable: z.boolean().optional(),
+  nextStep: z.string().optional(),
   warning: z.string().optional(),
   creditsConsumed: z.number().optional(),
   deduplicated: z
@@ -153,11 +164,6 @@ function inferKind(urls: string[], model?: string, hint?: GenerationKind): Gener
   return "file";
 }
 
-function messageFromError(error: unknown): string {
-  const normalized = normalizeError(error);
-  return typeof normalized.message === "string" ? normalized.message : JSON.stringify(normalized);
-}
-
 function optionalNumber(value: unknown): number | undefined {
   if (typeof value === "number") return Number.isFinite(value) ? value : undefined;
   if (typeof value !== "string" || value.trim().length === 0) return undefined;
@@ -193,6 +199,53 @@ function mimeTypeForUrl(url: string): string | undefined {
   }[extension ?? ""];
 }
 
+function classifyFailedTask(
+  failCode: string,
+  failMessage: string
+): { errorCategory: string; retryable: boolean; nextStep: string } {
+  const numeric = /^\d+$/.test(failCode.trim()) ? Number(failCode.trim()) : undefined;
+  if (numeric === 401 || numeric === 403) {
+    return {
+      errorCategory: "auth",
+      retryable: false,
+      nextStep: "Set a valid KIE_API_KEY and restart the MCP server. Retrying will not help."
+    };
+  }
+  if (numeric === 402 || /credit|balance|insufficient|quota/i.test(failMessage)) {
+    return {
+      errorCategory: "credits",
+      retryable: false,
+      nextStep: "Top up the KIE account, then submit a new task. Check kie_get_credits first."
+    };
+  }
+  if (numeric === 400 || numeric === 422) {
+    return {
+      errorCategory: "input",
+      retryable: false,
+      nextStep: "Adjust the prompt or input fields and submit a new task."
+    };
+  }
+  if (numeric === 429) {
+    return {
+      errorCategory: "rate_limit",
+      retryable: false,
+      nextStep: "KIE rate-limited this generation. Wait briefly and submit a new task."
+    };
+  }
+  if (numeric === 408 || numeric === 504) {
+    return {
+      errorCategory: "timeout",
+      retryable: false,
+      nextStep: "KIE timed out while rendering this task. Inspect error and errorCode before submitting a new task."
+    };
+  }
+  return {
+    errorCategory: "server",
+    retryable: false,
+    nextStep: "KIE failed this generation. Inspect error and errorCode, adjust inputs if needed, and submit a new task."
+  };
+}
+
 export function generationFromTask(args: {
   taskId: string;
   payload: unknown;
@@ -216,6 +269,7 @@ export function generationFromTask(args: {
   const creditsValue = optionalNumber(data?.creditsConsumed);
   const failCode = String(data?.failCode ?? "");
   const failMessage = String(data?.failMsg ?? (outcome === "failed" ? envelope?.msg ?? "" : ""));
+  const failureMeta = outcome === "failed" ? classifyFailedTask(failCode, failMessage) : undefined;
   // A task can be "success" and still hand back nothing usable. Saying so beats returning a
   // green row with an empty URL list that the caller then has to notice on its own.
   const warning =
@@ -225,14 +279,15 @@ export function generationFromTask(args: {
         ? `KIE reported an unrecognized task state "${status}" for task ${args.taskId}. Treating it as unfinished.`
         : undefined;
 
+  const rawPrompt = args.prompt ?? (typeof input?.prompt === "string" ? input.prompt : undefined);
+  const prompt = summarizePrompt(rawPrompt);
+
   return {
     taskId: args.taskId,
     ...(args.label ? { label: args.label } : {}),
     kind: inferKind(outputUrls, model, args.kind),
     ...(model ? { model } : {}),
-    ...(args.prompt ?? (typeof input?.prompt === "string" ? input.prompt : undefined)
-      ? { prompt: args.prompt ?? String(input?.prompt) }
-      : {}),
+    ...(prompt ? { prompt } : {}),
     status,
     outcome,
     ...(progressValue !== undefined ? { progress: Math.max(0, Math.min(100, progressValue)) } : {}),
@@ -240,6 +295,7 @@ export function generationFromTask(args: {
     ...(resultObject ? { resultObject } : {}),
     ...(outcome === "failed" && failMessage ? { error: failMessage } : {}),
     ...(outcome === "failed" && failCode ? { errorCode: failCode } : {}),
+    ...(failureMeta ? failureMeta : {}),
     ...(warning ? { warning } : {}),
     ...(creditsValue !== undefined ? { creditsConsumed: creditsValue } : {})
   };
@@ -263,8 +319,14 @@ export function generationToolResult(generations: GenerationView[]): CallToolRes
       `task ${generation.taskId}`,
       generation.model,
       generation.creditsConsumed !== undefined ? `${generation.creditsConsumed} credits` : undefined,
+      generation.deduplicated ? "deduplicated" : undefined,
+      generation.errorCategory ? `category=${generation.errorCategory}` : undefined,
+      generation.errorCode ? `code=${generation.errorCode}` : undefined,
+      generation.retryable !== undefined ? `retryable=${generation.retryable}` : undefined,
       generation.error,
       generation.warning,
+      generation.nextStep,
+      generation.resultObject !== undefined ? JSON.stringify(generation.resultObject) : undefined,
       ...generation.outputUrls
     ]
       .filter((value): value is string => typeof value === "string" && value.length > 0)
@@ -300,7 +362,7 @@ export async function safeGenerationTool(handler: () => Promise<GenerationView[]
     const normalized = normalizeError(error);
     return {
       isError: true,
-      content: [{ type: "text", text: JSON.stringify(normalized, null, 2) }]
+      content: [{ type: "text", text: JSON.stringify(normalized) }]
     };
   }
 }
@@ -312,14 +374,54 @@ export function failedGeneration(args: {
   kind?: GenerationKind;
   prompt?: string;
 }): GenerationView {
+  const prompt = summarizePrompt(args.prompt);
+  const normalized = normalizeError(args.error);
+  const message = typeof normalized.message === "string" ? normalized.message : JSON.stringify(normalized);
+  const errorCategory = typeof normalized.category === "string" ? normalized.category : undefined;
+  const retryable = typeof normalized.retryable === "boolean" ? normalized.retryable : undefined;
+  const nextStep = typeof normalized.nextStep === "string" ? normalized.nextStep : undefined;
   return {
     taskId: args.taskId,
     ...(args.label ? { label: args.label } : {}),
     kind: args.kind ?? "file",
-    ...(args.prompt ? { prompt: args.prompt } : {}),
+    ...(prompt ? { prompt } : {}),
     status: "error",
     outcome: "failed" as const,
     outputUrls: [],
-    error: messageFromError(args.error)
+    error: message,
+    ...(errorCategory ? { errorCategory } : {}),
+    ...(retryable !== undefined ? { retryable } : {}),
+    ...(nextStep ? { nextStep } : {})
+  };
+}
+
+export function pendingGenerationAfterPollError(args: {
+  taskId: string;
+  error: unknown;
+  label?: string;
+  kind?: GenerationKind;
+  prompt?: string;
+}): GenerationView {
+  const prompt = summarizePrompt(args.prompt);
+  const normalized = normalizeError(args.error);
+  const message = typeof normalized.message === "string" ? normalized.message : JSON.stringify(normalized);
+  const errorCategory = typeof normalized.category === "string" ? normalized.category : undefined;
+  const retryable = typeof normalized.retryable === "boolean" ? normalized.retryable : undefined;
+  const nextStep =
+    errorCategory === "rate_limit"
+      ? `Wait for the reported delay, then poll kie_get_creation with taskId ${args.taskId} instead of resubmitting.`
+      : `The task may still be running. Poll kie_get_creation with taskId ${args.taskId} instead of resubmitting.`;
+  return {
+    taskId: args.taskId,
+    ...(args.label ? { label: args.label } : {}),
+    kind: args.kind ?? "file",
+    ...(prompt ? { prompt } : {}),
+    status: "pending",
+    outcome: "pending" as const,
+    outputUrls: [],
+    warning: message,
+    ...(errorCategory ? { errorCategory } : {}),
+    ...(retryable !== undefined ? { retryable } : {}),
+    nextStep
   };
 }

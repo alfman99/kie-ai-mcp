@@ -8,13 +8,13 @@ KIE.AI MCP adds image, video, and voice tools to your AI chat. Connect with the
 Include the subject, action, style, and format when they matter. You can name a model or let the
 agent use its default.
 
-> Use Seedream 5.0 Pro to create a square photo of a red ceramic mug on a wooden table in morning light.
+> Use Seedream 5.5 to create a square photo of a red ceramic mug on a wooden table in morning light.
 
-> Create two vertical product images with GPT Image 2, one on a white background and one beside a window.
+> Create two vertical product images with GPT Image 2.6 Flare, one on a white background and one beside a window.
 
 > Use Seedance 2.5 to make a five-second, 720p video of waves reaching a sandy beach.
 
-> Read this in a calm voice: “Your order is ready for collection.”
+> Read this in a calm voice with ElevenLabs V4: “Your order is ready for collection.”
 
 Models support different sizes, durations, and reference inputs. Ask the agent to check the model's
 schema before submitting a request. The [model catalog](../src/data/MARKET_MODEL_REGISTRY.md)
@@ -24,13 +24,12 @@ lists the documented models. The Market tools give access to models beyond the d
 
 | Task | Models to ask for |
 | --- | --- |
-| Generate or edit an image | GPT Image 2, GPT Image 2.5, Seedream 5.0 Pro, Seedream 5.0 Flash, FLUX 3 Klein |
-| Generate a video | Seedance 2.5, Wan 3.0, Gemini Omni 1.1 Flash, Veo 3.1, Kling 4.0, Vidu Q4 |
-| Generate a voiceover | ElevenLabs Turbo 2.5 or Gemini text-to-speech |
-| Generate music | Suno through the Market tools |
+| Generate or edit an image | GPT Image 2, GPT Image 2.5, GPT Image 2.6, Seedream 5.5, Seedream 5.0 Pro, Seedream 5.0 Flash, FLUX 3 Klein |
+| Generate a video | Seedance 2.5, Seedance 2.5 Flash, Wan 3.0, Gemini Omni 1.2 Flash, HappyWan, Veo 3.1, Kling 4.0, Vidu Q4 |
+| Generate a voiceover | ElevenLabs V4, ElevenLabs V4 Turbo, ElevenLabs Turbo 2.5, or Gemini text-to-speech |
+| Generate audio or music | Seed Audio 1.5 or Suno through the Market tools |
 
-Ask for the model by name. The agent should check its parameters, then choose a creation or Market
-tool. The default image tool uses GPT Image 2; choosing Seedream requires the Market tool.
+Ask for the model by name. The agent checks its parameters and picks a creation tool or Market tool. `kie_create_image` supports GPT Image 2, 2.5 and 2.6 Flare/Sunburst, and Seedream 5.5, 5.0 Pro, and 5.0 Flash directly. Other models such as FLUX, Kling, and Suno run through `kie_market_create_task`.
 
 ## Use reference media
 

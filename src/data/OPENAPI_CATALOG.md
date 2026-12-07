@@ -1,6 +1,6 @@
 # KIE.AI OpenAPI Catalog
 
-Generated 2026-11-25T20:37:23.926Z from official `docs.kie.ai` Markdown pages.
+Generated 2026-12-07T17:29:16.697Z from official `docs.kie.ai` Markdown pages.
 
 | Method | Path | Operation ID | Official source |
 | --- | --- | --- | --- |
@@ -13,6 +13,10 @@ Generated 2026-11-25T20:37:23.926Z from official `docs.kie.ai` Markdown pages.
 | POST | `/api/v1/jobs/createTask` | seedream-5-5-layer-decomposition | [Seedream5.5 图层分离](<https://docs.kie.ai/46827286e0.md>) |
 | POST | `/api/v1/jobs/createTask` | generate-4o-image | [Generate 4o Image](<https://docs.kie.ai/4o-image-api/generate-4-o-image.md>) |
 | POST | `/api/v1/jobs/createTask` | generate-or-edit-image | [Generate or Edit Image](<https://docs.kie.ai/flux-kontext-api/generate-or-edit-image.md>) |
+| POST | `/api/v1/jobs/createTask` | bytedance-seed-audio-1-5-audio-separation | [Seed Audio 1.5 Audio Separation](<https://docs.kie.ai/market/bytedance/seed-audio-1-5-audio-separation.md>) |
+| POST | `/api/v1/jobs/createTask` | bytedance-seed-audio-1-5-text-to-audio | [Seed Audio 1.5 Text to Audio](<https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio.md>) |
+| POST | `/api/v1/jobs/createTask` | bytedance-seed-audio-1-5-video-dubbing | [Seed Audio 1.5 Video Dubbing](<https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-dubbing.md>) |
+| POST | `/api/v1/jobs/createTask` | bytedance-seed-audio-1-5-video-to-audio | [Seed Audio 1.5 Video to Audio](<https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-to-audio.md>) |
 | POST | `/api/v1/jobs/createTask` | bytedance-seedance-2-5-draft | [Bytedance Seedance 2.5 Draft](<https://docs.kie.ai/market/bytedance/seedance-2-5-draft.md>) |
 | POST | `/api/v1/jobs/createTask` | bytedance-seedance-2-5-flash | [Bytedance Seedance 2.5 Flash](<https://docs.kie.ai/market/bytedance/seedance-2-5-flash.md>) |
 | POST | `/api/v1/jobs/createTask` | bytedance-seedance-2-5 | [Bytedance Seedance 2.5](<https://docs.kie.ai/market/bytedance/seedance-2-5.md>) |
@@ -28,6 +32,8 @@ Generated 2026-11-25T20:37:23.926Z from official `docs.kie.ai` Markdown pages.
 | POST | `/api/v1/jobs/createTask` | elevenlabs-text-to-dialogue-v3 | [elevenlabs/text-to-dialogue-v3](<https://docs.kie.ai/market/elevenlabs/text-to-dialogue-v3.md>) |
 | POST | `/api/v1/jobs/createTask` | elevenlabs-text-to-speech-multilingual-v2 | [elevenlabs/text-to-speech-multilingual-v2](<https://docs.kie.ai/market/elevenlabs/text-to-speech-multilingual-v2.md>) |
 | POST | `/api/v1/jobs/createTask` | elevenlabs-text-to-speech-turbo-2-5 | [elevenlabs/text-to-speech-turbo-2-5](<https://docs.kie.ai/market/elevenlabs/text-to-speech-turbo-2-5.md>) |
+| POST | `/api/v1/jobs/createTask` | createTask_text_to_speech_v4_turbo | [Elevenlabs Text to Speech V4 Turbo](<https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo.md>) |
+| POST | `/api/v1/jobs/createTask` | createTask_text_to_speech_v4 | [Elevenlabs Text to Speech V4](<https://docs.kie.ai/market/elevenlabs/text-to-speech-v4.md>) |
 | POST | `/api/v1/jobs/createTask` | flux-2-flex-image-to-image | [Flux-2 - Image to Image](<https://docs.kie.ai/market/flux2/flex-image-to-image.md>) |
 | POST | `/api/v1/jobs/createTask` | flux-2-flex-text-to-image | [Flux-2 - Text to Image](<https://docs.kie.ai/market/flux2/flex-text-to-image.md>) |
 | POST | `/api/v1/jobs/createTask` | flux-2-pro-image-to-image | [Flux-2 - Pro Image to Image](<https://docs.kie.ai/market/flux2/pro-image-to-image.md>) |
@@ -89,6 +95,8 @@ Generated 2026-11-25T20:37:23.926Z from official `docs.kie.ai` Markdown pages.
 | POST | `/api/v1/jobs/createTask` | happyhorse-reference-to-video | [HappyHorse - reference-to-video](<https://docs.kie.ai/market/happyhorse/reference-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | happyhorse-text-to-video | [HappyHorse - text-to-video](<https://docs.kie.ai/market/happyhorse/text-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | happyhorse-video-edit | [HappyHorse - video-edit](<https://docs.kie.ai/market/happyhorse/video-edit.md>) |
+| POST | `/api/v1/jobs/createTask` | happywan-video-prime | [HappyWan - Video Prime](<https://docs.kie.ai/market/happywan/video-prime.md>) |
+| POST | `/api/v1/jobs/createTask` | happywan-video | [HappyWan - Video](<https://docs.kie.ai/market/happywan/video.md>) |
 | POST | `/api/v1/jobs/createTask` | ideogram-character-edit | [Ideogram - Character Edit](<https://docs.kie.ai/market/ideogram/character-edit.md>) |
 | POST | `/api/v1/jobs/createTask` | ideogram-character-remix | [Ideogram - Character Remix](<https://docs.kie.ai/market/ideogram/character-remix.md>) |
 | POST | `/api/v1/jobs/createTask` | ideogram-character | [Ideogram - Character](<https://docs.kie.ai/market/ideogram/character.md>) |
@@ -124,14 +132,12 @@ Generated 2026-11-25T20:37:23.926Z from official `docs.kie.ai` Markdown pages.
 | POST | `/api/v1/jobs/createTask` | kling-4.0-flash-reference-to-video | [Kling 4.0 Flash Reference To Video](<https://docs.kie.ai/market/kling/v4-flash-reference-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | kling-4.0-keyframe-to-video | [Kling 4.0 Keyframe To Video](<https://docs.kie.ai/market/kling/v4-keyframe-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | kling-4.0-reference-to-video | [Kling 4.0 Reference To Video](<https://docs.kie.ai/market/kling/v4-reference-to-video.md>) |
+| POST | `/api/v1/jobs/createTask` | longcat-avatar-1-6 | [LongCat Avatar 1.6](<https://docs.kie.ai/market/longcat/avatar-1-6.md>) |
 | POST | `/api/v1/jobs/createTask` | ltx-2-5-fast-audio-to-video | [LTX 2.5 Fast Audio-to-Video](<https://docs.kie.ai/market/ltx/2-5-fast-audio-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | ltx-2-5-fast-image-to-video | [LTX 2.5 Fast Image-to-Video](<https://docs.kie.ai/market/ltx/2-5-fast-image-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | ltx-2-5-fast-text-to-video | [LTX 2.5 Fast Text-to-Video](<https://docs.kie.ai/market/ltx/2-5-fast-text-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | ltx-2-5-pro-image-to-video | [LTX 2.5 Pro Image-to-Video](<https://docs.kie.ai/market/ltx/2-5-pro-image-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | ltx-2-5-pro-text-to-video | [LTX 2.5 Pro Text-to-Video](<https://docs.kie.ai/market/ltx/2-5-pro-text-to-video.md>) |
-| POST | `/api/v1/jobs/createTask` | magi-2-image-to-video | [MAGI-2 Image-to-Video](<https://docs.kie.ai/market/magi-2/image-to-video.md>) |
-| POST | `/api/v1/jobs/createTask` | magi-2-reference-to-video | [MAGI-2 Reference-to-Video](<https://docs.kie.ai/market/magi-2/reference-to-video.md>) |
-| POST | `/api/v1/jobs/createTask` | magi-2-text-to-video | [MAGI-2 Text-to-Video](<https://docs.kie.ai/market/magi-2/text-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | minimax-h3-image-edit | [MiniMax H3 Image Editing](<https://docs.kie.ai/market/minimax-h3/image-edit.md>) |
 | POST | `/api/v1/jobs/createTask` | minimax-h3-image-to-video | [MiniMax H3 Image-to-Video](<https://docs.kie.ai/market/minimax-h3/image-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | minimax-h3-reference-to-video | [MiniMax H3 Reference-to-Video](<https://docs.kie.ai/market/minimax-h3/reference-to-video.md>) |

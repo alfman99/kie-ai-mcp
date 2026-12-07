@@ -1,3 +1,4 @@
+import { KieError } from "./errors.js";
 import type { KieConfig, KiePollPlan } from "./types.js";
 
 const DEFAULT_API_BASE_URL = "https://api.kie.ai";
@@ -27,6 +28,16 @@ function readPositiveInteger(name: string, fallback: number): number {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 }
 
+function readNonNegativeInteger(name: string, fallback: number): number {
+  const raw = process.env[name];
+  if (raw === undefined || raw.trim().length === 0) {
+    return fallback;
+  }
+
+  const parsed = Number.parseInt(raw, 10);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+}
+
 export function loadConfig(): KieConfig {
   const pollIntervalMs = readPositiveInteger("KIE_POLL_INTERVAL_MS", DEFAULT_POLL_INTERVAL_MS);
 
@@ -37,17 +48,17 @@ export function loadConfig(): KieConfig {
     webhookHmacKey: process.env.KIE_WEBHOOK_HMAC_KEY,
     pollIntervalMs,
     pollTimeoutMs: readPositiveInteger("KIE_POLL_TIMEOUT_MS", DEFAULT_POLL_TIMEOUT_MS),
-    pollFirstDelayMs: readPositiveInteger("KIE_POLL_FIRST_DELAY_MS", DEFAULT_POLL_FIRST_DELAY_MS),
+    pollFirstDelayMs: readNonNegativeInteger("KIE_POLL_FIRST_DELAY_MS", DEFAULT_POLL_FIRST_DELAY_MS),
     pollMaxIntervalMs: readPositiveInteger("KIE_POLL_MAX_INTERVAL_MS", DEFAULT_POLL_MAX_INTERVAL_MS),
     pollEaseAfterMs: readPositiveInteger("KIE_POLL_EASE_AFTER_MS", DEFAULT_POLL_EASE_AFTER_MS),
     requestTimeoutMs: readPositiveInteger("KIE_REQUEST_TIMEOUT_MS", DEFAULT_REQUEST_TIMEOUT_MS),
-    maxConcurrentRequests: readPositiveInteger("KIE_MAX_CONCURRENT_REQUESTS", DEFAULT_MAX_CONCURRENT_REQUESTS),
-    generationRateLimit: readPositiveInteger("KIE_GENERATION_RATE_LIMIT", DEFAULT_GENERATION_RATE_LIMIT),
+    maxConcurrentRequests: readNonNegativeInteger("KIE_MAX_CONCURRENT_REQUESTS", DEFAULT_MAX_CONCURRENT_REQUESTS),
+    generationRateLimit: readNonNegativeInteger("KIE_GENERATION_RATE_LIMIT", DEFAULT_GENERATION_RATE_LIMIT),
     generationRateWindowMs: readPositiveInteger("KIE_GENERATION_RATE_WINDOW_MS", DEFAULT_GENERATION_RATE_WINDOW_MS),
-    generationMaxRetries: readPositiveInteger("KIE_GENERATION_MAX_RETRIES", DEFAULT_GENERATION_MAX_RETRIES),
+    generationMaxRetries: readNonNegativeInteger("KIE_GENERATION_MAX_RETRIES", DEFAULT_GENERATION_MAX_RETRIES),
     toolProfile: process.env.KIE_TOOL_PROFILE === "full" ? "full" : "standard",
-    submissionTtlMs: readPositiveInteger("KIE_SUBMISSION_TTL_MS", DEFAULT_SUBMISSION_TTL_MS),
-    resultCacheTtlMs: readPositiveInteger("KIE_RESULT_CACHE_TTL_MS", DEFAULT_RESULT_CACHE_TTL_MS),
+    submissionTtlMs: readNonNegativeInteger("KIE_SUBMISSION_TTL_MS", DEFAULT_SUBMISSION_TTL_MS),
+    resultCacheTtlMs: readNonNegativeInteger("KIE_RESULT_CACHE_TTL_MS", DEFAULT_RESULT_CACHE_TTL_MS),
     prewarmConnection: process.env.KIE_PREWARM_CONNECTION !== "false",
     allowLocalFileUploads: process.env.KIE_ALLOW_LOCAL_FILE_UPLOADS === "true",
     localUploadRoot: process.env.KIE_LOCAL_UPLOAD_ROOT?.trim() || undefined,
@@ -72,7 +83,7 @@ export function pollPlanFromConfig(config: KieConfig, intervalMs?: number): KieP
 
 export function requireApiKey(config: KieConfig): string {
   if (!config.apiKey) {
-    throw new Error("KIE_API_KEY is required for this live KIE API tool.");
+    throw new KieError("KIE_API_KEY is required for this live KIE API tool.", { category: "auth" });
   }
 
   return config.apiKey;

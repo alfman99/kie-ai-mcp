@@ -7,7 +7,7 @@
 3. Use `kie_create_image`, `kie_create_video`, or `kie_create_speech` for ordinary requests. Each takes a `jobs` array; put every independent asset in one call.
 4. Use `kie_market_get_model_schema` before supplying an explicit model or advanced input.
 5. Submit once. If waiting is disabled or times out, retain the task ID and continue with `kie_get_creation`. Never resubmit after a timeout: the paid task is still running.
-6. Branch on the `category` and `retryable` fields of any error rather than on its message text.
+6. Branch on `category` (`errorCategory` on creation rows), `retryable`, and `nextStep` rather than on message text.
 7. Return the task ID, status, selected model, and final KIE media URL when available.
 
 When the client supports standard MCP progress notifications, let the friendly tools report live generation progress. Do not add a separate progress UI or repeatedly call a status tool while a wait-enabled call is active.
@@ -36,6 +36,6 @@ Do not upload media when the selected KIE tool accepts the existing public URL d
 
 ## Escalation
 
-- Use `kie_market_create_task` for models not covered by friendly tools.
+- Use `kie_market_list_models` (with multi-word `search` and optional `category`) and `kie_market_get_model_schema` (returns a compact schema and `exampleInput`), then submit with `kie_market_create_task` (supports `idempotencyKey`) for models not covered by friendly tools.
 - Use `kie_product_get_operation_schema` before `kie_product_api_call` for documented product-specific APIs. Product calls are validated against the bundled official schema before submission.
 - Never invent a model ID or request field. Inspect the local official-docs catalog.

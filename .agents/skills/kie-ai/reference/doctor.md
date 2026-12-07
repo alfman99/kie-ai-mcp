@@ -14,7 +14,7 @@ The doctor must:
 1. Spawn the built MCP over stdio.
 2. Complete MCP initialization.
 3. List tools and resources.
-4. Call configuration and local-catalog tools.
+4. Check configuration and read `kie://docs/manifest` (also call `kie_get_local_catalogs` when `KIE_TOOL_PROFILE=full`).
 5. Optionally verify live authentication.
 6. Close the client and transport.
 7. Confirm the child process exited.

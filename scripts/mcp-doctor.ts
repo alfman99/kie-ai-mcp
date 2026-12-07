@@ -2,6 +2,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { getDefaultEnvironment, StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import packageJson from "../package.json" with { type: "json" };
 
 type JsonRecord = Record<string, unknown>;
 
@@ -55,6 +56,9 @@ function inheritedKieEnvironment(): Record<string, string> {
     "KIE_POLL_EASE_AFTER_MS",
     "KIE_REQUEST_TIMEOUT_MS",
     "KIE_MAX_CONCURRENT_REQUESTS",
+    "KIE_GENERATION_RATE_LIMIT",
+    "KIE_GENERATION_RATE_WINDOW_MS",
+    "KIE_GENERATION_MAX_RETRIES",
     "KIE_TOOL_PROFILE",
     "KIE_SUBMISSION_TTL_MS",
     "KIE_RESULT_CACHE_TTL_MS",
@@ -109,7 +113,7 @@ async function main(): Promise<void> {
   transport.stderr?.on("data", (chunk) => {
     stderr += String(chunk);
   });
-  const client = new Client({ name: "kie-ai-mcp-doctor", version: "0.2.1" });
+  const client = new Client({ name: "kie-ai-mcp-doctor", version: packageJson.version });
   let childPid: number | null = null;
   let result: JsonRecord | undefined;
 
@@ -125,6 +129,10 @@ async function main(): Promise<void> {
     const missingTools = REQUIRED_TOOLS.filter((name) => !toolNames.includes(name));
     if (missingTools.length > 0) {
       throw new Error(`MCP is missing required tools: ${missingTools.join(", ")}`);
+    }
+    const unannotatedTools = tools.tools.filter((tool) => !tool.annotations).map((tool) => tool.name);
+    if (unannotatedTools.length > 0) {
+      throw new Error(`MCP tools are missing annotations: ${unannotatedTools.join(", ")}`);
     }
 
     const resources = await client.listResources();

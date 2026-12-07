@@ -34,7 +34,6 @@ const FAILED_ALIASES = new Set<string>([
   "failed",
   "failure",
   "error",
-  "wait_failed",
   "cancelled",
   "canceled",
   "timeout",
@@ -98,11 +97,16 @@ export const RECORD_INFO_CODE_MEANING: Record<number, string> = {
 };
 
 export function recordInfoDisposition(code: number | undefined, httpStatus?: number): RecordInfoDisposition {
+  // Raw HTTP 408/501 without a KIE JSON envelope code comes from an edge proxy or transport layer,
+  // never from KIE marking the task terminally failed.
+  if (code === undefined && (httpStatus === 408 || httpStatus === 501)) {
+    return "retry";
+  }
   const value = code ?? httpStatus;
   if (value === undefined || value === 200) return "ok";
   switch (value) {
-    // The task reached a terminal, unsuccessful end. 408 is documented as the upstream having
-    // produced nothing for over ten minutes, which is a failure, not a reason to keep waiting.
+    // Envelope 408/501 mean KIE marked the task terminally unsuccessful. 408 is documented as
+    // upstream producing nothing for over ten minutes, which is a failure, not a reason to wait.
     case 408:
     case 501:
       return "failed";

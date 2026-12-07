@@ -1,6 +1,6 @@
 # KIE.AI Market Model Registry
 
-Generated 2026-11-25T20:37:23.926Z from official `docs.kie.ai` OpenAPI schemas for `POST /api/v1/jobs/createTask`.
+Generated 2026-12-07T17:29:16.697Z from official `docs.kie.ai` OpenAPI schemas for `POST /api/v1/jobs/createTask`.
 
 | Model | Required input | Official source |
 | --- | --- | --- |
@@ -29,6 +29,10 @@ Generated 2026-11-25T20:37:23.926Z from official `docs.kie.ai` OpenAPI schemas f
 | `ai-music-api/upload-and-cover-audio` | `instrumental`, `model` | [Upload And Cover Audio](<https://docs.kie.ai/suno-api/upload-and-cover-audio.md>) |
 | `ai-music-api/upload-and-extend-audio` | `model`, `upload_url` | [Upload And Extend Audio](<https://docs.kie.ai/suno-api/upload-and-extend-audio.md>) |
 | `ai-music-api/validation-phrase` | `vocal_end_s`, `vocal_start_s`, `voice_url` | [Suno Voice Generate Verification Phrase API](<https://docs.kie.ai/suno-api/suno-voice-validate.md>) |
+| `bytedance/seed-audio-1-5-audio-separation` | `audio_url` | [Seed Audio 1.5 Audio Separation](<https://docs.kie.ai/market/bytedance/seed-audio-1-5-audio-separation.md>) |
+| `bytedance/seed-audio-1-5-text-to-audio` | `prompt` | [Seed Audio 1.5 Text to Audio](<https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio.md>) |
+| `bytedance/seed-audio-1-5-video-dubbing` | `target_language`, `video_url` | [Seed Audio 1.5 Video Dubbing](<https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-dubbing.md>) |
+| `bytedance/seed-audio-1-5-video-to-audio` | `prompt`, `video_url` | [Seed Audio 1.5 Video to Audio](<https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-to-audio.md>) |
 | `bytedance/seedance-2` |  | [Bytedance Seedance 2.0](<https://docs.kie.ai/market/bytedance/seedance-2.md>) |
 | `bytedance/seedance-2-5` |  | [Bytedance Seedance 2.5](<https://docs.kie.ai/market/bytedance/seedance-2-5.md>) |
 | `bytedance/seedance-2-5-draft` | `draft_task_id`, `resolution` | [Bytedance Seedance 2.5 Draft](<https://docs.kie.ai/market/bytedance/seedance-2-5-draft.md>) |
@@ -47,6 +51,8 @@ Generated 2026-11-25T20:37:23.926Z from official `docs.kie.ai` OpenAPI schemas f
 | `elevenlabs/text-to-dialogue-v3` | `dialogue` | [elevenlabs/text-to-dialogue-v3](<https://docs.kie.ai/market/elevenlabs/text-to-dialogue-v3.md>) |
 | `elevenlabs/text-to-speech-multilingual-v2` | `text`, `voice` | [elevenlabs/text-to-speech-multilingual-v2](<https://docs.kie.ai/market/elevenlabs/text-to-speech-multilingual-v2.md>) |
 | `elevenlabs/text-to-speech-turbo-2-5` | `text`, `voice` | [elevenlabs/text-to-speech-turbo-2-5](<https://docs.kie.ai/market/elevenlabs/text-to-speech-turbo-2-5.md>) |
+| `elevenlabs/text-to-speech-v4` |  | [Elevenlabs Text to Speech V4](<https://docs.kie.ai/market/elevenlabs/text-to-speech-v4.md>) |
+| `elevenlabs/text-to-speech-v4-turbo` |  | [Elevenlabs Text to Speech V4 Turbo](<https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo.md>) |
 | `flux-2/flex-image-to-image` | `aspect_ratio`, `input_urls`, `prompt`, `resolution` | [Flux-2 - Image to Image](<https://docs.kie.ai/market/flux2/flex-image-to-image.md>) |
 | `flux-2/flex-text-to-image` | `aspect_ratio`, `prompt`, `resolution` | [Flux-2 - Text to Image](<https://docs.kie.ai/market/flux2/flex-text-to-image.md>) |
 | `flux-2/pro-image-to-image` | `aspect_ratio`, `input_urls`, `prompt`, `resolution` | [Flux-2 - Pro Image to Image](<https://docs.kie.ai/market/flux2/pro-image-to-image.md>) |
@@ -105,6 +111,8 @@ Generated 2026-11-25T20:37:23.926Z from official `docs.kie.ai` OpenAPI schemas f
 | `happyhorse/reference-to-video` | `prompt`, `reference_image` | [HappyHorse - reference-to-video](<https://docs.kie.ai/market/happyhorse/reference-to-video.md>) |
 | `happyhorse/text-to-video` | `prompt` | [HappyHorse - text-to-video](<https://docs.kie.ai/market/happyhorse/text-to-video.md>) |
 | `happyhorse/video-edit` | `prompt`, `video_url` | [HappyHorse - video-edit](<https://docs.kie.ai/market/happyhorse/video-edit.md>) |
+| `happywan/video` |  | [HappyWan - Video](<https://docs.kie.ai/market/happywan/video.md>) |
+| `happywan/video-prime` |  | [HappyWan - Video Prime](<https://docs.kie.ai/market/happywan/video-prime.md>) |
 | `ideogram/character` | `prompt`, `reference_image_urls` | [Ideogram - Character](<https://docs.kie.ai/market/ideogram/character.md>) |
 | `ideogram/character-edit` | `image_url`, `mask_url`, `prompt`, `reference_image_urls` | [Ideogram - Character Edit](<https://docs.kie.ai/market/ideogram/character-edit.md>) |
 | `ideogram/character-remix` | `image_url`, `prompt`, `reference_image_urls` | [Ideogram - Character Remix](<https://docs.kie.ai/market/ideogram/character-remix.md>) |
@@ -139,14 +147,12 @@ Generated 2026-11-25T20:37:23.926Z from official `docs.kie.ai` OpenAPI schemas f
 | `kling/v2-5-turbo-text-to-video-pro` | `duration`, `prompt` | [Kling - V2.5 Turbo Text to Video Pro](<https://docs.kie.ai/market/kling/v25-turbo-text-to-video-pro.md>) |
 | `kling/v3-turbo-image-to-video` | `duration`, `image_urls`, `prompt`, `resolution` | [Kling - V3 Turbo Image to Video](<https://docs.kie.ai/market/kling/v3-turbo-image-to-video.md>) |
 | `kling/v3-turbo-text-to-video` | `aspect_ratio`, `duration`, `prompt`, `resolution` | [Kling - V3 Turbo Text to Video](<https://docs.kie.ai/market/kling/v3-turbo-text-to-video.md>) |
+| `longcat/avatar-1-6` | `audio_url`, `image_url` | [LongCat Avatar 1.6](<https://docs.kie.ai/market/longcat/avatar-1-6.md>) |
 | `ltx/2-5-fast-audio-to-video` | `audio_url`, `prompt` | [LTX 2.5 Fast Audio-to-Video](<https://docs.kie.ai/market/ltx/2-5-fast-audio-to-video.md>) |
 | `ltx/2-5-fast-image-to-video` | `image_url`, `prompt` | [LTX 2.5 Fast Image-to-Video](<https://docs.kie.ai/market/ltx/2-5-fast-image-to-video.md>) |
 | `ltx/2-5-fast-text-to-video` | `prompt` | [LTX 2.5 Fast Text-to-Video](<https://docs.kie.ai/market/ltx/2-5-fast-text-to-video.md>) |
 | `ltx/2-5-pro-image-to-video` | `image_url`, `prompt` | [LTX 2.5 Pro Image-to-Video](<https://docs.kie.ai/market/ltx/2-5-pro-image-to-video.md>) |
 | `ltx/2-5-pro-text-to-video` | `prompt` | [LTX 2.5 Pro Text-to-Video](<https://docs.kie.ai/market/ltx/2-5-pro-text-to-video.md>) |
-| `magi-2/image-to-video` | `first_frame_url` | [MAGI-2 Image-to-Video](<https://docs.kie.ai/market/magi-2/image-to-video.md>) |
-| `magi-2/reference-to-video` | `prompt` | [MAGI-2 Reference-to-Video](<https://docs.kie.ai/market/magi-2/reference-to-video.md>) |
-| `magi-2/text-to-video` | `prompt` | [MAGI-2 Text-to-Video](<https://docs.kie.ai/market/magi-2/text-to-video.md>) |
 | `minimax-h3/image-edit` | `image_urls`, `prompt` | [MiniMax H3 Image Editing](<https://docs.kie.ai/market/minimax-h3/image-edit.md>) |
 | `minimax-h3/image-to-video` | `duration`, `prompt` | [MiniMax H3 Image-to-Video](<https://docs.kie.ai/market/minimax-h3/image-to-video.md>) |
 | `minimax-h3/reference-to-video` | `duration`, `prompt` | [MiniMax H3 Reference-to-Video](<https://docs.kie.ai/market/minimax-h3/reference-to-video.md>) |

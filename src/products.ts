@@ -1,3 +1,4 @@
+import { KieError } from "./errors.js";
 import { validateJsonSchema } from "./json-schema.js";
 import type { JsonObject, ProductOperation } from "./types.js";
 
@@ -125,8 +126,9 @@ export function validateProductOperationInput(args: {
   }
 
   if (errors.length > 0) {
-    throw new Error(
-      `Invalid parameters for ${args.productOperation.family}/${args.productOperation.operation}: ${errors.join("; ")}`
+    throw new KieError(
+      `Invalid parameters for ${args.productOperation.family}/${args.productOperation.operation}: ${errors.join("; ")}`,
+      { category: "input" }
     );
   }
 }

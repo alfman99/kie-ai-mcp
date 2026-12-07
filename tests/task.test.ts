@@ -145,17 +145,23 @@ describe("task helpers", () => {
   });
 
   it("aborts an in-flight status request when the wait timeout expires", async () => {
-    const fetchImpl = vi.fn((_url: URL | RequestInfo, init?: RequestInit) =>
-      new Promise<Response>((_resolve, reject) => {
-        init?.signal?.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")), { once: true });
-      })
-    ) as unknown as typeof fetch;
-    const client = new KieHttpClient(config, fetchImpl);
+    vi.useFakeTimers();
+    try {
+      const fetchImpl = vi.fn((_url: URL | RequestInfo, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")), { once: true });
+        })
+      ) as unknown as typeof fetch;
+      const client = new KieHttpClient(config, fetchImpl);
 
-    await expect(
-      waitForMarketTask({ client, taskId: "task_timeout", intervalMs: 1, timeoutMs: 10 })
-    ).rejects.toThrow("Timed out waiting for KIE task task_timeout");
-    expect(vi.mocked(fetchImpl)).toHaveBeenCalledTimes(1);
+      const wait = waitForMarketTask({ client, taskId: "task_timeout", intervalMs: 1, timeoutMs: 100 });
+      const assertion = expect(wait).rejects.toThrow("Timed out waiting for KIE task task_timeout");
+      await vi.advanceTimersByTimeAsync(150);
+      await assertion;
+      expect(vi.mocked(fetchImpl)).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("stops polling when the client cancels the request", async () => {
@@ -211,17 +217,88 @@ describe("poll scheduling", () => {
   });
 
   it("keeps polling at the steady rate instead of backing off between healthy checks", async () => {
-    const fetchImpl = vi.fn(async () =>
-      jsonResponse({ code: 200, msg: "success", data: { status: "generating" } })
-    ) as unknown as typeof fetch;
+    vi.useFakeTimers();
+    try {
+      const fetchImpl = vi.fn(async () =>
+        jsonResponse({ code: 200, msg: "success", data: { status: "generating" } })
+      ) as unknown as typeof fetch;
+      const client = new KieHttpClient(config, fetchImpl);
+
+      const wait = waitForMarketTask({ client, taskId: "task_steady", intervalMs: 20, timeoutMs: 300 });
+      const assertion = expect(wait).rejects.toThrow("Timed out waiting for KIE task task_steady");
+      await vi.advanceTimersByTimeAsync(400);
+      await assertion;
+
+      // A 1.5x backoff on healthy polls could only reach about six checks in this window.
+      expect(vi.mocked(fetchImpl).mock.calls.length).toBeGreaterThanOrEqual(10);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("retries TimeoutError during polling instead of aborting the wait on the first hiccup", async () => {
+    const fetchImpl = vi
+      .fn()
+      .mockRejectedValueOnce(new DOMException("The operation timed out", "TimeoutError"))
+      .mockResolvedValueOnce(jsonResponse({ code: 200, msg: "success", data: { status: "success" } })) as unknown as typeof fetch;
     const client = new KieHttpClient(config, fetchImpl);
 
-    await expect(
-      waitForMarketTask({ client, taskId: "task_steady", intervalMs: 20, timeoutMs: 300 })
-    ).rejects.toThrow("Timed out waiting for KIE task task_steady");
+    const result = await waitForMarketTask({ client, taskId: "task_timeout_retry", intervalMs: 1, timeoutMs: 500 });
+    expect(result).toMatchObject({ data: { status: "success" } });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
 
-    // A 1.5x backoff on healthy polls could only reach about six checks in this window.
-    expect(vi.mocked(fetchImpl).mock.calls.length).toBeGreaterThanOrEqual(10);
+  it("classifies exhausted per-request poll deadlines as timeout rather than cancelled", async () => {
+    vi.useFakeTimers();
+    try {
+      const fetchImpl = vi.fn(
+        (_url: URL | RequestInfo, init?: RequestInit) =>
+          new Promise<Response>((_resolve, reject) => {
+            init?.signal?.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")), {
+              once: true
+            });
+          })
+      ) as unknown as typeof fetch;
+      const client = new KieHttpClient(config, fetchImpl);
+
+      const wait = waitForMarketTask({
+        client,
+        taskId: "task_stalled_polls",
+        intervalMs: 10,
+        timeoutMs: 5_000,
+        plan: { requestTimeoutMs: 50 },
+        maxConsecutiveErrors: 2
+      });
+      const caughtPromise = wait.catch((caught: unknown) => caught);
+      await vi.advanceTimersByTimeAsync(200);
+      const error = await caughtPromise;
+
+      expect(error).toMatchObject({ name: "KieError", category: "timeout", retryable: true });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("stops immediately on non-retryable KieError such as missing KIE_API_KEY", async () => {
+    const fetchImpl = vi.fn() as unknown as typeof fetch;
+    const client = new KieHttpClient({ ...config, apiKey: undefined }, fetchImpl);
+
+    await expect(
+      waitForMarketTask({ client, taskId: "task_no_key", intervalMs: 1000, timeoutMs: 60_000 })
+    ).rejects.toMatchObject({ name: "KieError", category: "auth", retryable: false });
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it("retries raw HTTP 408 proxy timeouts instead of treating them as terminal KIE task failures", async () => {
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("Request Timeout", { status: 408 }))
+      .mockResolvedValueOnce(jsonResponse({ code: 200, msg: "success", data: { state: "success" } })) as unknown as typeof fetch;
+    const client = new KieHttpClient(config, fetchImpl);
+
+    const result = await waitForMarketTask({ client, taskId: "task_proxy_408", intervalMs: 1, timeoutMs: 500 });
+    expect(result).toMatchObject({ data: { state: "success" } });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
   });
 
   it("honours Retry-After when KIE rate limits a status check", async () => {
@@ -308,12 +385,18 @@ describe("status reported through the envelope code", () => {
   });
 
   it("gives up on a task id KIE never learns about", async () => {
-    const fetchImpl = vi.fn(async () => codeResponse(404, "Task not found")) as unknown as typeof fetch;
-    const client = new KieHttpClient(config, fetchImpl);
+    vi.useFakeTimers();
+    try {
+      const fetchImpl = vi.fn(async () => codeResponse(404, "Task not found")) as unknown as typeof fetch;
+      const client = new KieHttpClient(config, fetchImpl);
 
-    await expect(
-      waitForMarketTask({ client, taskId: "task_ghost", intervalMs: 1, timeoutMs: 2000, notVisibleGraceMs: 10 })
-    ).rejects.toThrow(/no record of task task_ghost/);
+      const wait = waitForMarketTask({ client, taskId: "task_ghost", intervalMs: 10, timeoutMs: 2000, notVisibleGraceMs: 50 });
+      const assertion = expect(wait).rejects.toThrow(/no record of task task_ghost/);
+      await vi.advanceTimersByTimeAsync(200);
+      await assertion;
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("reports a not-yet-queryable task as waiting in a single snapshot", async () => {
@@ -335,13 +418,19 @@ describe("status reported through the envelope code", () => {
   });
 
   it("names the last observed state when a wait times out", async () => {
-    const fetchImpl = vi.fn(async () =>
-      jsonResponse({ code: 200, msg: "success", data: { state: "queuing" } })
-    ) as unknown as typeof fetch;
-    const client = new KieHttpClient(config, fetchImpl);
+    vi.useFakeTimers();
+    try {
+      const fetchImpl = vi.fn(async () =>
+        jsonResponse({ code: 200, msg: "success", data: { state: "queuing" } })
+      ) as unknown as typeof fetch;
+      const client = new KieHttpClient(config, fetchImpl);
 
-    await expect(
-      waitForMarketTask({ client, taskId: "task_slow", intervalMs: 1, timeoutMs: 20 })
-    ).rejects.toThrow(/last reported "queuing"/);
+      const wait = waitForMarketTask({ client, taskId: "task_slow", intervalMs: 10, timeoutMs: 50 });
+      const assertion = expect(wait).rejects.toThrow(/last reported "queuing"/);
+      await vi.advanceTimersByTimeAsync(100);
+      await assertion;
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

@@ -313,9 +313,9 @@ Then tell me whether to restart the app.</pre>
     <h2 id="use">Ask for what you want</h2>
     <p>Describe the result in plain words. Each generation uses your KIE credits.</p>
     <ul class="examples">
-      <li>&ldquo;Use Seedream 5.0 Pro to create a square photo of a red ceramic mug on a wooden table in morning light.&rdquo;</li>
+      <li>&ldquo;Use Seedream 5.5 to create a square photo of a red ceramic mug on a wooden table in morning light.&rdquo;</li>
       <li>&ldquo;Use Seedance 2.5 to make a five-second video of waves reaching a sandy beach, at 720p in 16:9.&rdquo;</li>
-      <li>&ldquo;Read this in a calm voice: Your order is ready for collection.&rdquo;</li>
+      <li>&ldquo;Read this in a calm voice with ElevenLabs V4: Your order is ready for collection.&rdquo;</li>
     </ul>
     <dl class="rows tools">
       <div><dt>kie_create_image</dt><dd>Create or edit images</dd></div>

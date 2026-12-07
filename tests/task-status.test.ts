@@ -23,9 +23,11 @@ describe("market task states", () => {
 });
 
 describe("recordInfo envelope codes", () => {
-  it("reads a finished-but-failed task off the envelope code", () => {
+  it("reads a finished-but-failed task off the envelope code, but retries raw HTTP 408/501", () => {
     expect(recordInfoDisposition(501)).toBe("failed");
     expect(recordInfoDisposition(408)).toBe("failed");
+    expect(recordInfoDisposition(undefined, 408)).toBe("retry");
+    expect(recordInfoDisposition(undefined, 501)).toBe("retry");
   });
 
   it("treats a not-yet-queryable record as retryable rather than fatal", () => {

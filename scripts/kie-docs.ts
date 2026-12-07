@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promise
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
+import packageJson from "../package.json" with { type: "json" };
 
 export const KIE_DOCS_ORIGIN = "https://docs.kie.ai";
 export const KIE_DOCS_INDEX_URL = `${KIE_DOCS_ORIGIN}/llms.txt`;
@@ -858,7 +859,7 @@ export async function fetchOfficialText(fetchImpl: typeof fetch, url: string): P
         signal: controller.signal,
         headers: {
           Accept: "text/markdown",
-          "User-Agent": "kie-ai-mcp-docs-sync/0.1 (+https://github.com/alfman99/kie-ai-mcp)"
+          "User-Agent": `kie-ai-mcp-docs-sync/${packageJson.version} (+https://github.com/alfman99/kie-ai-mcp)`
         }
       });
       const finalUrl = new URL(response.url || url);

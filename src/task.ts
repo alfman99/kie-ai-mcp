@@ -1,4 +1,4 @@
-import { KieApiError } from "./errors.js";
+import { KieApiError, KieError } from "./errors.js";
 import type { KieHttpClient } from "./http.js";
 import type { TaskStore } from "./task-store.js";
 import {
@@ -16,6 +16,7 @@ const DEFAULT_MAX_INTERVAL_MS = 3000;
 const DEFAULT_EASE_AFTER_MS = 90 * 1000;
 const DEFAULT_REQUEST_TIMEOUT_MS = 20 * 1000;
 const MAX_ERROR_BACKOFF_MS = 30 * 1000;
+const MAX_RETRY_AFTER_MS = 60 * 1000;
 const DEFAULT_MAX_CONSECUTIVE_ERRORS = 6;
 /**
  * How long a task may report as not-yet-queryable (recordInfo code 404/422) before we stop
@@ -37,7 +38,9 @@ export type MarketTaskProgress = {
 
 function throwIfAborted(signal: AbortSignal | undefined, taskId: string): void {
   if (signal?.aborted) {
-    throw new Error(`Stopped waiting for KIE task ${taskId} because the client cancelled the request.`);
+    throw new KieError(`Stopped waiting for KIE task ${taskId} because the client cancelled the request.`, {
+      category: "cancelled"
+    });
   }
 }
 
@@ -51,7 +54,11 @@ function sleep(ms: number, signal: AbortSignal | undefined, taskId: string): Pro
     }, ms);
     const onAbort = () => {
       clearTimeout(timeout);
-      reject(new Error(`Stopped waiting for KIE task ${taskId} because the client cancelled the request.`));
+      reject(
+        new KieError(`Stopped waiting for KIE task ${taskId} because the client cancelled the request.`, {
+          category: "cancelled"
+        })
+      );
     };
     signal.addEventListener("abort", onAbort, { once: true });
   });
@@ -211,17 +218,20 @@ function withJitter(ms: number): number {
 }
 
 function retryAfterMs(error: unknown): number | undefined {
-  return error instanceof KieApiError && typeof error.retryAfterMs === "number" ? error.retryAfterMs : undefined;
+  return error instanceof KieApiError && typeof error.retryAfterMs === "number"
+    ? Math.min(error.retryAfterMs, MAX_RETRY_AFTER_MS)
+    : undefined;
 }
 
 function isRetryableStatusError(error: unknown): boolean {
   if (error instanceof TaskNotVisibleError) return true;
+  if (error instanceof KieError) return error.retryable;
   if (error instanceof KieApiError) {
     if (recordInfoDisposition(error.code, error.status) === "retry") return true;
     const codes = [error.status, error.code].filter((value): value is number => typeof value === "number");
     return codes.some((code) => [408, 425, 429].includes(code) || code >= 500);
   }
-  if (error instanceof Error && ["AbortError", "TimeoutError"].includes(error.name)) return false;
+  if (error instanceof Error && error.name === "AbortError") return false;
   return true;
 }
 
@@ -308,14 +318,23 @@ export async function waitForMarketTask(args: {
         // not burn the consecutive-error allowance, but it also must not retry forever.
         firstNotVisibleAt ??= Date.now();
         if (Date.now() - firstNotVisibleAt > notVisibleGraceMs) {
-          throw new Error(
-            `KIE has no record of task ${args.taskId} after ${Math.round(notVisibleGraceMs / 1000)}s (${error.message}). The task id is wrong, or the submission never reached KIE.`
+          throw new KieError(
+            `KIE has no record of task ${args.taskId} after ${Math.round(notVisibleGraceMs / 1000)}s (${error.message}). The task id is wrong, or the submission never reached KIE.`,
+            { category: "input" }
           );
         }
         lastStatus = "not_visible";
       } else {
         consecutiveErrors += 1;
-        if (consecutiveErrors >= maxConsecutiveErrors) throw error;
+        if (consecutiveErrors >= maxConsecutiveErrors) {
+          if (request.timedOut()) {
+            throw new KieError(`KIE task status request exceeded its ${requestBudgetMs}ms deadline.`, {
+              category: "timeout",
+              cause: error
+            });
+          }
+          throw error;
+        }
       }
       await args.onProgress?.({
         taskId: args.taskId,
@@ -374,7 +393,8 @@ export async function waitForMarketTask(args: {
     classifyTaskState(lastStatus) === "unrecognized" && lastStatus !== "unknown"
       ? ` KIE last reported an unrecognized state "${lastStatus}".`
       : ` KIE last reported "${lastStatus}".`;
-  throw new Error(
-    `Timed out waiting for KIE task ${args.taskId} after ${args.timeoutMs}ms.${stateNote} The task is still running at KIE — call kie_get_creation with this task id rather than resubmitting.`
+  throw new KieError(
+    `Timed out waiting for KIE task ${args.taskId} after ${args.timeoutMs}ms.${stateNote} The task is still running at KIE. Call kie_get_creation with this task id rather than resubmitting.`,
+    { category: "timeout" }
   );
 }

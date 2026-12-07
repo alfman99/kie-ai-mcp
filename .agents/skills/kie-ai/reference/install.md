@@ -2,6 +2,10 @@
 
 Choose the installation path that matches the client.
 
+## Hosted Streamable HTTP (fastest setup)
+
+Connect Claude Code, Codex, Cursor, or VS Code directly to `https://kie-mcp.alfredomanresa.com/mcp` with `Authorization: Bearer YOUR_KIE_API_KEY`. No local checkout or Node.js is needed. Local file uploads are unavailable on the hosted relay, so upload local reference media directly to `https://kieai.redpandaai.co/api/file-stream-upload`.
+
 ## Claude Desktop
 
 Prefer the release `.mcpb` extension. It bundles the built server and dependencies, requests the KIE key through a sensitive configuration field, and does not require Node or terminal configuration.

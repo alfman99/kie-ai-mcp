@@ -1,7 +1,7 @@
 # Status
 
 1. Call `kie_check_configuration`.
-2. Call `kie_get_local_catalogs` with `includeFullCatalogs: false`.
+2. Read the `kie://docs/manifest` resource (or call `kie_get_local_catalogs` with `includeFullCatalogs: false` when `KIE_TOOL_PROFILE=full`).
 3. Confirm:
    - an API key is present for live tools;
    - API base URL is `https://api.kie.ai`;

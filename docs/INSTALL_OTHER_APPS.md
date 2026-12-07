@@ -16,7 +16,7 @@ installation. Both use your own KIE credits.
 | ChatGPT website | See [authentication limits](CLIENT_COMPATIBILITY.md#authentication-limits) |
 
 For remote setup, you need your app and a KIE key. For a local extension, use Claude Desktop.
-For a local source installation, you also need Node.js 20 or newer.
+For a local source installation, you also need Node.js 20.19 or newer.
 Load your [key](#load-your-key) before using the terminal registration commands below.
 
 ## Remote setup
@@ -280,7 +280,7 @@ Skip this section when using the Claude Desktop `.mcpb`.
 
 You need:
 
-- [Node.js 20 or newer](https://nodejs.org/en/download);
+- [Node.js 20.19 or newer](https://nodejs.org/en/download);
 - a local copy of this repository;
 - a KIE API key from [kie.ai/api-key](https://kie.ai/api-key);
 - one dedicated `KIE Media` folder.
@@ -365,7 +365,7 @@ ZIP users can download the newest ZIP and repeat the three `npm` commands. Resta
 
 | Problem | Fix |
 |---|---|
-| `node` is not found | Install Node.js 20+, restart the app, or use the absolute Node executable path. |
+| `node` is not found | Install Node.js 20.19+, restart the app, or use the absolute Node executable path. |
 | `dist/src/index.js` is missing | Run `npm run build`. |
 | Remote server returns `401` | Check the key and `Authorization` header. The base URL must end in `/mcp`. |
 | Remote server returns `405` in a browser | `/mcp` accepts MCP `POST` requests. Add it in your app; the browser page is not a connection test. |

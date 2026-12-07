@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-25T20:37:23.926Z",
+  "generated_at": "2026-12-07T17:29:16.697Z",
   "source_index": "https://docs.kie.ai/llms.txt",
   "endpoints": [
     {
@@ -29,6 +29,34 @@
       "title": "Generate or Edit Image",
       "url": "https://docs.kie.ai/flux-kontext-api/generate-or-edit-image.md",
       "file": "/flux-kontext-api/generate-or-edit-image.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Seed Audio 1.5 Audio Separation",
+      "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-audio-separation.md",
+      "file": "/market/bytedance/seed-audio-1-5-audio-separation.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Seed Audio 1.5 Text to Audio",
+      "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio.md",
+      "file": "/market/bytedance/seed-audio-1-5-text-to-audio.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Seed Audio 1.5 Video Dubbing",
+      "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-dubbing.md",
+      "file": "/market/bytedance/seed-audio-1-5-video-dubbing.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Seed Audio 1.5 Video to Audio",
+      "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-to-audio.md",
+      "file": "/market/bytedance/seed-audio-1-5-video-to-audio.md"
     },
     {
       "method": "",
@@ -141,6 +169,20 @@
       "title": "elevenlabs/text-to-speech-turbo-2-5",
       "url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-turbo-2-5.md",
       "file": "/market/elevenlabs/text-to-speech-turbo-2-5.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Elevenlabs Text to Speech V4 Turbo",
+      "url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo.md",
+      "file": "/market/elevenlabs/text-to-speech-v4-turbo.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Elevenlabs Text to Speech V4",
+      "url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-v4.md",
+      "file": "/market/elevenlabs/text-to-speech-v4.md"
     },
     {
       "method": "",
@@ -572,6 +614,20 @@
     {
       "method": "",
       "path": "/api/callback",
+      "title": "HappyWan - Video Prime",
+      "url": "https://docs.kie.ai/market/happywan/video-prime.md",
+      "file": "/market/happywan/video-prime.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "HappyWan - Video",
+      "url": "https://docs.kie.ai/market/happywan/video.md",
+      "file": "/market/happywan/video.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
       "title": "Ideogram - Character Edit",
       "url": "https://docs.kie.ai/market/ideogram/character-edit.md",
       "file": "/market/ideogram/character-edit.md"
@@ -813,6 +869,13 @@
       "title": "Kling 4.0 Reference To Video",
       "url": "https://docs.kie.ai/market/kling/v4-reference-to-video.md",
       "file": "/market/kling/v4-reference-to-video.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "LongCat Avatar 1.6",
+      "url": "https://docs.kie.ai/market/longcat/avatar-1-6.md",
+      "file": "/market/longcat/avatar-1-6.md"
     },
     {
       "method": "",
@@ -1496,6 +1559,34 @@
     {
       "method": "POST",
       "path": "/api/v1/jobs/createTask",
+      "title": "Seed Audio 1.5 Audio Separation",
+      "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-audio-separation.md",
+      "file": "/market/bytedance/seed-audio-1-5-audio-separation.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "Seed Audio 1.5 Text to Audio",
+      "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio.md",
+      "file": "/market/bytedance/seed-audio-1-5-text-to-audio.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "Seed Audio 1.5 Video Dubbing",
+      "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-dubbing.md",
+      "file": "/market/bytedance/seed-audio-1-5-video-dubbing.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "Seed Audio 1.5 Video to Audio",
+      "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-to-audio.md",
+      "file": "/market/bytedance/seed-audio-1-5-video-to-audio.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
       "title": "Bytedance Seedance 2.5 Draft",
       "url": "https://docs.kie.ai/market/bytedance/seedance-2-5-draft.md",
       "file": "/market/bytedance/seedance-2-5-draft.md"
@@ -1597,6 +1688,20 @@
       "title": "elevenlabs/text-to-speech-turbo-2-5",
       "url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-turbo-2-5.md",
       "file": "/market/elevenlabs/text-to-speech-turbo-2-5.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "Elevenlabs Text to Speech V4 Turbo",
+      "url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo.md",
+      "file": "/market/elevenlabs/text-to-speech-v4-turbo.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "Elevenlabs Text to Speech V4",
+      "url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-v4.md",
+      "file": "/market/elevenlabs/text-to-speech-v4.md"
     },
     {
       "method": "POST",
@@ -2028,6 +2133,20 @@
     {
       "method": "POST",
       "path": "/api/v1/jobs/createTask",
+      "title": "HappyWan - Video Prime",
+      "url": "https://docs.kie.ai/market/happywan/video-prime.md",
+      "file": "/market/happywan/video-prime.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "HappyWan - Video",
+      "url": "https://docs.kie.ai/market/happywan/video.md",
+      "file": "/market/happywan/video.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
       "title": "Ideogram - Character Edit",
       "url": "https://docs.kie.ai/market/ideogram/character-edit.md",
       "file": "/market/ideogram/character-edit.md"
@@ -2273,6 +2392,13 @@
     {
       "method": "POST",
       "path": "/api/v1/jobs/createTask",
+      "title": "LongCat Avatar 1.6",
+      "url": "https://docs.kie.ai/market/longcat/avatar-1-6.md",
+      "file": "/market/longcat/avatar-1-6.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
       "title": "LTX 2.5 Fast Audio-to-Video",
       "url": "https://docs.kie.ai/market/ltx/2-5-fast-audio-to-video.md",
       "file": "/market/ltx/2-5-fast-audio-to-video.md"
@@ -2304,27 +2430,6 @@
       "title": "LTX 2.5 Pro Text-to-Video",
       "url": "https://docs.kie.ai/market/ltx/2-5-pro-text-to-video.md",
       "file": "/market/ltx/2-5-pro-text-to-video.md"
-    },
-    {
-      "method": "POST",
-      "path": "/api/v1/jobs/createTask",
-      "title": "MAGI-2 Image-to-Video",
-      "url": "https://docs.kie.ai/market/magi-2/image-to-video.md",
-      "file": "/market/magi-2/image-to-video.md"
-    },
-    {
-      "method": "POST",
-      "path": "/api/v1/jobs/createTask",
-      "title": "MAGI-2 Reference-to-Video",
-      "url": "https://docs.kie.ai/market/magi-2/reference-to-video.md",
-      "file": "/market/magi-2/reference-to-video.md"
-    },
-    {
-      "method": "POST",
-      "path": "/api/v1/jobs/createTask",
-      "title": "MAGI-2 Text-to-Video",
-      "url": "https://docs.kie.ai/market/magi-2/text-to-video.md",
-      "file": "/market/magi-2/text-to-video.md"
     },
     {
       "method": "POST",
@@ -3655,6 +3760,34 @@
       {
         "method": "",
         "path": "/api/callback",
+        "title": "Seed Audio 1.5 Audio Separation",
+        "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-audio-separation.md",
+        "file": "/market/bytedance/seed-audio-1-5-audio-separation.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "Seed Audio 1.5 Text to Audio",
+        "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio.md",
+        "file": "/market/bytedance/seed-audio-1-5-text-to-audio.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "Seed Audio 1.5 Video Dubbing",
+        "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-dubbing.md",
+        "file": "/market/bytedance/seed-audio-1-5-video-dubbing.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "Seed Audio 1.5 Video to Audio",
+        "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-to-audio.md",
+        "file": "/market/bytedance/seed-audio-1-5-video-to-audio.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
         "title": "Bytedance Seedance 2.5 Draft",
         "url": "https://docs.kie.ai/market/bytedance/seedance-2-5-draft.md",
         "file": "/market/bytedance/seedance-2-5-draft.md"
@@ -3763,6 +3896,20 @@
         "title": "elevenlabs/text-to-speech-turbo-2-5",
         "url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-turbo-2-5.md",
         "file": "/market/elevenlabs/text-to-speech-turbo-2-5.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "Elevenlabs Text to Speech V4 Turbo",
+        "url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo.md",
+        "file": "/market/elevenlabs/text-to-speech-v4-turbo.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "Elevenlabs Text to Speech V4",
+        "url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-v4.md",
+        "file": "/market/elevenlabs/text-to-speech-v4.md"
       },
       {
         "method": "",
@@ -4194,6 +4341,20 @@
       {
         "method": "",
         "path": "/api/callback",
+        "title": "HappyWan - Video Prime",
+        "url": "https://docs.kie.ai/market/happywan/video-prime.md",
+        "file": "/market/happywan/video-prime.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "HappyWan - Video",
+        "url": "https://docs.kie.ai/market/happywan/video.md",
+        "file": "/market/happywan/video.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
         "title": "Ideogram - Character Edit",
         "url": "https://docs.kie.ai/market/ideogram/character-edit.md",
         "file": "/market/ideogram/character-edit.md"
@@ -4435,6 +4596,13 @@
         "title": "Kling 4.0 Reference To Video",
         "url": "https://docs.kie.ai/market/kling/v4-reference-to-video.md",
         "file": "/market/kling/v4-reference-to-video.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "LongCat Avatar 1.6",
+        "url": "https://docs.kie.ai/market/longcat/avatar-1-6.md",
+        "file": "/market/longcat/avatar-1-6.md"
       },
       {
         "method": "",
@@ -5134,6 +5302,34 @@
       {
         "method": "POST",
         "path": "/api/v1/jobs/createTask",
+        "title": "Seed Audio 1.5 Audio Separation",
+        "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-audio-separation.md",
+        "file": "/market/bytedance/seed-audio-1-5-audio-separation.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "Seed Audio 1.5 Text to Audio",
+        "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio.md",
+        "file": "/market/bytedance/seed-audio-1-5-text-to-audio.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "Seed Audio 1.5 Video Dubbing",
+        "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-dubbing.md",
+        "file": "/market/bytedance/seed-audio-1-5-video-dubbing.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "Seed Audio 1.5 Video to Audio",
+        "url": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-to-audio.md",
+        "file": "/market/bytedance/seed-audio-1-5-video-to-audio.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
         "title": "Bytedance Seedance 2.5 Draft",
         "url": "https://docs.kie.ai/market/bytedance/seedance-2-5-draft.md",
         "file": "/market/bytedance/seedance-2-5-draft.md"
@@ -5235,6 +5431,20 @@
         "title": "elevenlabs/text-to-speech-turbo-2-5",
         "url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-turbo-2-5.md",
         "file": "/market/elevenlabs/text-to-speech-turbo-2-5.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "Elevenlabs Text to Speech V4 Turbo",
+        "url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo.md",
+        "file": "/market/elevenlabs/text-to-speech-v4-turbo.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "Elevenlabs Text to Speech V4",
+        "url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-v4.md",
+        "file": "/market/elevenlabs/text-to-speech-v4.md"
       },
       {
         "method": "POST",
@@ -5666,6 +5876,20 @@
       {
         "method": "POST",
         "path": "/api/v1/jobs/createTask",
+        "title": "HappyWan - Video Prime",
+        "url": "https://docs.kie.ai/market/happywan/video-prime.md",
+        "file": "/market/happywan/video-prime.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "HappyWan - Video",
+        "url": "https://docs.kie.ai/market/happywan/video.md",
+        "file": "/market/happywan/video.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
         "title": "Ideogram - Character Edit",
         "url": "https://docs.kie.ai/market/ideogram/character-edit.md",
         "file": "/market/ideogram/character-edit.md"
@@ -5911,6 +6135,13 @@
       {
         "method": "POST",
         "path": "/api/v1/jobs/createTask",
+        "title": "LongCat Avatar 1.6",
+        "url": "https://docs.kie.ai/market/longcat/avatar-1-6.md",
+        "file": "/market/longcat/avatar-1-6.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
         "title": "LTX 2.5 Fast Audio-to-Video",
         "url": "https://docs.kie.ai/market/ltx/2-5-fast-audio-to-video.md",
         "file": "/market/ltx/2-5-fast-audio-to-video.md"
@@ -5942,27 +6173,6 @@
         "title": "LTX 2.5 Pro Text-to-Video",
         "url": "https://docs.kie.ai/market/ltx/2-5-pro-text-to-video.md",
         "file": "/market/ltx/2-5-pro-text-to-video.md"
-      },
-      {
-        "method": "POST",
-        "path": "/api/v1/jobs/createTask",
-        "title": "MAGI-2 Image-to-Video",
-        "url": "https://docs.kie.ai/market/magi-2/image-to-video.md",
-        "file": "/market/magi-2/image-to-video.md"
-      },
-      {
-        "method": "POST",
-        "path": "/api/v1/jobs/createTask",
-        "title": "MAGI-2 Reference-to-Video",
-        "url": "https://docs.kie.ai/market/magi-2/reference-to-video.md",
-        "file": "/market/magi-2/reference-to-video.md"
-      },
-      {
-        "method": "POST",
-        "path": "/api/v1/jobs/createTask",
-        "title": "MAGI-2 Text-to-Video",
-        "url": "https://docs.kie.ai/market/magi-2/text-to-video.md",
-        "file": "/market/magi-2/text-to-video.md"
       },
       {
         "method": "POST",

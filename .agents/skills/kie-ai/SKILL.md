@@ -3,14 +3,14 @@ name: kie-ai
 description: Operate, install, diagnose, update, or use the local KIE.AI MCP server from an agent. Use when asked to create KIE media, upload local or remote media through KIE, inspect KIE models or endpoints, verify the MCP connection, refresh catalogs from official KIE documentation, or cleanly initialize and shut down a KIE MCP session.
 ---
 
-Use KIE.AI from an agent through a local stdio MCP server. Keep the connection deterministic, use KIE-native APIs, and derive API behavior only from official KIE documentation.
+Use KIE.AI from an agent through a local stdio or hosted Streamable HTTP MCP server. Keep the connection deterministic, use KIE-native APIs, and derive API behavior only from official KIE documentation.
 
 ## Setup
 
 Before using a KIE tool or editing the server:
 
 1. Run `kie_check_configuration`.
-2. Run `kie_get_local_catalogs` and confirm the snapshot has zero failures.
+2. Read the `kie://docs/manifest` resource (or call `kie_get_local_catalogs` when `KIE_TOOL_PROFILE=full`) and confirm the snapshot has zero failures.
 3. If the user invoked a command below, load its reference file before acting.
 4. Prefer friendly tools for normal media work. Use lower-level Market or product tools only when exact control is required.
 

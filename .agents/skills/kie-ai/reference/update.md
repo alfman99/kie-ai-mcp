@@ -19,9 +19,9 @@ Use `--check-only` to report drift without updating. If `--repo` is omitted, the
 After a successful update:
 
 1. Inspect the manifest and generated-data diff.
-2. Compare changed models and endpoints with curated tools in `src/server.ts` and `src/products.ts`.
+2. Compare changed models and endpoints with curated tools in `src/friendly-tools.ts`, `src/server.ts`, and `src/products.ts`.
 3. Restart the MCP process.
-4. Call `kie_get_local_catalogs` and verify its manifest matches the refreshed files.
+4. Read the `kie://docs/manifest` resource (or call `kie_get_local_catalogs` when `KIE_TOOL_PROFILE=full`) and verify its manifest matches the refreshed files.
 5. Commit and push only when the user authorized repository changes.
 
 Abort without replacing the last-known-good snapshot on any fetch, redirect, parse, provenance, duplicate, or schema validation failure.

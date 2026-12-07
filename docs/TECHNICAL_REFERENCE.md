@@ -15,7 +15,7 @@ Neither mode stores media.
 
 Requirements:
 
-- Node.js 20 or newer
+- Node.js 20.19 or newer
 - An MCP client that supports local stdio servers
 - A KIE API key for live creation tools
 
@@ -137,34 +137,35 @@ External catalogs are validated at startup and are not hot-loaded. Restart the M
 
 Every create tool is batch-shaped: it takes a `jobs` array and submits all entries in parallel. There is one tool per media type, so an agent never has to choose between a single and a batch variant, and never has a reason to loop.
 
-- `kie_create_image`: 1-16 images per call with GPT Image 2 (default) or GPT Image 2.5 Flare/Sunburst, waits for results by default.
-- `kie_create_video`: 1-16 Seedance 2.0, Fast, Mini, 2.5, Wan 3.0, Wan 3.0 Prime, or Gemini Omni 1.1 Flash shots per call from text, frames, image references, video references, or audio references. Returns task IDs immediately by default because videos take minutes.
-- `kie_create_speech`: 1-16 ElevenLabs Turbo 2.5 lines per call, waits for results by default.
-- `kie_get_creation`: check or wait for up to 32 task IDs in parallel while preserving partial success. Finished tasks are served from memory.
+- `kie_create_image`: 1 to 16 images per call with GPT Image 2 (default), GPT Image 2.5 or 2.6 Flare and Sunburst, or Seedream 5.5, 5.0 Pro, and 5.0 Flash. Waits for results by default.
+- `kie_create_video`: 1 to 16 shots per call with Seedance 2.0, Fast, Mini, 2.5, 2.5 Flash, Wan 3.0, Wan 3.0 Prime, or Gemini Omni 1.1 and 1.2 Flash from text, frames, image references, video references, or audio references. Returns task IDs right away by default because videos take minutes.
+- `kie_create_speech`: 1 to 16 lines per call with ElevenLabs Turbo 2.5 (default), ElevenLabs V4, or ElevenLabs V4 Turbo. Waits for results by default.
+- `kie_get_creation`: check or wait for up to 32 task IDs in parallel while keeping partial success. Finished tasks are served from memory.
 - `kie_upload_media`: upload one local file, public URL, or base64 source through KIE.
 
-All create and status tools return the same structured result shape with `taskIds`, normalized generations, and direct media links. Wait-enabled calls send standard MCP progress notifications when the client supports them. A job that fails validation is reported on its own row and does not stop the other jobs; a call is only marked `isError` when every job failed.
+All create and status tools return the same structured result shape with `taskIds`, normalized generations, and direct media links. Every tool also exposes MCP `ToolAnnotations` so clients can tell read-only discovery tools apart from billable creation and upload tools. Wait-enabled calls send standard MCP progress notifications when the client supports them. A job that fails validation reports an error on its own row and does not stop the other jobs. A call is only marked `isError` when every job fails.
 
 ### Tool profiles
 
 `KIE_TOOL_PROFILE=standard` exposes 11 tools. `KIE_TOOL_PROFILE=full` exposes all 21, adding separate
 upload transports, raw Market status, product APIs, webhook verification, and the catalog summary tool.
-Both profiles expose the model-list, model-schema, and Market creation tools.
+Both profiles expose `kie_market_list_models` (multi-word ranked search, category filter, pagination, default limit 25), `kie_market_get_model_schema` (compact schema with `exampleInput` and close-match hints), and `kie_market_create_task`.
 
 ### Automation and idempotency
 
-The friendly create tools accept an optional `idempotencyKey`. Reusing the key replays the original
+The friendly create tools and `kie_market_create_task` accept an optional `idempotencyKey`. Reusing the key replays the original
 submission for `KIE_SUBMISSION_TTL_MS` instead of paying for a second generation. Concurrent calls
 with the same key share the pending request. Within a batch, the key is scoped per job position.
-The raw `kie_market_create_task` tool does not accept an idempotency key.
 
 Creation requests retry only after KIE refuses them with 429. Other submission failures do not
-retry automatically. When a wait times out, the accepted task ID is preserved so the work can be
-collected with `kie_get_creation` rather than resubmitted.
+retry automatically. If a create request times out or drops before KIE returns a task ID, the error
+sets `retryable: false` and instructs the caller to check KIE logs before resubmitting. When a poll
+wait times out, the accepted task ID stays in the response so the caller can collect it with
+`kie_get_creation` rather than resubmit.
 
 ### Error shape
 
-Every error carries `category`, `retryable`, and `nextStep` alongside the message, so automated callers branch on fields instead of parsing text.
+Every error carries `category` (`errorCategory` on creation rows), `retryable`, and `nextStep` alongside the message, so automated callers branch on fields instead of parsing text.
 
 | Category | Retryable | Meaning |
 |---|---|---|
@@ -172,10 +173,11 @@ Every error carries `category`, `retryable`, and `nextStep` alongside the messag
 | `input` | No | The request itself is invalid |
 | `credits` | No | The KIE account needs a top-up |
 | `rate_limit` | Yes | Honour `retryAfterMs` when present |
-| `server` | Yes | Transient KIE-side failure |
-| `network` | Yes | Transient connectivity failure |
-| `timeout` | Yes | Poll the task ID; do not resubmit |
+| `server` | Yes (No on ambiguous create) | Transient KIE-side failure |
+| `network` | Yes (No on ambiguous create) | Transient connectivity failure |
+| `timeout` | Yes (No on ambiguous create) | Poll the task ID; do not resubmit |
 | `cancelled` | No | The caller cancelled the request |
+| `unknown` | No | Inspect the response before escalating |
 
 ## Status polling
 
@@ -186,8 +188,7 @@ The default polling interval is three seconds, with jitter to spread concurrent 
   interval to ease toward it after `KIE_POLL_EASE_AFTER_MS`.
 - Exponential backoff applies to failures only, and a `Retry-After` header is honoured when KIE sends one.
 - Each poll carries `KIE_REQUEST_TIMEOUT_MS` of its own, so a stalled socket is retried instead of consuming the whole wait budget.
-- `KIE_MAX_CONCURRENT_REQUESTS` caps in-flight requests within each KIE client. A remote MCP request
-  creates its own client, so this limit does not combine traffic from separate HTTP requests.
+- `KIE_MAX_CONCURRENT_REQUESTS` caps in-flight requests per KIE client. In HTTP mode, each tenant shares one concurrency gate across concurrent requests.
 
 ## Task creation rate limit
 
@@ -202,9 +203,7 @@ rejected requests do not enter the queue. Requests above that limit are refused.
   retried automatically**, because a create request that may have landed must not be sent twice.
 - Neither the rate-limit wait nor the retry backoff holds a concurrency slot, so a waiting submission never blocks a working one.
 
-The generation window applies per KIE client instance. HTTP requests create separate clients, so
-the relay does not enforce one shared generation window across remote requests. KIE's account
-limit still applies.
+In HTTP mode, each tenant shares one generation rate-limit window across concurrent HTTP requests on the same server instance. KIE's account limit still applies across separate instances or direct API calls.
 
 ## Native media upload
 
