@@ -4,12 +4,12 @@ This bundle was generated exclusively from the official KIE documentation index 
 
 ## Snapshot
 
-- Generated: 2026-12-07T17:29:16.697Z
-- Official English pages fetched: 329
-- Pages with OpenAPI specifications: 292
-- OpenAPI operations: 292
+- Generated: 2026-12-09T10:11:08.233Z
+- Official English pages fetched: 331
+- Pages with OpenAPI specifications: 294
+- OpenAPI operations: 294
 - Unique documented API paths: 39
-- Unified Market model schemas: 230
+- Unified Market model schemas: 232
 - Fetch or parse failures: 0
 - Official schema/example conflicts resolved transparently: 0
 - Official endpoint/server conflicts resolved transparently: 3

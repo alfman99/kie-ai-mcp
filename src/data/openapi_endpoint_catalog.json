@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T17:29:16.697Z",
+  "generated_at": "2026-12-09T10:11:08.233Z",
   "source_index": "https://docs.kie.ai/llms.txt",
   "endpoints": [
     {
@@ -12228,6 +12228,313 @@
       ]
     },
     {
+      "source_title": "Google - Nano Banana 3 Layer Decomposition",
+      "source_url": "https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md",
+      "source_file": "/market/google/nano-banana-3-layer-decomposition.md",
+      "servers": [
+        "https://api.kie.ai"
+      ],
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "summary": "Google - Nano Banana 3 Layer Decomposition",
+      "operationId": "nano-banana-3-layer-decomposition",
+      "tags": [
+        "docs/en/Market/Image    Models/Google"
+      ],
+      "parameters": [],
+      "request": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "model",
+              "input"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "description": "The model name to use for this task. Required field.\n\n- Must be `nano-banana-3-layer-decomposition` for this endpoint",
+                "enum": [
+                  "nano-banana-3-layer-decomposition"
+                ],
+                "default": "nano-banana-3-layer-decomposition",
+                "examples": [
+                  "nano-banana-3-layer-decomposition"
+                ]
+              },
+              "callBackUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "The URL to receive task completion updates. Optional but recommended for production use.\n\n- System will POST task status and results to this URL when the task completes\n- Callback includes generated content URLs and task information\n- Your callback endpoint should accept POST requests with JSON payload containing results\n- Alternatively, use the Get Task Details endpoint to poll task status\n- To ensure callback security, see [Webhook Verification Guide](/common-api/webhook-verification) for signature verification implementation",
+                "examples": [
+                  "https://your-domain.com/api/callback"
+                ]
+              },
+              "input": {
+                "type": "object",
+                "description": "Input parameters for the task",
+                "required": [
+                  "image_url"
+                ],
+                "properties": {
+                  "image_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "URL of the image to split into layers. Required.\n\n- Exactly 1 image\n- Accepted types: PNG, JPEG; max 50 MB\n- Must be a publicly accessible URL; pass the file URL (after upload), not file contents"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "description": "Instructions for which elements to separate. Optional.\n\n- When omitted, each visual element is placed on its own transparent layer, at the same position as in the original image\n- Use it to name the elements you want on separate layers, for example the main character, the products on the shelf, or the title text\n- Up to 2,000 characters"
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "enum": [
+                      "1K",
+                      "2K",
+                      "4K",
+                      "8K"
+                    ],
+                    "default": "1K",
+                    "description": "Resolution tier of each output layer. Optional.\n\n- `1K`: 1024×1024 at 1:1\n- `2K`: 2048×2048 at 1:1\n- `4K`: 4096×4096 at 1:1\n- `8K`: 8192×8192 at 1:1\n- Tiers are defined by pixel area, so other aspect ratios keep about the same area (for example, 16:9 at 8K is 10880×6120)\n- Use an uppercase `K`\n- Default: `1K`\n- Higher tiers take longer to generate"
+                  }
+                },
+                "x-apidog-orders": [
+                  "image_url",
+                  "prompt",
+                  "resolution"
+                ],
+                "x-apidog-ignore-properties": []
+              }
+            },
+            "x-apidog-orders": [
+              "model",
+              "callBackUrl",
+              "input"
+            ],
+            "x-apidog-ignore-properties": []
+          },
+          "example": {
+            "model": "nano-banana-3-layer-decomposition",
+            "callBackUrl": "https://your-domain.com/api/callback",
+            "input": {
+              "image_url": "https://example.com/images/bakery-window.jpg",
+              "prompt": "Put the baker, the tray of croissants, and the hanging shop sign on separate layers.",
+              "resolution": "2K"
+            }
+          },
+          "examples": null
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Request successful.",
+          "content_types": [
+            "application/json"
+          ]
+        },
+        "500": {
+          "description": "Server error.",
+          "content_types": [
+            "application/json"
+          ]
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": [],
+          "x-apidog": {
+            "required": true,
+            "schemeGroups": [
+              {
+                "id": "_K68pFi7DJw9f1w8M0nIP",
+                "schemeIds": [
+                  "BearerAuth"
+                ]
+              }
+            ],
+            "use": {
+              "id": "_K68pFi7DJw9f1w8M0nIP"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_title": "Google - Nano Banana 3",
+      "source_url": "https://docs.kie.ai/market/google/nano-banana-3.md",
+      "source_file": "/market/google/nano-banana-3.md",
+      "servers": [
+        "https://api.kie.ai"
+      ],
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "summary": "Google - Nano Banana 3",
+      "operationId": "nano-banana-3",
+      "tags": [
+        "docs/en/Market/Image    Models/Google"
+      ],
+      "parameters": [],
+      "request": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "model",
+              "input"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "description": "The model name to use for this task. Required field.\n\n- Must be `nano-banana-3` for this endpoint",
+                "enum": [
+                  "nano-banana-3"
+                ],
+                "default": "nano-banana-3",
+                "examples": [
+                  "nano-banana-3"
+                ]
+              },
+              "callBackUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "The URL to receive task completion updates. Optional but recommended for production use.\n\n- System will POST task status and results to this URL when the task completes\n- Callback includes generated content URLs and task information\n- Your callback endpoint should accept POST requests with JSON payload containing results\n- Alternatively, use the Get Task Details endpoint to poll task status\n- To ensure callback security, see [Webhook Verification Guide](/common-api/webhook-verification) for signature verification implementation",
+                "examples": [
+                  "https://your-domain.com/api/callback"
+                ]
+              },
+              "input": {
+                "type": "object",
+                "description": "Input parameters for the task",
+                "required": [
+                  "prompt"
+                ],
+                "properties": {
+                  "prompt": {
+                    "type": "string",
+                    "maxLength": 20000,
+                    "description": "Text instructions for the image to generate or the edit to make. Required.\n\n- Up to 20,000 characters\n- Describe the subject, scene, style, and any text to render in the image; for edits, say what to change and what to keep\n- Edits such as recoloring by color value or changing fonts are also described in the prompt\n\nRelated parameters:\n- `image_input`: refer to reference images by their order, for example \"the first image\" or \"Image 2\""
+                  },
+                  "image_input": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "maxItems": 14,
+                    "default": [],
+                    "description": "URLs of reference images to edit, combine, or draw from. Optional; leave it empty for text-to-image.\n\n- Up to 14 images: up to 10 object images reproduced with high fidelity and up to 4 character images for character consistency\n- Accepted types: JPEG, PNG, WEBP; max 50 MB per file\n- Pass file URLs (after upload), not file contents\n- Default: `[]`\n\nRelated parameters:\n- `background`: when `background` is `transparent` or `opaque`, only PNG and JPEG reference images are accepted"
+                  },
+                  "aspect_ratio": {
+                    "type": "string",
+                    "enum": [
+                      "1:1",
+                      "2:3",
+                      "3:2",
+                      "1:4",
+                      "4:1",
+                      "3:4",
+                      "4:3",
+                      "4:5",
+                      "5:4",
+                      "1:8",
+                      "8:1",
+                      "9:16",
+                      "16:9",
+                      "21:9",
+                      "auto"
+                    ],
+                    "default": "auto",
+                    "description": "Aspect ratio of the output image. Optional.\n\n- `auto`: follows the input image's aspect ratio when an input image is provided; otherwise 1:1\n- Standard ratios: `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`, `21:9`\n- Extra-tall and extra-wide ratios: `1:4`, `4:1`, `1:8`, `8:1`\n- Default: `auto`"
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "enum": [
+                      "1K",
+                      "2K",
+                      "4K",
+                      "8K"
+                    ],
+                    "default": "1K",
+                    "description": "Resolution tier of the output image. Optional.\n\n- `1K`: 1024×1024 at 1:1\n- `2K`: 2048×2048 at 1:1\n- `4K`: 4096×4096 at 1:1\n- `8K`: 8192×8192 at 1:1\n- Tiers are defined by pixel area, so other aspect ratios keep about the same area (for example, 16:9 at 8K is 10880×6120)\n- Use an uppercase `K`\n- Default: `1K`\n- Higher tiers take longer to generate"
+                  },
+                  "background": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "transparent",
+                      "opaque"
+                    ],
+                    "default": "auto",
+                    "description": "Background of the output image. Optional.\n\n- `auto`: the model decides the background\n- `transparent`: keeps only the subject on a fully transparent background and returns a PNG with an alpha channel\n- `opaque`: a solid, non-transparent background\n- Default: `auto`\n- With `transparent` the result is a PNG; in other cases it is usually a JPEG. Read the file type from the returned file instead of assuming a fixed extension\n- Use `transparent` for product images, icons, stickers, and other assets you place on your own designs; use `opaque` when the result must have a solid background, for example when placing a transparent subject into a new scene\n- With `transparent`, describe only the subject in the prompt and leave out background words such as \"checkerboard\" or \"white background\"\n\nRelated parameters:\n- `image_input`: when `background` is `transparent` or `opaque`, reference images must be PNG or JPEG"
+                  }
+                },
+                "x-apidog-orders": [
+                  "prompt",
+                  "image_input",
+                  "aspect_ratio",
+                  "resolution",
+                  "background"
+                ],
+                "x-apidog-ignore-properties": []
+              }
+            },
+            "x-apidog-orders": [
+              "model",
+              "callBackUrl",
+              "input"
+            ],
+            "x-apidog-ignore-properties": []
+          },
+          "example": {
+            "model": "nano-banana-3",
+            "callBackUrl": "https://your-domain.com/api/callback",
+            "input": {
+              "prompt": "A hand-drawn travel map of a small coastal town at golden hour: winding cobblestone streets, a lighthouse on the cliff, fishing boats in the harbor, and a decorative compass rose in the lower corner. Title the map 'Harbor Lane' in elegant serif lettering.",
+              "image_input": [],
+              "aspect_ratio": "4:3",
+              "resolution": "2K",
+              "background": "auto"
+            }
+          },
+          "examples": null
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Request successful.",
+          "content_types": [
+            "application/json"
+          ]
+        },
+        "500": {
+          "description": "Server error.",
+          "content_types": [
+            "application/json"
+          ]
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": [],
+          "x-apidog": {
+            "required": true,
+            "schemeGroups": [
+              {
+                "id": "_K68pFi7DJw9f1w8M0nIP",
+                "schemeIds": [
+                  "BearerAuth"
+                ]
+              }
+            ],
+            "use": {
+              "id": "_K68pFi7DJw9f1w8M0nIP"
+            }
+          }
+        }
+      ]
+    },
+    {
       "source_title": "Google - Nano Banana Edit",
       "source_url": "https://docs.kie.ai/market/google/nano-banana-edit.md",
       "source_file": "/market/google/nano-banana-edit.md",
@@ -21338,39 +21645,39 @@
                   "first_frame_url": {
                     "type": "string",
                     "format": "uri",
-                    "description": "URL of the first-frame image (JPG / PNG / WEBP / BMP), used as the first frame of the video. Cannot be used together with `reference_image_urls`, `reference_video_urls` or `reference_audio_urls`."
+                    "description": "URL of the first-frame image (JPG / PNG / BMP / WEBP / HEIC / HEIF / TIFF / GIF; up to 30 MB, each side 240–8000 px, aspect ratio up to 8:1; for a GIF only the first frame is used), used as the first frame of the video. Cannot be used together with `reference_image_urls`, `reference_video_urls` or `reference_audio_urls`."
                   },
                   "last_frame_url": {
                     "type": "string",
                     "format": "uri",
-                    "description": "URL of the last-frame image (JPG / PNG / WEBP / BMP). Requires `first_frame_url`. Cannot be used together with `reference_image_urls`, `reference_video_urls` or `reference_audio_urls`."
+                    "description": "URL of the last-frame image (JPG / PNG / BMP / WEBP / HEIC / HEIF / TIFF / GIF; up to 30 MB, each side 240–8000 px, aspect ratio up to 8:1; for a GIF only the first frame is used), used as the last frame of the video. You can send only the first frame, only the last frame, or both. Cannot be used together with `reference_image_urls`, `reference_video_urls` or `reference_audio_urls`."
                   },
                   "reference_image_urls": {
+                    "type": "array",
+                    "maxItems": 50,
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "description": "Up to 50 reference image URLs (JPG / PNG / BMP / WEBP / HEIC / HEIF / TIFF / GIF; up to 30 MB, each side 240–8000 px, aspect ratio up to 8:1 each), referred to in the prompt as Image1, Image2 … in array order. Cannot be used together with `first_frame_url` / `last_frame_url`."
+                  },
+                  "reference_video_urls": {
                     "type": "array",
                     "maxItems": 10,
                     "items": {
                       "type": "string",
                       "format": "uri"
                     },
-                    "description": "Up to 10 reference image URLs (JPG / PNG / WEBP / BMP), referred to in the prompt as Image1, Image2 … in array order. Cannot be used together with `first_frame_url` / `last_frame_url`."
-                  },
-                  "reference_video_urls": {
-                    "type": "array",
-                    "maxItems": 5,
-                    "items": {
-                      "type": "string",
-                      "format": "uri"
-                    },
-                    "description": "Up to 5 reference video URLs (MP4 / MOV), referred to in the prompt as Video1, Video2 … in array order. Required when `reference_task_type` is `edit` or `extend`. The duration of the input videos is also billed. Cannot be used together with `first_frame_url` / `last_frame_url`."
+                    "description": "Up to 10 reference video URLs (MP4 / MOV; each 2–45 seconds, up to 100 MB), referred to in the prompt as Video1, Video2 … in array order. The total duration of the reference videos must not exceed 45 seconds, and the total input video duration plus the output duration must not exceed 90 seconds. Required when `reference_task_type` is `edit` or `extend`. The duration of the input videos is also billed. Cannot be used together with `first_frame_url` / `last_frame_url`."
                   },
                   "reference_audio_urls": {
                     "type": "array",
-                    "maxItems": 5,
+                    "maxItems": 10,
                     "items": {
                       "type": "string",
                       "format": "uri"
                     },
-                    "description": "Up to 5 reference audio URLs (MP3 / WAV), referred to in the prompt as Audio1, Audio2 … in array order. Cannot be used together with `first_frame_url` / `last_frame_url`."
+                    "description": "Up to 10 reference audio URLs (MP3 / WAV; each 2–45 seconds, up to 15 MB), referred to in the prompt as Audio1, Audio2 … in array order. The total duration of the reference audio must not exceed 45 seconds. Cannot be used together with `first_frame_url` / `last_frame_url`."
                   },
                   "reference_task_type": {
                     "type": "string",
@@ -21488,7 +21795,7 @@
                     "minimum": -1,
                     "maximum": 45,
                     "default": -1,
-                    "description": "Length of the output video in seconds: `-1` (default, the model picks a suitable length) or a whole number from 2 to 45. When `reference_task_type` is `edit`, only `-1` is supported.",
+                    "description": "Length of the output video in seconds: `-1` (default, the model picks a suitable length) or a whole number from 2 to 45. With `reference_video_urls`, the total input video duration plus the output duration must not exceed 90 seconds. When `reference_task_type` is `edit`, only `-1` is supported.",
                     "examples": [
                       -1
                     ]
@@ -21497,6 +21804,32 @@
                     "type": "boolean",
                     "default": true,
                     "description": "Whether the output video has sound. Default: true. Set to false for a video without an audio track."
+                  },
+                  "output_format": {
+                    "type": "string",
+                    "enum": [
+                      "mp4",
+                      "mov"
+                    ],
+                    "default": "mp4",
+                    "description": "Format of the output video: `mp4` (default) or `mov`.",
+                    "x-apidog-enum": [
+                      {
+                        "value": "mp4",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "mov",
+                        "name": "",
+                        "description": ""
+                      }
+                    ]
+                  },
+                  "return_last_frame": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether to also return the last frame of the output video as an image. Default: false. When true, the result also includes `lastFrameUrl`, the URL of the last frame of the output video as a JPEG image."
                   },
                   "nsfw_checker": {
                     "type": "boolean",
@@ -21516,6 +21849,8 @@
                   "aspect_ratio",
                   "duration",
                   "audio",
+                  "output_format",
+                  "return_last_frame",
                   "nsfw_checker"
                 ],
                 "x-apidog-ignore-properties": []
@@ -21716,39 +22051,39 @@
                   "first_frame_url": {
                     "type": "string",
                     "format": "uri",
-                    "description": "URL of the first-frame image (JPG / PNG / WEBP / BMP), used as the first frame of the video. Cannot be used together with `reference_image_urls`, `reference_video_urls` or `reference_audio_urls`."
+                    "description": "URL of the first-frame image (JPG / PNG / BMP / WEBP / HEIC / HEIF / TIFF / GIF; up to 30 MB, each side 240–8000 px, aspect ratio up to 8:1; for a GIF only the first frame is used), used as the first frame of the video. Cannot be used together with `reference_image_urls`, `reference_video_urls` or `reference_audio_urls`."
                   },
                   "last_frame_url": {
                     "type": "string",
                     "format": "uri",
-                    "description": "URL of the last-frame image (JPG / PNG / WEBP / BMP). Requires `first_frame_url`. Cannot be used together with `reference_image_urls`, `reference_video_urls` or `reference_audio_urls`."
+                    "description": "URL of the last-frame image (JPG / PNG / BMP / WEBP / HEIC / HEIF / TIFF / GIF; up to 30 MB, each side 240–8000 px, aspect ratio up to 8:1; for a GIF only the first frame is used), used as the last frame of the video. You can send only the first frame, only the last frame, or both. Cannot be used together with `reference_image_urls`, `reference_video_urls` or `reference_audio_urls`."
                   },
                   "reference_image_urls": {
+                    "type": "array",
+                    "maxItems": 50,
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "description": "Up to 50 reference image URLs (JPG / PNG / BMP / WEBP / HEIC / HEIF / TIFF / GIF; up to 30 MB, each side 240–8000 px, aspect ratio up to 8:1 each), referred to in the prompt as Image1, Image2 … in array order. Cannot be used together with `first_frame_url` / `last_frame_url`."
+                  },
+                  "reference_video_urls": {
                     "type": "array",
                     "maxItems": 10,
                     "items": {
                       "type": "string",
                       "format": "uri"
                     },
-                    "description": "Up to 10 reference image URLs (JPG / PNG / WEBP / BMP), referred to in the prompt as Image1, Image2 … in array order. Cannot be used together with `first_frame_url` / `last_frame_url`."
-                  },
-                  "reference_video_urls": {
-                    "type": "array",
-                    "maxItems": 5,
-                    "items": {
-                      "type": "string",
-                      "format": "uri"
-                    },
-                    "description": "Up to 5 reference video URLs (MP4 / MOV), referred to in the prompt as Video1, Video2 … in array order. Required when `reference_task_type` is `edit` or `extend`. The duration of the input videos is also billed. Cannot be used together with `first_frame_url` / `last_frame_url`."
+                    "description": "Up to 10 reference video URLs (MP4 / MOV; each 2–45 seconds, up to 100 MB), referred to in the prompt as Video1, Video2 … in array order. The total duration of the reference videos must not exceed 45 seconds, and the total input video duration plus the output duration must not exceed 90 seconds. Required when `reference_task_type` is `edit` or `extend`. The duration of the input videos is also billed. Cannot be used together with `first_frame_url` / `last_frame_url`."
                   },
                   "reference_audio_urls": {
                     "type": "array",
-                    "maxItems": 5,
+                    "maxItems": 10,
                     "items": {
                       "type": "string",
                       "format": "uri"
                     },
-                    "description": "Up to 5 reference audio URLs (MP3 / WAV), referred to in the prompt as Audio1, Audio2 … in array order. Cannot be used together with `first_frame_url` / `last_frame_url`."
+                    "description": "Up to 10 reference audio URLs (MP3 / WAV; each 2–45 seconds, up to 15 MB), referred to in the prompt as Audio1, Audio2 … in array order. The total duration of the reference audio must not exceed 45 seconds. Cannot be used together with `first_frame_url` / `last_frame_url`."
                   },
                   "reference_task_type": {
                     "type": "string",
@@ -21866,7 +22201,7 @@
                     "minimum": -1,
                     "maximum": 45,
                     "default": -1,
-                    "description": "Length of the output video in seconds: `-1` (default, the model picks a suitable length) or a whole number from 2 to 45. When `reference_task_type` is `edit`, only `-1` is supported.",
+                    "description": "Length of the output video in seconds: `-1` (default, the model picks a suitable length) or a whole number from 2 to 45. With `reference_video_urls`, the total input video duration plus the output duration must not exceed 90 seconds. When `reference_task_type` is `edit`, only `-1` is supported.",
                     "examples": [
                       -1
                     ]
@@ -21875,6 +22210,32 @@
                     "type": "boolean",
                     "default": true,
                     "description": "Whether the output video has sound. Default: true. Set to false for a video without an audio track."
+                  },
+                  "output_format": {
+                    "type": "string",
+                    "enum": [
+                      "mp4",
+                      "mov"
+                    ],
+                    "default": "mp4",
+                    "description": "Format of the output video: `mp4` (default) or `mov`.",
+                    "x-apidog-enum": [
+                      {
+                        "value": "mp4",
+                        "name": "",
+                        "description": ""
+                      },
+                      {
+                        "value": "mov",
+                        "name": "",
+                        "description": ""
+                      }
+                    ]
+                  },
+                  "return_last_frame": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether to also return the last frame of the output video as an image. Default: false. When true, the result also includes `lastFrameUrl`, the URL of the last frame of the output video as a JPEG image."
                   },
                   "nsfw_checker": {
                     "type": "boolean",
@@ -21894,6 +22255,8 @@
                   "aspect_ratio",
                   "duration",
                   "audio",
+                  "output_format",
+                  "return_last_frame",
                   "nsfw_checker"
                 ],
                 "x-apidog-ignore-properties": []
@@ -53521,15 +53884,15 @@
                   },
                   "model": {
                     "type": "string",
-                    "description": "Extension tier: \"fast\" (default), \"quality\" or \"lite\". Billed per extension at the chosen tier.",
+                    "description": "Extension tier: \"lite\" (default), \"fast\" or \"quality\". fast and quality are no longer available as of 2026-12-09; please use lite. Billed per extension at the chosen tier.",
                     "enum": [
                       "fast",
                       "quality",
                       "lite"
                     ],
-                    "default": "fast",
+                    "default": "lite",
                     "examples": [
-                      "fast"
+                      "lite"
                     ]
                   },
                   "watermark": {
@@ -53684,10 +54047,10 @@
                       "veo3_lite",
                       "veo3"
                     ],
-                    "default": "veo3_fast",
-                    "description": "Veo 3.1 tier: \"veo3_fast\" (default), \"veo3_lite\" or \"veo3\" (Quality). The top-level model stays \"veo-3-1\". REFERENCE_2_VIDEO supports veo3_fast and veo3_lite.",
+                    "default": "veo3_lite",
+                    "description": "Veo 3.1 tier: \"veo3_lite\" (default), \"veo3_fast\" or \"veo3\" (Quality). veo3_fast and veo3 are no longer available as of 2026-12-09; please use veo3_lite. The top-level model stays \"veo-3-1\". REFERENCE_2_VIDEO supports veo3_lite.",
                     "examples": [
-                      "veo3_fast"
+                      "veo3_lite"
                     ]
                   },
                   "image_urls": {
@@ -53705,7 +54068,7 @@
                   },
                   "generation_type": {
                     "type": "string",
-                    "description": "Video generation mode (optional). Specifies different video generation approaches:\n\n- **TEXT_2_VIDEO**: Text-to-video - Generate videos using only text prompts\n- **FIRST_AND_LAST_FRAMES_2_VIDEO**: First and last frames to video - Flexible image-to-video generation mode\n  - 1 image: Generate video based on the provided image\n  - 2 images: First image as first frame, second image as last frame, generating transition video\n- **REFERENCE_2_VIDEO**: Reference-to-video - Generate videos based on reference images, requires 1-3 images in imageUrls (minimum 1, maximum 3)\n\n**Important Notes**:\n- REFERENCE_2_VIDEO mode currently supports the veo3_fast and veo3_lite models.\n- If not specified, the system will automatically determine the generation mode based on whether imageUrls are provided",
+                    "description": "Video generation mode (optional). Specifies different video generation approaches:\n\n- **TEXT_2_VIDEO**: Text-to-video - Generate videos using only text prompts\n- **FIRST_AND_LAST_FRAMES_2_VIDEO**: First and last frames to video - Flexible image-to-video generation mode\n  - 1 image: Generate video based on the provided image\n  - 2 images: First image as first frame, second image as last frame, generating transition video\n- **REFERENCE_2_VIDEO**: Reference-to-video - Generate videos based on reference images, requires 1-3 images in imageUrls (minimum 1, maximum 3)\n\n**Important Notes**:\n- REFERENCE_2_VIDEO mode currently supports the veo3_lite model.\n- If not specified, the system will automatically determine the generation mode based on whether imageUrls are provided",
                     "enum": [
                       "TEXT_2_VIDEO",
                       "FIRST_AND_LAST_FRAMES_2_VIDEO",
@@ -71856,6 +72219,24 @@
         "summary": "Google - Nano Banana 2 Lite",
         "operationId": "nano-banana-2-lite",
         "source_url": "https://docs.kie.ai/market/google/nano-banana-2-lite.md",
+        "servers": [
+          "https://api.kie.ai"
+        ]
+      },
+      {
+        "method": "POST",
+        "summary": "Google - Nano Banana 3 Layer Decomposition",
+        "operationId": "nano-banana-3-layer-decomposition",
+        "source_url": "https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md",
+        "servers": [
+          "https://api.kie.ai"
+        ]
+      },
+      {
+        "method": "POST",
+        "summary": "Google - Nano Banana 3",
+        "operationId": "nano-banana-3",
+        "source_url": "https://docs.kie.ai/market/google/nano-banana-3.md",
         "servers": [
           "https://api.kie.ai"
         ]

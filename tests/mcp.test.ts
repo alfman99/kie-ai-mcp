@@ -1027,6 +1027,7 @@ describe("MCP server integration", () => {
             inputUrls: ["https://example.com/mug.png"]
           },
           { model: "seedream/5-flash", prompt: "Minimal pencil sketch", resolution: "1K" },
+          { model: "nano-banana-3", prompt: "Studio photo of the mug", resolution: "2K" },
           { model: "gpt-image-2-6/flare", prompt: "Minimal poster art", aspectRatio: "5:4", resolution: "2K" },
           {
             model: "gpt-image-2-6/sunburst",
@@ -1057,6 +1058,10 @@ describe("MCP server integration", () => {
       {
         model: "seedream/5-flash-text-to-image",
         input: { prompt: "Minimal pencil sketch", aspect_ratio: "1:1", size: "1K" }
+      },
+      {
+        model: "nano-banana-3",
+        input: { prompt: "Studio photo of the mug", aspect_ratio: "1:1", resolution: "2K" }
       },
       {
         model: "gpt-image-2-6/flare-text-to-image",
@@ -1137,7 +1142,7 @@ describe("MCP server integration", () => {
         { model: "gpt-image-2-6/flare-image-to-image", nextStep: expect.stringContaining("kie_get_creation") }
       ]
     });
-    expect(fetchImpl).toHaveBeenCalledTimes(7);
+    expect(fetchImpl).toHaveBeenCalledTimes(8);
   });
 
   it("supports Gemini Omni 1.2 Flash (including video-edit mode) and rejects Seedance 2 durations below 4 seconds", async () => {

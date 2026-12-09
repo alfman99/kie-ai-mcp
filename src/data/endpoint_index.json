@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T17:29:16.697Z",
+  "generated_at": "2026-12-09T10:11:08.233Z",
   "source_index": "https://docs.kie.ai/llms.txt",
   "endpoints": [
     {
@@ -309,6 +309,20 @@
       "title": "Google - Nano Banana 2 Lite",
       "url": "https://docs.kie.ai/market/google/nano-banana-2-lite.md",
       "file": "/market/google/nano-banana-2-lite.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Google - Nano Banana 3 Layer Decomposition",
+      "url": "https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md",
+      "file": "/market/google/nano-banana-3-layer-decomposition.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Google - Nano Banana 3",
+      "url": "https://docs.kie.ai/market/google/nano-banana-3.md",
+      "file": "/market/google/nano-banana-3.md"
     },
     {
       "method": "",
@@ -1828,6 +1842,20 @@
       "title": "Google - Nano Banana 2 Lite",
       "url": "https://docs.kie.ai/market/google/nano-banana-2-lite.md",
       "file": "/market/google/nano-banana-2-lite.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "Google - Nano Banana 3 Layer Decomposition",
+      "url": "https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md",
+      "file": "/market/google/nano-banana-3-layer-decomposition.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "Google - Nano Banana 3",
+      "url": "https://docs.kie.ai/market/google/nano-banana-3.md",
+      "file": "/market/google/nano-banana-3.md"
     },
     {
       "method": "POST",
@@ -4040,6 +4068,20 @@
       {
         "method": "",
         "path": "/api/callback",
+        "title": "Google - Nano Banana 3 Layer Decomposition",
+        "url": "https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md",
+        "file": "/market/google/nano-banana-3-layer-decomposition.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "Google - Nano Banana 3",
+        "url": "https://docs.kie.ai/market/google/nano-banana-3.md",
+        "file": "/market/google/nano-banana-3.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
         "title": "Google - Nano Banana Edit",
         "url": "https://docs.kie.ai/market/google/nano-banana-edit.md",
         "file": "/market/google/nano-banana-edit.md"
@@ -5571,6 +5613,20 @@
         "title": "Google - Nano Banana 2 Lite",
         "url": "https://docs.kie.ai/market/google/nano-banana-2-lite.md",
         "file": "/market/google/nano-banana-2-lite.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "Google - Nano Banana 3 Layer Decomposition",
+        "url": "https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md",
+        "file": "/market/google/nano-banana-3-layer-decomposition.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "Google - Nano Banana 3",
+        "url": "https://docs.kie.ai/market/google/nano-banana-3.md",
+        "file": "/market/google/nano-banana-3.md"
       },
       {
         "method": "POST",
