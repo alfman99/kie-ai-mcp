@@ -1,20 +1,20 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-07T17:29:16.697Z",
+  "generatedAt": "2026-12-09T10:11:08.233Z",
   "sourceIndex": "https://docs.kie.ai/llms.txt",
   "sourceHost": "docs.kie.ai",
-  "indexSha256": "a46816cc64d6ed99a37b98ee72414324ac5002cebba7b0e567ccfd93215d6d38",
-  "contentSha256": "02d7a603bf75a1fa39a00b231657a8e971c62755d74dfaf82aefa8d392f2ff88",
-  "pageCount": 329,
-  "openapiPageCount": 292,
-  "operationCount": 292,
+  "indexSha256": "b56645385766eeac3957b9c1a40a969fac25aabc03bd48b65721797b40c8d1e0",
+  "contentSha256": "2e6c82db79d1f2136688c9a4b8b5476d27165df7304b63b7139a9cc3416f2a92",
+  "pageCount": 331,
+  "openapiPageCount": 294,
+  "operationCount": 294,
   "endpointPathCount": 39,
-  "marketModelCount": 230,
+  "marketModelCount": 232,
   "failures": 0,
   "artifactSha256": {
-    "openapi_endpoint_catalog": "d5ffd0b2c216853413bdb30c44c2fd598a14a70046108982aaae3f26871c319f",
-    "market_model_registry": "73a1724a621f6608c2722e0a43e0f61776f4acaa4d5a36cf553aff7705262261",
-    "endpoint_index": "ff72b9eb9659457963ef31748d64beb8d341fcf26c9d020049bb47edf3dde4e6"
+    "openapi_endpoint_catalog": "d63c0b3117c228d9251593600b7a795e1aaded705fcff3f88e409d434c1f194b",
+    "market_model_registry": "a62792873e5299a3930a091740d1f65b78fdca2b335b3114139b520221ddd065",
+    "endpoint_index": "efdbc61fae4e92dc2294d29508c02031074f255e0ba0a2009def4970e1414827"
   },
   "schemaCorrections": [],
   "endpointCorrections": [

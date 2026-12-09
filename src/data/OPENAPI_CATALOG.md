@@ -1,6 +1,6 @@
 # KIE.AI OpenAPI Catalog
 
-Generated 2026-12-07T17:29:16.697Z from official `docs.kie.ai` Markdown pages.
+Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` Markdown pages.
 
 | Method | Path | Operation ID | Official source |
 | --- | --- | --- | --- |
@@ -52,6 +52,8 @@ Generated 2026-12-07T17:29:16.697Z from official `docs.kie.ai` Markdown pages.
 | POST | `/api/v1/jobs/createTask` | google-imagen4-ultra | [Google - imagen4-ultra](<https://docs.kie.ai/market/google/imagen4-ultra.md>) |
 | POST | `/api/v1/jobs/createTask` | google-imagen4 | [Google - imagen4](<https://docs.kie.ai/market/google/imagen4.md>) |
 | POST | `/api/v1/jobs/createTask` | nano-banana-2-lite | [Google - Nano Banana 2 Lite](<https://docs.kie.ai/market/google/nano-banana-2-lite.md>) |
+| POST | `/api/v1/jobs/createTask` | nano-banana-3-layer-decomposition | [Google - Nano Banana 3 Layer Decomposition](<https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md>) |
+| POST | `/api/v1/jobs/createTask` | nano-banana-3 | [Google - Nano Banana 3](<https://docs.kie.ai/market/google/nano-banana-3.md>) |
 | POST | `/api/v1/jobs/createTask` | google-nano-banana-edit | [Google - Nano Banana Edit](<https://docs.kie.ai/market/google/nano-banana-edit.md>) |
 | POST | `/api/v1/jobs/createTask` | google-nano-banana | [Google - Nano Banana](<https://docs.kie.ai/market/google/nano-banana.md>) |
 | POST | `/api/v1/jobs/createTask` |  | [Google - Nano Banana 2.1](<https://docs.kie.ai/market/google/nanobanana-2-1.md>) |

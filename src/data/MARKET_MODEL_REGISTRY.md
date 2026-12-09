@@ -1,6 +1,6 @@
 # KIE.AI Market Model Registry
 
-Generated 2026-12-07T17:29:16.697Z from official `docs.kie.ai` OpenAPI schemas for `POST /api/v1/jobs/createTask`.
+Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` OpenAPI schemas for `POST /api/v1/jobs/createTask`.
 
 | Model | Required input | Official source |
 | --- | --- | --- |
@@ -161,6 +161,8 @@ Generated 2026-12-07T17:29:16.697Z from official `docs.kie.ai` OpenAPI schemas f
 | `nano-banana-2` | `prompt` | [Google - Nano Banana 2](<https://docs.kie.ai/market/google/nanobanana2.md>) |
 | `nano-banana-2-1` | `prompt` | [Google - Nano Banana 2.1](<https://docs.kie.ai/market/google/nanobanana-2-1.md>) |
 | `nano-banana-2-lite` | `aspect_ratio`, `prompt` | [Google - Nano Banana 2 Lite](<https://docs.kie.ai/market/google/nano-banana-2-lite.md>) |
+| `nano-banana-3` | `prompt` | [Google - Nano Banana 3](<https://docs.kie.ai/market/google/nano-banana-3.md>) |
+| `nano-banana-3-layer-decomposition` | `image_url` | [Google - Nano Banana 3 Layer Decomposition](<https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md>) |
 | `nano-banana-pro` | `prompt` | [Google - Nano Banana Pro](<https://docs.kie.ai/market/google/pro-image-to-image.md>) |
 | `nvidia/nemotron-3-5-transcribe` | `audio_url` | [Nemotron 3.5 Transcribe](<https://docs.kie.ai/market/nvidia/nemotron-3-5-transcribe.md>) |
 | `omnihuman-1-5` | `audio_url`, `image_url` | [Omnihuman 1.5](<https://docs.kie.ai/market/omnihuman-1-5.md>) |

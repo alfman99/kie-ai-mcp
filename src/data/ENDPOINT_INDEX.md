@@ -1,6 +1,6 @@
 # KIE.AI Documentation Endpoint Index
 
-Generated 2026-12-07T17:29:16.697Z exclusively from official `docs.kie.ai` pages.
+Generated 2026-12-09T10:11:08.233Z exclusively from official `docs.kie.ai` pages.
 
 ## `/api/callback`
 
@@ -48,6 +48,8 @@ Generated 2026-12-07T17:29:16.697Z exclusively from official `docs.kie.ai` pages
 - Mention: [Google - imagen4-ultra](<https://docs.kie.ai/market/google/imagen4-ultra.md>)
 - Mention: [Google - imagen4](<https://docs.kie.ai/market/google/imagen4.md>)
 - Mention: [Google - Nano Banana 2 Lite](<https://docs.kie.ai/market/google/nano-banana-2-lite.md>)
+- Mention: [Google - Nano Banana 3 Layer Decomposition](<https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md>)
+- Mention: [Google - Nano Banana 3](<https://docs.kie.ai/market/google/nano-banana-3.md>)
 - Mention: [Google - Nano Banana Edit](<https://docs.kie.ai/market/google/nano-banana-edit.md>)
 - Mention: [Google - Nano Banana](<https://docs.kie.ai/market/google/nano-banana.md>)
 - Mention: [Google - Nano Banana 2.1](<https://docs.kie.ai/market/google/nanobanana-2-1.md>)
@@ -289,6 +291,8 @@ Generated 2026-12-07T17:29:16.697Z exclusively from official `docs.kie.ai` pages
 - POST: [Google - imagen4-ultra](<https://docs.kie.ai/market/google/imagen4-ultra.md>)
 - POST: [Google - imagen4](<https://docs.kie.ai/market/google/imagen4.md>)
 - POST: [Google - Nano Banana 2 Lite](<https://docs.kie.ai/market/google/nano-banana-2-lite.md>)
+- POST: [Google - Nano Banana 3 Layer Decomposition](<https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md>)
+- POST: [Google - Nano Banana 3](<https://docs.kie.ai/market/google/nano-banana-3.md>)
 - POST: [Google - Nano Banana Edit](<https://docs.kie.ai/market/google/nano-banana-edit.md>)
 - POST: [Google - Nano Banana](<https://docs.kie.ai/market/google/nano-banana.md>)
 - POST: [Google - Nano Banana 2.1](<https://docs.kie.ai/market/google/nanobanana-2-1.md>)
