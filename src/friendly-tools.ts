@@ -80,6 +80,7 @@ const ImageModelSchema = z.enum([
   "seedream/5-5",
   "seedream/5-pro",
   "seedream/5-flash",
+  "nano-banana-3",
   ...EXPLICIT_FAMILY_IMAGE_MODELS
 ]);
 
@@ -109,6 +110,7 @@ const SpeechModelSchema = z.enum(SPEECH_MODELS);
 export const FRIENDLY_CATALOG_MODELS: readonly string[] = [
   ...LEGACY_IMAGE_MODELS,
   ...Object.values(IMAGE_FAMILY_MODELS).flatMap((pair) => [pair.t2i, pair.i2i]),
+  "nano-banana-3",
   ...VIDEO_MODELS,
   ...SPEECH_MODELS
 ];
@@ -223,6 +225,15 @@ function imageInput(job: ImageInput): Record<string, unknown> {
       ...(job.inputUrls?.length ? { image_urls: job.inputUrls } : {}),
       aspect_ratio: job.aspectRatio,
       size: job.resolution,
+      ...job.additionalInput
+    };
+  }
+  if (model === "nano-banana-3") {
+    return {
+      prompt: job.prompt,
+      ...(job.inputUrls?.length ? { image_input: job.inputUrls } : {}),
+      aspect_ratio: job.aspectRatio,
+      resolution: job.resolution,
       ...job.additionalInput
     };
   }
