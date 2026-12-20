@@ -1,4 +1,5 @@
 import { normalizeError } from "./errors.js";
+import { captureUnexpectedError } from "./sentry.js";
 import { classifyTaskState, isFailedStatus, isSuccessStatus, isTerminalStatus } from "./task-status.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
@@ -359,6 +360,7 @@ export async function safeGenerationTool(handler: () => Promise<GenerationView[]
   try {
     return generationToolResult(await handler());
   } catch (error) {
+    captureUnexpectedError(error, { component: "mcp-generation-tool" });
     const normalized = normalizeError(error);
     return {
       isError: true,

@@ -24,6 +24,7 @@ import {
   searchMarketModels,
   suggestMarketModels
 } from "./registry.js";
+import { captureUnexpectedError } from "./sentry.js";
 import { submissionFingerprint, TaskStore } from "./task-store.js";
 import { getMarketTask, waitForMarketTask } from "./task.js";
 import type { KieConfig } from "./types.js";
@@ -93,6 +94,7 @@ function jsonResult(value: unknown): ToolResult {
 }
 
 function errorResult(error: unknown): ToolResult {
+  captureUnexpectedError(error, { component: "mcp-tool" });
   return {
     isError: true,
     content: [

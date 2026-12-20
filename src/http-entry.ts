@@ -4,6 +4,7 @@ import { createServer, type Server } from "node:http";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRemoteHandler, HEALTH_PATH, MCP_PATH, type RemoteHandlerOptions } from "./remote.js";
+import { captureException, flushSentry, initSentry } from "./sentry.js";
 
 const DEFAULT_SHUTDOWN_TIMEOUT_MS = 15_000;
 
@@ -34,7 +35,8 @@ export function createRelayServer(options: RemoteHandlerOptions & { shutdownTime
         server.closeIdleConnections?.();
       }
     });
-    void handler(req, res).catch(() => {
+    void handler(req, res).catch((error) => {
+      captureException(error, { component: "http-entry" });
       if (!res.headersSent) {
         const payload = JSON.stringify({
           jsonrpc: "2.0",
@@ -94,6 +96,7 @@ function isMainModule(): boolean {
 }
 
 if (isMainModule()) {
+  initSentry();
   let port: number;
   try {
     port = parsePort(process.env.PORT);
@@ -110,7 +113,9 @@ if (isMainModule()) {
 
   for (const signal of ["SIGTERM", "SIGINT"] as const) {
     process.on(signal, () => {
-      void shutdown().then(() => process.exit(0));
+      void shutdown()
+        .then(() => flushSentry())
+        .then(() => process.exit(0));
     });
   }
 }

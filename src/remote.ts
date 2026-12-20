@@ -4,6 +4,7 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { loadConfig } from "./config.js";
 import { RequestGate, SlidingWindowLimiter, type SharedHttpLimiters } from "./http.js";
 import { landingPage } from "./landing.js";
+import { captureException } from "./sentry.js";
 import { createKieMcpServer } from "./server.js";
 import { TaskStore } from "./task-store.js";
 import type { KieConfig } from "./types.js";
@@ -445,7 +446,8 @@ export function createRemoteHandler(options: RemoteHandlerOptions = {}): RemoteH
       );
       await server.connect(transport);
       await transport.handleRequest(req, res);
-    } catch {
+    } catch (error) {
+      captureException(error, { component: "remote" });
       if (!res.headersSent) {
         sendRpcError(res, 500, "Internal server error.");
       } else if (!res.writableEnded) {
