@@ -90,6 +90,7 @@ const VIDEO_MODELS = [
   "bytedance/seedance-2-mini",
   "bytedance/seedance-2-5",
   "bytedance/seedance-2-5-flash",
+  "bytedance/seedance-2-6",
   "wan/3-0-video",
   "wan/3-0-video-prime",
   "google/gemini-omni-flash-1-1",
@@ -129,7 +130,7 @@ const VideoInputSchema = z.object({
     .union([z.literal(-1), z.number().int().min(2).max(30)])
     .optional()
     .describe(
-      "Clip seconds, or -1 for auto where supported (Seedance 2: 4-15/-1; Seedance 2.5: 4-30/-1; Wan 3.0: 2-30/-1; Gemini Omni 1.1: 4/6/8/10; Gemini Omni 1.2: 3-15, 3-10 with both frames, omit in video-edit mode)."
+      "Clip seconds, or -1 for auto where supported (Seedance 2: 4-15/-1; Seedance 2.5/2.6: 4-30/-1; Wan 3.0: 2-30/-1; Gemini Omni 1.1: 4/6/8/10; Gemini Omni 1.2: 3-15, 3-10 with both frames, omit in video-edit mode)."
     ),
   generateAudio: z.boolean().default(true),
   firstFrameUrl: HttpUrlSchema.optional(),
@@ -379,15 +380,17 @@ function validateVideoCombination(model: string, input: Record<string, unknown>)
     return;
   }
   const label =
-    model === "bytedance/seedance-2-5" || model === "bytedance/seedance-2-5-flash"
-      ? model === "bytedance/seedance-2-5"
+    model === "bytedance/seedance-2-6"
+      ? "Seedance 2.6"
+      : model === "bytedance/seedance-2-5"
         ? "Seedance 2.5"
-        : "Seedance 2.5 Flash"
-      : model === "bytedance/seedance-2-fast"
-        ? "Seedance 2 Fast"
-        : model === "bytedance/seedance-2-mini"
-          ? "Seedance 2 Mini"
-          : "Seedance 2";
+        : model === "bytedance/seedance-2-5-flash"
+          ? "Seedance 2.5 Flash"
+          : model === "bytedance/seedance-2-fast"
+            ? "Seedance 2 Fast"
+            : model === "bytedance/seedance-2-mini"
+              ? "Seedance 2 Mini"
+              : "Seedance 2";
 
   // Only cross-field rules live here. Per-field limits (resolution and output_format enums,
   // prompt length, reference-array sizes, fields a model does not accept) are validated against
@@ -407,7 +410,11 @@ function validateVideoCombination(model: string, input: Record<string, unknown>)
   // Duration bounds are documented in prose rather than in the model schema, so they have no
   // catalog counterpart and must be checked here.
   const duration = Number(input.duration);
-  if (model === "bytedance/seedance-2-5" || model === "bytedance/seedance-2-5-flash") {
+  if (
+    model === "bytedance/seedance-2-5" ||
+    model === "bytedance/seedance-2-5-flash" ||
+    model === "bytedance/seedance-2-6"
+  ) {
     if (duration !== -1 && (duration < 4 || duration > 30)) {
       throw new KieError(`${label} duration must be -1 or between 4 and 30 seconds.`, { category: "input" });
     }
@@ -771,7 +778,7 @@ export function registerFriendlyTools(args: {
     name: "kie_create_image",
     title: "Create KIE Images",
     description:
-      "Create or edit images with GPT Image 2 (default), GPT Image 2.5/2.6 Flare or Sunburst, or Seedream 5.5 / 5.0 Pro / 5.0 Flash. Put every independent image in one `jobs` call so they run in parallel. Pass reference image URLs in inputUrls to edit. Waits by default and returns task IDs and direct image URLs.",
+      "Create or edit images with GPT Image 2 (default), GPT Image 2.5/2.6 Flare or Sunburst, Seedream 5.5 / 5.0 Pro / 5.0 Flash, or Nano Banana 3. Put every independent image in one `jobs` call so they run in parallel. Pass reference image URLs in inputUrls to edit. Waits by default and returns task IDs and direct image URLs.",
     jobSchema: ImageBatchJobSchema,
     maxJobs: 16,
     waitByDefault: true,
@@ -792,7 +799,7 @@ export function registerFriendlyTools(args: {
     name: "kie_create_video",
     title: "Create KIE Videos",
     description:
-      "Create videos with Seedance 2 (default), Seedance 2.5 / 2.5 Flash, Wan 3.0 / 3.0 Prime, or Gemini Omni 1.1 / 1.2 Flash. Put every independent shot in one `jobs` call so they submit in parallel. Videos take minutes, so this returns task IDs right away by default; collect finished clips with kie_get_creation. Cheapest smoke test: model bytedance/seedance-2-mini, 480p, 4 seconds, generateAudio false.",
+      "Create videos with Seedance 2 (default), Seedance 2.5 / 2.5 Flash / 2.6, Wan 3.0 / 3.0 Prime, or Gemini Omni 1.1 / 1.2 Flash. Put every independent shot in one `jobs` call so they submit in parallel. Videos take minutes, so this returns task IDs right away by default; collect finished clips with kie_get_creation. Cheapest smoke test: model bytedance/seedance-2-mini, 480p, 4 seconds, generateAudio false.",
     jobSchema: VideoBatchJobSchema,
     maxJobs: 16,
     waitByDefault: false,

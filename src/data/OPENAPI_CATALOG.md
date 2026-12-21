@@ -1,6 +1,6 @@
 # KIE.AI OpenAPI Catalog
 
-Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` Markdown pages.
+Generated 2026-12-21T12:18:30.830Z from official `docs.kie.ai` Markdown pages.
 
 | Method | Path | Operation ID | Official source |
 | --- | --- | --- | --- |
@@ -17,9 +17,12 @@ Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` Markdown pages.
 | POST | `/api/v1/jobs/createTask` | bytedance-seed-audio-1-5-text-to-audio | [Seed Audio 1.5 Text to Audio](<https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio.md>) |
 | POST | `/api/v1/jobs/createTask` | bytedance-seed-audio-1-5-video-dubbing | [Seed Audio 1.5 Video Dubbing](<https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-dubbing.md>) |
 | POST | `/api/v1/jobs/createTask` | bytedance-seed-audio-1-5-video-to-audio | [Seed Audio 1.5 Video to Audio](<https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-to-audio.md>) |
+| POST | `/api/v1/jobs/createTask` | bytedance-seed3d-3-0-image-to-3d | [Seed3D 3.0 Image to 3D](<https://docs.kie.ai/market/bytedance/seed3d-3-0-image-to-3d.md>) |
+| POST | `/api/v1/jobs/createTask` | bytedance-seed3d-3-0-mesh-to-texture | [Seed3D 3.0 Mesh to Texture](<https://docs.kie.ai/market/bytedance/seed3d-3-0-mesh-to-texture.md>) |
 | POST | `/api/v1/jobs/createTask` | bytedance-seedance-2-5-draft | [Bytedance Seedance 2.5 Draft](<https://docs.kie.ai/market/bytedance/seedance-2-5-draft.md>) |
 | POST | `/api/v1/jobs/createTask` | bytedance-seedance-2-5-flash | [Bytedance Seedance 2.5 Flash](<https://docs.kie.ai/market/bytedance/seedance-2-5-flash.md>) |
 | POST | `/api/v1/jobs/createTask` | bytedance-seedance-2-5 | [Bytedance Seedance 2.5](<https://docs.kie.ai/market/bytedance/seedance-2-5.md>) |
+| POST | `/api/v1/jobs/createTask` | bytedance-seedance-2-6 | [Bytedance Seedance 2.6](<https://docs.kie.ai/market/bytedance/seedance-2-6.md>) |
 | POST | `/api/v1/jobs/createTask` | bytedance-seedance-2-fast | [Bytedance Seedance 2.0 Fast](<https://docs.kie.ai/market/bytedance/seedance-2-fast.md>) |
 | POST | `/api/v1/jobs/createTask` | bytedance-seedance-2-mini | [Bytedance Seedance 2.0 Mini](<https://docs.kie.ai/market/bytedance/seedance-2-mini.md>) |
 | POST | `/api/v1/jobs/createTask` | bytedance-seedance-2 | [Bytedance Seedance 2.0](<https://docs.kie.ai/market/bytedance/seedance-2.md>) |
@@ -53,6 +56,8 @@ Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` Markdown pages.
 | POST | `/api/v1/jobs/createTask` | google-imagen4 | [Google - imagen4](<https://docs.kie.ai/market/google/imagen4.md>) |
 | POST | `/api/v1/jobs/createTask` | nano-banana-2-lite | [Google - Nano Banana 2 Lite](<https://docs.kie.ai/market/google/nano-banana-2-lite.md>) |
 | POST | `/api/v1/jobs/createTask` | nano-banana-3-layer-decomposition | [Google - Nano Banana 3 Layer Decomposition](<https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md>) |
+| POST | `/api/v1/jobs/createTask` | nano-banana-3-segment | [Google - Nano Banana 3 Segment](<https://docs.kie.ai/market/google/nano-banana-3-segment.md>) |
+| POST | `/api/v1/jobs/createTask` | nano-banana-3-upscale | [Google - Nano Banana 3 Upscale](<https://docs.kie.ai/market/google/nano-banana-3-upscale.md>) |
 | POST | `/api/v1/jobs/createTask` | nano-banana-3 | [Google - Nano Banana 3](<https://docs.kie.ai/market/google/nano-banana-3.md>) |
 | POST | `/api/v1/jobs/createTask` | google-nano-banana-edit | [Google - Nano Banana Edit](<https://docs.kie.ai/market/google/nano-banana-edit.md>) |
 | POST | `/api/v1/jobs/createTask` | google-nano-banana | [Google - Nano Banana](<https://docs.kie.ai/market/google/nano-banana.md>) |
@@ -105,6 +110,8 @@ Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` Markdown pages.
 | POST | `/api/v1/jobs/createTask` | ideogram-v3-edit | [Ideogram V3 Edit](<https://docs.kie.ai/market/ideogram/v3-edit.md>) |
 | POST | `/api/v1/jobs/createTask` | ideogram-v3-remix | [Ideogram V3 Remix](<https://docs.kie.ai/market/ideogram/v3-remix.md>) |
 | POST | `/api/v1/jobs/createTask` | ideogram-v3-text-to-image | [Ideogram V3 Text to Image](<https://docs.kie.ai/market/ideogram/v3-text-to-image.md>) |
+| POST | `/api/v1/jobs/createTask` | ideogram-v4-6-dev-edit | [Ideogram 4.6 Dev Edit](<https://docs.kie.ai/market/ideogram/v4-6-dev-edit.md>) |
+| POST | `/api/v1/jobs/createTask` | ideogram-v4-6-dev-text-to-image | [Ideogram 4.6 Dev Text to Image](<https://docs.kie.ai/market/ideogram/v4-6-dev-text-to-image.md>) |
 | POST | `/api/v1/jobs/createTask` | infinitalk-from-audio | [Infinitalk - From Audio](<https://docs.kie.ai/market/infinitalk/from-audio.md>) |
 | POST | `/api/v1/jobs/createTask` | kie-image-upscale | [Kie - Image Upscale](<https://docs.kie.ai/market/kie/image-upscale.md>) |
 | POST | `/api/v1/jobs/createTask` | kie-nsfw-moderation | [KIE NSFW Moderation](<https://docs.kie.ai/market/kie/nsfw-moderation.md>) |
@@ -130,6 +137,8 @@ Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` Markdown pages.
 | POST | `/api/v1/jobs/createTask` | kling-3.0-omni-transformation | [Kling 3.0 Omni Transformation](<https://docs.kie.ai/market/kling/v3-omni-transformation.md>) |
 | POST | `/api/v1/jobs/createTask` | kling-v3-turbo-image-to-video | [Kling - V3 Turbo Image to Video](<https://docs.kie.ai/market/kling/v3-turbo-image-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | kling-v3-turbo-text-to-video | [Kling - V3 Turbo Text to Video](<https://docs.kie.ai/market/kling/v3-turbo-text-to-video.md>) |
+| POST | `/api/v1/jobs/createTask` | kling-4.5-preview-image-to-video | [Kling 4.5 Preview Image To Video](<https://docs.kie.ai/market/kling/v4-5-preview-image-to-video.md>) |
+| POST | `/api/v1/jobs/createTask` | kling-4.5-preview-text-to-video | [Kling 4.5 Preview Text To Video](<https://docs.kie.ai/market/kling/v4-5-preview-text-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | kling-4.0-flash-keyframe-to-video | [Kling 4.0 Flash Keyframe To Video](<https://docs.kie.ai/market/kling/v4-flash-keyframe-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | kling-4.0-flash-reference-to-video | [Kling 4.0 Flash Reference To Video](<https://docs.kie.ai/market/kling/v4-flash-reference-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | kling-4.0-keyframe-to-video | [Kling 4.0 Keyframe To Video](<https://docs.kie.ai/market/kling/v4-keyframe-to-video.md>) |
@@ -145,6 +154,7 @@ Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` Markdown pages.
 | POST | `/api/v1/jobs/createTask` | minimax-h3-reference-to-video | [MiniMax H3 Reference-to-Video](<https://docs.kie.ai/market/minimax-h3/reference-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | minimax-h3-text-to-image | [MiniMax H3 Text-to-Image](<https://docs.kie.ai/market/minimax-h3/text-to-image.md>) |
 | POST | `/api/v1/jobs/createTask` | minimax-h3-text-to-video | [MiniMax H3 Text-to-Video](<https://docs.kie.ai/market/minimax-h3/text-to-video.md>) |
+| POST | `/api/v1/jobs/createTask` | muse-video-2-0 | [Muse Video 2.0](<https://docs.kie.ai/market/muse/video-2-0.md>) |
 | POST | `/api/v1/jobs/createTask` | playground_385 | [Nemotron 3.5 Transcribe](<https://docs.kie.ai/market/nvidia/nemotron-3-5-transcribe.md>) |
 | POST | `/api/v1/jobs/createTask` | omnihuman-1-5 | [Omnihuman 1.5](<https://docs.kie.ai/market/omnihuman-1-5.md>) |
 | POST | `/api/v1/jobs/createTask` | omnihuman-1-5-human-identification | [Omnihuman 1.5 Human Identification](<https://docs.kie.ai/market/omnihuman-1-5/human-identification.md>) |
@@ -157,6 +167,9 @@ Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` Markdown pages.
 | POST | `/api/v1/jobs/createTask` | pixverse-v6-first-last-frame-transition | [PixVerse V6 First & Last Frame Transition](<https://docs.kie.ai/market/pixverse/transition.md>) |
 | POST | `/api/v1/jobs/createTask` | pixverse-v6-max-image-to-video | [PixVerse V6 Max Image-to-Video](<https://docs.kie.ai/market/pixverse/v6-max-image-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | pixverse-v6-max-text-to-video | [PixVerse V6 Max Text-to-Video](<https://docs.kie.ai/market/pixverse/v6-max-text-to-video.md>) |
+| POST | `/api/v1/jobs/createTask` | pixverse-v7-image-to-video | [PixVerse V7 Image-to-Video](<https://docs.kie.ai/market/pixverse/v7-image-to-video.md>) |
+| POST | `/api/v1/jobs/createTask` | pixverse-v7-fusion-reference-to-video | [PixVerse V7 Fusion / Reference-to-Video](<https://docs.kie.ai/market/pixverse/v7-reference-to-video.md>) |
+| POST | `/api/v1/jobs/createTask` | pixverse-v7-text-to-video | [PixVerse V7 Text-to-Video](<https://docs.kie.ai/market/pixverse/v7-text-to-video.md>) |
 | POST | `/api/v1/jobs/createTask` | qwen-image-edit | [Qwen - Image Edit](<https://docs.kie.ai/market/qwen/image-edit.md>) |
 | POST | `/api/v1/jobs/createTask` | qwen-image-to-image | [Qwen - Image to Image](<https://docs.kie.ai/market/qwen/image-to-image.md>) |
 | POST | `/api/v1/jobs/createTask` | qwen-text-to-image | [Qwen - Text to Image](<https://docs.kie.ai/market/qwen/text-to-image.md>) |
@@ -267,6 +280,7 @@ Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` Markdown pages.
 | POST | `/codex/v1/responses` | gpt-6-1-terra-completions | [GPT 6.1 Terra](<https://docs.kie.ai/market/chat/gpt-6-1-terra.md>) |
 | POST | `/codex/v1/responses` | gpt-6-2-astra-completions | [GPT 6.2 Astra](<https://docs.kie.ai/market/chat/gpt-6-2-astra.md>) |
 | POST | `/codex/v1/responses` | gpt-6-2-sol-completions | [GPT 6.2 Sol](<https://docs.kie.ai/market/chat/gpt-6-2-sol.md>) |
+| POST | `/codex/v1/responses` | gpt-6-3-astra-completions | [GPT 6.3 Astra](<https://docs.kie.ai/market/chat/gpt-6-3-astra.md>) |
 | POST | `/codex/v1/responses` | gpt-6-astra-completions | [Gpt 6 Astra](<https://docs.kie.ai/market/chat/gpt-6-astra.md>) |
 | POST | `/codex/v1/responses` | gpt-6-luna-completions | [GPT 6 Luna](<https://docs.kie.ai/market/chat/gpt-6-luna.md>) |
 | POST | `/codex/v1/responses` | gpt-6-sol-completions | [GPT 6 Sol](<https://docs.kie.ai/market/chat/gpt-6-sol.md>) |

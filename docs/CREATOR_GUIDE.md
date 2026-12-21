@@ -24,12 +24,12 @@ lists the documented models. The Market tools give access to models beyond the d
 
 | Task | Models to ask for |
 | --- | --- |
-| Generate or edit an image | GPT Image 2, GPT Image 2.5, GPT Image 2.6, Seedream 5.5, Seedream 5.0 Pro, Seedream 5.0 Flash, FLUX 3 Klein |
-| Generate a video | Seedance 2.5, Seedance 2.5 Flash, Wan 3.0, Gemini Omni 1.2 Flash, HappyWan, Veo 3.1, Kling 4.0, Vidu Q4 |
+| Generate or edit an image | GPT Image 2, GPT Image 2.5, GPT Image 2.6, Seedream 5.5, Seedream 5.0 Pro, Seedream 5.0 Flash, Nano Banana 3, FLUX 3 Klein |
+| Generate a video | Seedance 2.6, Seedance 2.5, Seedance 2.5 Flash, Wan 3.0, Gemini Omni 1.2 Flash, HappyWan, Veo 3.1, Kling 4.0, PixVerse V7, Vidu Q4 |
 | Generate a voiceover | ElevenLabs V4, ElevenLabs V4 Turbo, ElevenLabs Turbo 2.5, or Gemini text-to-speech |
 | Generate audio or music | Seed Audio 1.5 or Suno through the Market tools |
 
-Ask for the model by name. The agent checks its parameters and picks a creation tool or Market tool. `kie_create_image` supports GPT Image 2, 2.5 and 2.6 Flare/Sunburst, and Seedream 5.5, 5.0 Pro, and 5.0 Flash directly. Other models such as FLUX, Kling, and Suno run through `kie_market_create_task`.
+Ask for the model by name. The agent checks its parameters and picks a creation tool or Market tool. `kie_create_image` supports GPT Image 2, 2.5 and 2.6 Flare/Sunburst, Seedream 5.5, 5.0 Pro, and 5.0 Flash, and Nano Banana 3 directly. `kie_create_video` supports Seedance 2, 2.5, 2.5 Flash, and 2.6, Wan 3.0 / 3.0 Prime, and Gemini Omni 1.1 / 1.2 Flash directly. Other models such as FLUX, Kling, PixVerse, and Suno run through `kie_market_create_task`.
 
 ## Use reference media
 

@@ -1,6 +1,6 @@
 # KIE.AI Market Model Registry
 
-Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` OpenAPI schemas for `POST /api/v1/jobs/createTask`.
+Generated 2026-12-21T12:18:30.830Z from official `docs.kie.ai` OpenAPI schemas for `POST /api/v1/jobs/createTask`.
 
 | Model | Required input | Official source |
 | --- | --- | --- |
@@ -33,10 +33,13 @@ Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` OpenAPI schemas f
 | `bytedance/seed-audio-1-5-text-to-audio` | `prompt` | [Seed Audio 1.5 Text to Audio](<https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio.md>) |
 | `bytedance/seed-audio-1-5-video-dubbing` | `target_language`, `video_url` | [Seed Audio 1.5 Video Dubbing](<https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-dubbing.md>) |
 | `bytedance/seed-audio-1-5-video-to-audio` | `prompt`, `video_url` | [Seed Audio 1.5 Video to Audio](<https://docs.kie.ai/market/bytedance/seed-audio-1-5-video-to-audio.md>) |
+| `bytedance/seed3d-3-0-image-to-3d` | `front_image_url` | [Seed3D 3.0 Image to 3D](<https://docs.kie.ai/market/bytedance/seed3d-3-0-image-to-3d.md>) |
+| `bytedance/seed3d-3-0-mesh-to-texture` | `front_image_url`, `mesh_url` | [Seed3D 3.0 Mesh to Texture](<https://docs.kie.ai/market/bytedance/seed3d-3-0-mesh-to-texture.md>) |
 | `bytedance/seedance-2` |  | [Bytedance Seedance 2.0](<https://docs.kie.ai/market/bytedance/seedance-2.md>) |
 | `bytedance/seedance-2-5` |  | [Bytedance Seedance 2.5](<https://docs.kie.ai/market/bytedance/seedance-2-5.md>) |
 | `bytedance/seedance-2-5-draft` | `draft_task_id`, `resolution` | [Bytedance Seedance 2.5 Draft](<https://docs.kie.ai/market/bytedance/seedance-2-5-draft.md>) |
 | `bytedance/seedance-2-5-flash` |  | [Bytedance Seedance 2.5 Flash](<https://docs.kie.ai/market/bytedance/seedance-2-5-flash.md>) |
+| `bytedance/seedance-2-6` |  | [Bytedance Seedance 2.6](<https://docs.kie.ai/market/bytedance/seedance-2-6.md>) |
 | `bytedance/seedance-2-fast` |  | [Bytedance Seedance 2.0 Fast](<https://docs.kie.ai/market/bytedance/seedance-2-fast.md>) |
 | `bytedance/seedance-2-mini` |  | [Bytedance Seedance 2.0 Mini](<https://docs.kie.ai/market/bytedance/seedance-2-mini.md>) |
 | `bytedance/seedream` | `prompt` | [Seedream3.0 - Text to Image](<https://docs.kie.ai/market/seedream/seedream.md>) |
@@ -119,6 +122,8 @@ Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` OpenAPI schemas f
 | `ideogram/v3-edit` | `image_url`, `mask_url`, `prompt` | [Ideogram V3 Edit](<https://docs.kie.ai/market/ideogram/v3-edit.md>) |
 | `ideogram/v3-remix` | `image_url`, `prompt` | [Ideogram V3 Remix](<https://docs.kie.ai/market/ideogram/v3-remix.md>) |
 | `ideogram/v3-text-to-image` | `prompt` | [Ideogram V3 Text to Image](<https://docs.kie.ai/market/ideogram/v3-text-to-image.md>) |
+| `ideogram/v4-6-dev-edit` | `image_url`, `prompt` | [Ideogram 4.6 Dev Edit](<https://docs.kie.ai/market/ideogram/v4-6-dev-edit.md>) |
+| `ideogram/v4-6-dev-text-to-image` | `prompt` | [Ideogram 4.6 Dev Text to Image](<https://docs.kie.ai/market/ideogram/v4-6-dev-text-to-image.md>) |
 | `infinitalk/from-audio` | `audio_url`, `image_url`, `prompt` | [Infinitalk - From Audio](<https://docs.kie.ai/market/infinitalk/from-audio.md>) |
 | `kie/image-upscale` | `image_url` | [Kie - Image Upscale](<https://docs.kie.ai/market/kie/image-upscale.md>) |
 | `kie/nsfw-moderation` |  | [KIE NSFW Moderation](<https://docs.kie.ai/market/kie/nsfw-moderation.md>) |
@@ -137,6 +142,8 @@ Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` OpenAPI schemas f
 | `kling-4.0/flash-reference-to-video` | `prompt` | [Kling 4.0 Flash Reference To Video](<https://docs.kie.ai/market/kling/v4-flash-reference-to-video.md>) |
 | `kling-4.0/keyframe-to-video` | `prompt` | [Kling 4.0 Keyframe To Video](<https://docs.kie.ai/market/kling/v4-keyframe-to-video.md>) |
 | `kling-4.0/reference-to-video` | `prompt` | [Kling 4.0 Reference To Video](<https://docs.kie.ai/market/kling/v4-reference-to-video.md>) |
+| `kling-4.5-preview/image-to-video` | `first_frame_url` | [Kling 4.5 Preview Image To Video](<https://docs.kie.ai/market/kling/v4-5-preview-image-to-video.md>) |
+| `kling-4.5-preview/text-to-video` | `prompt` | [Kling 4.5 Preview Text To Video](<https://docs.kie.ai/market/kling/v4-5-preview-text-to-video.md>) |
 | `kling/ai-avatar-pro` | `audio_url`, `image_url`, `prompt` | [Kling AI Avatar Pro](<https://docs.kie.ai/market/kling/ai-avatar-pro.md>) |
 | `kling/ai-avatar-standard` | `audio_url`, `image_url`, `prompt` | [Kling AI Avatar Standard](<https://docs.kie.ai/market/kling/ai-avatar-standard.md>) |
 | `kling/v2-1-master-image-to-video` | `duration`, `image_url`, `prompt` | [Kling V2.1 Master Image to Video](<https://docs.kie.ai/market/kling/v2-1-master-image-to-video.md>) |
@@ -158,11 +165,14 @@ Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` OpenAPI schemas f
 | `minimax-h3/reference-to-video` | `duration`, `prompt` | [MiniMax H3 Reference-to-Video](<https://docs.kie.ai/market/minimax-h3/reference-to-video.md>) |
 | `minimax-h3/text-to-image` | `prompt` | [MiniMax H3 Text-to-Image](<https://docs.kie.ai/market/minimax-h3/text-to-image.md>) |
 | `minimax-h3/text-to-video` | `aspect_ratio`, `duration`, `prompt` | [MiniMax H3 Text-to-Video](<https://docs.kie.ai/market/minimax-h3/text-to-video.md>) |
+| `muse/video-2-0` | `prompt` | [Muse Video 2.0](<https://docs.kie.ai/market/muse/video-2-0.md>) |
 | `nano-banana-2` | `prompt` | [Google - Nano Banana 2](<https://docs.kie.ai/market/google/nanobanana2.md>) |
 | `nano-banana-2-1` | `prompt` | [Google - Nano Banana 2.1](<https://docs.kie.ai/market/google/nanobanana-2-1.md>) |
 | `nano-banana-2-lite` | `aspect_ratio`, `prompt` | [Google - Nano Banana 2 Lite](<https://docs.kie.ai/market/google/nano-banana-2-lite.md>) |
 | `nano-banana-3` | `prompt` | [Google - Nano Banana 3](<https://docs.kie.ai/market/google/nano-banana-3.md>) |
 | `nano-banana-3-layer-decomposition` | `image_url` | [Google - Nano Banana 3 Layer Decomposition](<https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md>) |
+| `nano-banana-3-segment` | `image_url` | [Google - Nano Banana 3 Segment](<https://docs.kie.ai/market/google/nano-banana-3-segment.md>) |
+| `nano-banana-3-upscale` | `image_url` | [Google - Nano Banana 3 Upscale](<https://docs.kie.ai/market/google/nano-banana-3-upscale.md>) |
 | `nano-banana-pro` | `prompt` | [Google - Nano Banana Pro](<https://docs.kie.ai/market/google/pro-image-to-image.md>) |
 | `nvidia/nemotron-3-5-transcribe` | `audio_url` | [Nemotron 3.5 Transcribe](<https://docs.kie.ai/market/nvidia/nemotron-3-5-transcribe.md>) |
 | `omnihuman-1-5` | `audio_url`, `image_url` | [Omnihuman 1.5](<https://docs.kie.ai/market/omnihuman-1-5.md>) |
@@ -176,6 +186,9 @@ Generated 2026-12-09T10:11:08.233Z from official `docs.kie.ai` OpenAPI schemas f
 | `pixverse-v6/reference-to-video` | `aspect_ratio`, `duration`, `image_references`, `prompt`, `quality` | [PixVerse V6 Fusion / Reference-to-Video](<https://docs.kie.ai/market/pixverse/reference-to-video.md>) |
 | `pixverse-v6/text-to-video` | `aspect_ratio`, `duration`, `prompt`, `quality` | [PixVerse V6 Text-to-Video](<https://docs.kie.ai/market/pixverse/text-to-video.md>) |
 | `pixverse-v6/transition` | `duration`, `first_frame_image_url`, `last_frame_image_url`, `prompt`, `quality` | [PixVerse V6 First & Last Frame Transition](<https://docs.kie.ai/market/pixverse/transition.md>) |
+| `pixverse-v7/image-to-video` | `image_urls` | [PixVerse V7 Image-to-Video](<https://docs.kie.ai/market/pixverse/v7-image-to-video.md>) |
+| `pixverse-v7/reference-to-video` | `prompt` | [PixVerse V7 Fusion / Reference-to-Video](<https://docs.kie.ai/market/pixverse/v7-reference-to-video.md>) |
+| `pixverse-v7/text-to-video` | `prompt` | [PixVerse V7 Text-to-Video](<https://docs.kie.ai/market/pixverse/v7-text-to-video.md>) |
 | `qwen/image-edit` | `image_url`, `prompt` | [Qwen - Image Edit](<https://docs.kie.ai/market/qwen/image-edit.md>) |
 | `qwen/image-to-image` | `image_url`, `prompt` | [Qwen - Image to Image](<https://docs.kie.ai/market/qwen/image-to-image.md>) |
 | `qwen/text-to-image` | `prompt` | [Qwen - Text to Image](<https://docs.kie.ai/market/qwen/text-to-image.md>) |

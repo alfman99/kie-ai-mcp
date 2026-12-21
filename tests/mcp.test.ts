@@ -424,6 +424,91 @@ describe("MCP server integration", () => {
     });
   });
 
+  it("supports Seedance 2.6 through the friendly video tool with its official limits", async () => {
+    const fetchImpl = vi.fn(async () =>
+      new Response(JSON.stringify({ code: 200, msg: "success", data: { taskId: "task_26" } }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      })
+    ) as unknown as typeof fetch;
+    const client = await connect(fetchImpl);
+
+    const ok = await client.callTool({
+      name: "kie_create_video",
+      arguments: {
+        jobs: [
+          {
+            model: "bytedance/seedance-2-6",
+            prompt: "A cinematic product reveal",
+            aspectRatio: "adaptive",
+            duration: 30,
+            resolution: "4k",
+            outputFormat: "mov",
+            referenceImageUrls: ["https://example.com/reference.png"],
+            additionalInput: { omni_reference_task_type: "reference" }
+          }
+        ],
+        waitForResult: false
+      }
+    });
+
+    expect(ok.isError).not.toBe(true);
+    expect(JSON.parse(String(vi.mocked(fetchImpl).mock.calls[0][1]?.body))).toEqual({
+      model: "bytedance/seedance-2-6",
+      input: {
+        prompt: "A cinematic product reveal",
+        aspect_ratio: "adaptive",
+        resolution: "4k",
+        duration: 30,
+        generate_audio: true,
+        reference_image_urls: ["https://example.com/reference.png"],
+        output_format: "mov",
+        omni_reference_task_type: "reference"
+      }
+    });
+
+    const badCombo = await client.callTool({
+      name: "kie_create_video",
+      arguments: {
+        jobs: [
+          {
+            model: "bytedance/seedance-2-6",
+            prompt: "Invalid mix",
+            firstFrameUrl: "https://example.com/first.png",
+            referenceImageUrls: ["https://example.com/reference.png"]
+          }
+        ],
+        waitForResult: false
+      }
+    });
+    expect(badCombo.structuredContent).toMatchObject({
+      generations: [{ outcome: "failed", error: expect.stringContaining("Seedance 2.6") }]
+    });
+
+    const badRes = await client.callTool({
+      name: "kie_create_video",
+      arguments: {
+        jobs: [{ model: "bytedance/seedance-2-6", prompt: "Unsupported res", resolution: "480p" }],
+        waitForResult: false
+      }
+    });
+    expect(badRes.structuredContent).toMatchObject({
+      generations: [{ outcome: "failed", errorCategory: "input" }]
+    });
+
+    const badDuration = await client.callTool({
+      name: "kie_create_video",
+      arguments: {
+        jobs: [{ model: "bytedance/seedance-2-6", prompt: "Too short", duration: 3 }],
+        waitForResult: false
+      }
+    });
+    expect(badDuration.structuredContent).toMatchObject({
+      generations: [{ outcome: "failed", error: expect.stringContaining("4 and 30 seconds") }]
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
   it("supports Seedance Mini for low-cost smoke tests and enforces its official limits", async () => {
     const fetchImpl = vi.fn(async () =>
       new Response(JSON.stringify({ code: 200, msg: "success", data: { taskId: "task_mini" } }), {

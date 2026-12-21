@@ -858,7 +858,9 @@ export async function fetchOfficialText(fetchImpl: typeof fetch, url: string): P
         redirect: "follow",
         signal: controller.signal,
         headers: {
-          Accept: "text/markdown",
+          // docs.kie.ai serves cached Markdown on */*, while Accept: text/markdown can miss
+          // the edge cache and return an HTML shell on some pages (e.g. download-url.md).
+          Accept: "*/*",
           "User-Agent": `kie-ai-mcp-docs-sync/${packageJson.version} (+https://github.com/alfman99/kie-ai-mcp)`
         }
       });

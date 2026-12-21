@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T10:11:08.233Z",
+  "generated_at": "2026-12-21T12:18:30.830Z",
   "source_index": "https://docs.kie.ai/llms.txt",
   "endpoints": [
     {
@@ -61,6 +61,20 @@
     {
       "method": "",
       "path": "/api/callback",
+      "title": "Seed3D 3.0 Image to 3D",
+      "url": "https://docs.kie.ai/market/bytedance/seed3d-3-0-image-to-3d.md",
+      "file": "/market/bytedance/seed3d-3-0-image-to-3d.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Seed3D 3.0 Mesh to Texture",
+      "url": "https://docs.kie.ai/market/bytedance/seed3d-3-0-mesh-to-texture.md",
+      "file": "/market/bytedance/seed3d-3-0-mesh-to-texture.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
       "title": "Bytedance Seedance 2.5 Draft",
       "url": "https://docs.kie.ai/market/bytedance/seedance-2-5-draft.md",
       "file": "/market/bytedance/seedance-2-5-draft.md"
@@ -78,6 +92,13 @@
       "title": "Bytedance Seedance 2.5",
       "url": "https://docs.kie.ai/market/bytedance/seedance-2-5.md",
       "file": "/market/bytedance/seedance-2-5.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Bytedance Seedance 2.6",
+      "url": "https://docs.kie.ai/market/bytedance/seedance-2-6.md",
+      "file": "/market/bytedance/seedance-2-6.md"
     },
     {
       "method": "",
@@ -316,6 +337,20 @@
       "title": "Google - Nano Banana 3 Layer Decomposition",
       "url": "https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md",
       "file": "/market/google/nano-banana-3-layer-decomposition.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Google - Nano Banana 3 Segment",
+      "url": "https://docs.kie.ai/market/google/nano-banana-3-segment.md",
+      "file": "/market/google/nano-banana-3-segment.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Google - Nano Banana 3 Upscale",
+      "url": "https://docs.kie.ai/market/google/nano-banana-3-upscale.md",
+      "file": "/market/google/nano-banana-3-upscale.md"
     },
     {
       "method": "",
@@ -684,6 +719,20 @@
     {
       "method": "",
       "path": "/api/callback",
+      "title": "Ideogram 4.6 Dev Edit",
+      "url": "https://docs.kie.ai/market/ideogram/v4-6-dev-edit.md",
+      "file": "/market/ideogram/v4-6-dev-edit.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Ideogram 4.6 Dev Text to Image",
+      "url": "https://docs.kie.ai/market/ideogram/v4-6-dev-text-to-image.md",
+      "file": "/market/ideogram/v4-6-dev-text-to-image.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
       "title": "Infinitalk - From Audio",
       "url": "https://docs.kie.ai/market/infinitalk/from-audio.md",
       "file": "/market/infinitalk/from-audio.md"
@@ -859,6 +908,20 @@
     {
       "method": "",
       "path": "/api/callback",
+      "title": "Kling 4.5 Preview Image To Video",
+      "url": "https://docs.kie.ai/market/kling/v4-5-preview-image-to-video.md",
+      "file": "/market/kling/v4-5-preview-image-to-video.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Kling 4.5 Preview Text To Video",
+      "url": "https://docs.kie.ai/market/kling/v4-5-preview-text-to-video.md",
+      "file": "/market/kling/v4-5-preview-text-to-video.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
       "title": "Kling 4.0 Flash Keyframe To Video",
       "url": "https://docs.kie.ai/market/kling/v4-flash-keyframe-to-video.md",
       "file": "/market/kling/v4-flash-keyframe-to-video.md"
@@ -904,6 +967,13 @@
       "title": "MiniMax H3 Text-to-Image",
       "url": "https://docs.kie.ai/market/minimax-h3/text-to-image.md",
       "file": "/market/minimax-h3/text-to-image.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "Muse Video 2.0",
+      "url": "https://docs.kie.ai/market/muse/video-2-0.md",
+      "file": "/market/muse/video-2-0.md"
     },
     {
       "method": "",
@@ -981,6 +1051,27 @@
       "title": "PixVerse V6 Max Text-to-Video",
       "url": "https://docs.kie.ai/market/pixverse/v6-max-text-to-video.md",
       "file": "/market/pixverse/v6-max-text-to-video.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "PixVerse V7 Image-to-Video",
+      "url": "https://docs.kie.ai/market/pixverse/v7-image-to-video.md",
+      "file": "/market/pixverse/v7-image-to-video.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "PixVerse V7 Fusion / Reference-to-Video",
+      "url": "https://docs.kie.ai/market/pixverse/v7-reference-to-video.md",
+      "file": "/market/pixverse/v7-reference-to-video.md"
+    },
+    {
+      "method": "",
+      "path": "/api/callback",
+      "title": "PixVerse V7 Text-to-Video",
+      "url": "https://docs.kie.ai/market/pixverse/v7-text-to-video.md",
+      "file": "/market/pixverse/v7-text-to-video.md"
     },
     {
       "method": "",
@@ -1601,6 +1692,20 @@
     {
       "method": "POST",
       "path": "/api/v1/jobs/createTask",
+      "title": "Seed3D 3.0 Image to 3D",
+      "url": "https://docs.kie.ai/market/bytedance/seed3d-3-0-image-to-3d.md",
+      "file": "/market/bytedance/seed3d-3-0-image-to-3d.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "Seed3D 3.0 Mesh to Texture",
+      "url": "https://docs.kie.ai/market/bytedance/seed3d-3-0-mesh-to-texture.md",
+      "file": "/market/bytedance/seed3d-3-0-mesh-to-texture.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
       "title": "Bytedance Seedance 2.5 Draft",
       "url": "https://docs.kie.ai/market/bytedance/seedance-2-5-draft.md",
       "file": "/market/bytedance/seedance-2-5-draft.md"
@@ -1618,6 +1723,13 @@
       "title": "Bytedance Seedance 2.5",
       "url": "https://docs.kie.ai/market/bytedance/seedance-2-5.md",
       "file": "/market/bytedance/seedance-2-5.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "Bytedance Seedance 2.6",
+      "url": "https://docs.kie.ai/market/bytedance/seedance-2-6.md",
+      "file": "/market/bytedance/seedance-2-6.md"
     },
     {
       "method": "POST",
@@ -1849,6 +1961,20 @@
       "title": "Google - Nano Banana 3 Layer Decomposition",
       "url": "https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md",
       "file": "/market/google/nano-banana-3-layer-decomposition.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "Google - Nano Banana 3 Segment",
+      "url": "https://docs.kie.ai/market/google/nano-banana-3-segment.md",
+      "file": "/market/google/nano-banana-3-segment.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "Google - Nano Banana 3 Upscale",
+      "url": "https://docs.kie.ai/market/google/nano-banana-3-upscale.md",
+      "file": "/market/google/nano-banana-3-upscale.md"
     },
     {
       "method": "POST",
@@ -2217,6 +2343,20 @@
     {
       "method": "POST",
       "path": "/api/v1/jobs/createTask",
+      "title": "Ideogram 4.6 Dev Edit",
+      "url": "https://docs.kie.ai/market/ideogram/v4-6-dev-edit.md",
+      "file": "/market/ideogram/v4-6-dev-edit.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "Ideogram 4.6 Dev Text to Image",
+      "url": "https://docs.kie.ai/market/ideogram/v4-6-dev-text-to-image.md",
+      "file": "/market/ideogram/v4-6-dev-text-to-image.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
       "title": "Infinitalk - From Audio",
       "url": "https://docs.kie.ai/market/infinitalk/from-audio.md",
       "file": "/market/infinitalk/from-audio.md"
@@ -2392,6 +2532,20 @@
     {
       "method": "POST",
       "path": "/api/v1/jobs/createTask",
+      "title": "Kling 4.5 Preview Image To Video",
+      "url": "https://docs.kie.ai/market/kling/v4-5-preview-image-to-video.md",
+      "file": "/market/kling/v4-5-preview-image-to-video.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "Kling 4.5 Preview Text To Video",
+      "url": "https://docs.kie.ai/market/kling/v4-5-preview-text-to-video.md",
+      "file": "/market/kling/v4-5-preview-text-to-video.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
       "title": "Kling 4.0 Flash Keyframe To Video",
       "url": "https://docs.kie.ai/market/kling/v4-flash-keyframe-to-video.md",
       "file": "/market/kling/v4-flash-keyframe-to-video.md"
@@ -2497,6 +2651,13 @@
     {
       "method": "POST",
       "path": "/api/v1/jobs/createTask",
+      "title": "Muse Video 2.0",
+      "url": "https://docs.kie.ai/market/muse/video-2-0.md",
+      "file": "/market/muse/video-2-0.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
       "title": "Nemotron 3.5 Transcribe",
       "url": "https://docs.kie.ai/market/nvidia/nemotron-3-5-transcribe.md",
       "file": "/market/nvidia/nemotron-3-5-transcribe.md"
@@ -2577,6 +2738,27 @@
       "title": "PixVerse V6 Max Text-to-Video",
       "url": "https://docs.kie.ai/market/pixverse/v6-max-text-to-video.md",
       "file": "/market/pixverse/v6-max-text-to-video.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "PixVerse V7 Image-to-Video",
+      "url": "https://docs.kie.ai/market/pixverse/v7-image-to-video.md",
+      "file": "/market/pixverse/v7-image-to-video.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "PixVerse V7 Fusion / Reference-to-Video",
+      "url": "https://docs.kie.ai/market/pixverse/v7-reference-to-video.md",
+      "file": "/market/pixverse/v7-reference-to-video.md"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "title": "PixVerse V7 Text-to-Video",
+      "url": "https://docs.kie.ai/market/pixverse/v7-text-to-video.md",
+      "file": "/market/pixverse/v7-text-to-video.md"
     },
     {
       "method": "POST",
@@ -3211,6 +3393,20 @@
     {
       "method": "",
       "path": "/api/v1/jobs/recordInfo",
+      "title": "Ideogram 4.6 Dev Edit",
+      "url": "https://docs.kie.ai/market/ideogram/v4-6-dev-edit.md",
+      "file": "/market/ideogram/v4-6-dev-edit.md"
+    },
+    {
+      "method": "",
+      "path": "/api/v1/jobs/recordInfo",
+      "title": "Ideogram 4.6 Dev Text to Image",
+      "url": "https://docs.kie.ai/market/ideogram/v4-6-dev-text-to-image.md",
+      "file": "/market/ideogram/v4-6-dev-text-to-image.md"
+    },
+    {
+      "method": "",
+      "path": "/api/v1/jobs/recordInfo",
       "title": "Market",
       "url": "https://docs.kie.ai/market/quickstart.md",
       "file": "/market/quickstart.md"
@@ -3540,6 +3736,13 @@
     {
       "method": "POST",
       "path": "/codex/v1/responses",
+      "title": "GPT 6.3 Astra",
+      "url": "https://docs.kie.ai/market/chat/gpt-6-3-astra.md",
+      "file": "/market/chat/gpt-6-3-astra.md"
+    },
+    {
+      "method": "POST",
+      "path": "/codex/v1/responses",
       "title": "Gpt 6 Astra",
       "url": "https://docs.kie.ai/market/chat/gpt-6-astra.md",
       "file": "/market/chat/gpt-6-astra.md"
@@ -3816,6 +4019,20 @@
       {
         "method": "",
         "path": "/api/callback",
+        "title": "Seed3D 3.0 Image to 3D",
+        "url": "https://docs.kie.ai/market/bytedance/seed3d-3-0-image-to-3d.md",
+        "file": "/market/bytedance/seed3d-3-0-image-to-3d.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "Seed3D 3.0 Mesh to Texture",
+        "url": "https://docs.kie.ai/market/bytedance/seed3d-3-0-mesh-to-texture.md",
+        "file": "/market/bytedance/seed3d-3-0-mesh-to-texture.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
         "title": "Bytedance Seedance 2.5 Draft",
         "url": "https://docs.kie.ai/market/bytedance/seedance-2-5-draft.md",
         "file": "/market/bytedance/seedance-2-5-draft.md"
@@ -3833,6 +4050,13 @@
         "title": "Bytedance Seedance 2.5",
         "url": "https://docs.kie.ai/market/bytedance/seedance-2-5.md",
         "file": "/market/bytedance/seedance-2-5.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "Bytedance Seedance 2.6",
+        "url": "https://docs.kie.ai/market/bytedance/seedance-2-6.md",
+        "file": "/market/bytedance/seedance-2-6.md"
       },
       {
         "method": "",
@@ -4071,6 +4295,20 @@
         "title": "Google - Nano Banana 3 Layer Decomposition",
         "url": "https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md",
         "file": "/market/google/nano-banana-3-layer-decomposition.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "Google - Nano Banana 3 Segment",
+        "url": "https://docs.kie.ai/market/google/nano-banana-3-segment.md",
+        "file": "/market/google/nano-banana-3-segment.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "Google - Nano Banana 3 Upscale",
+        "url": "https://docs.kie.ai/market/google/nano-banana-3-upscale.md",
+        "file": "/market/google/nano-banana-3-upscale.md"
       },
       {
         "method": "",
@@ -4439,6 +4677,20 @@
       {
         "method": "",
         "path": "/api/callback",
+        "title": "Ideogram 4.6 Dev Edit",
+        "url": "https://docs.kie.ai/market/ideogram/v4-6-dev-edit.md",
+        "file": "/market/ideogram/v4-6-dev-edit.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "Ideogram 4.6 Dev Text to Image",
+        "url": "https://docs.kie.ai/market/ideogram/v4-6-dev-text-to-image.md",
+        "file": "/market/ideogram/v4-6-dev-text-to-image.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
         "title": "Infinitalk - From Audio",
         "url": "https://docs.kie.ai/market/infinitalk/from-audio.md",
         "file": "/market/infinitalk/from-audio.md"
@@ -4614,6 +4866,20 @@
       {
         "method": "",
         "path": "/api/callback",
+        "title": "Kling 4.5 Preview Image To Video",
+        "url": "https://docs.kie.ai/market/kling/v4-5-preview-image-to-video.md",
+        "file": "/market/kling/v4-5-preview-image-to-video.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "Kling 4.5 Preview Text To Video",
+        "url": "https://docs.kie.ai/market/kling/v4-5-preview-text-to-video.md",
+        "file": "/market/kling/v4-5-preview-text-to-video.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
         "title": "Kling 4.0 Flash Keyframe To Video",
         "url": "https://docs.kie.ai/market/kling/v4-flash-keyframe-to-video.md",
         "file": "/market/kling/v4-flash-keyframe-to-video.md"
@@ -4659,6 +4925,13 @@
         "title": "MiniMax H3 Text-to-Image",
         "url": "https://docs.kie.ai/market/minimax-h3/text-to-image.md",
         "file": "/market/minimax-h3/text-to-image.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "Muse Video 2.0",
+        "url": "https://docs.kie.ai/market/muse/video-2-0.md",
+        "file": "/market/muse/video-2-0.md"
       },
       {
         "method": "",
@@ -4736,6 +5009,27 @@
         "title": "PixVerse V6 Max Text-to-Video",
         "url": "https://docs.kie.ai/market/pixverse/v6-max-text-to-video.md",
         "file": "/market/pixverse/v6-max-text-to-video.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "PixVerse V7 Image-to-Video",
+        "url": "https://docs.kie.ai/market/pixverse/v7-image-to-video.md",
+        "file": "/market/pixverse/v7-image-to-video.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "PixVerse V7 Fusion / Reference-to-Video",
+        "url": "https://docs.kie.ai/market/pixverse/v7-reference-to-video.md",
+        "file": "/market/pixverse/v7-reference-to-video.md"
+      },
+      {
+        "method": "",
+        "path": "/api/callback",
+        "title": "PixVerse V7 Text-to-Video",
+        "url": "https://docs.kie.ai/market/pixverse/v7-text-to-video.md",
+        "file": "/market/pixverse/v7-text-to-video.md"
       },
       {
         "method": "",
@@ -5372,6 +5666,20 @@
       {
         "method": "POST",
         "path": "/api/v1/jobs/createTask",
+        "title": "Seed3D 3.0 Image to 3D",
+        "url": "https://docs.kie.ai/market/bytedance/seed3d-3-0-image-to-3d.md",
+        "file": "/market/bytedance/seed3d-3-0-image-to-3d.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "Seed3D 3.0 Mesh to Texture",
+        "url": "https://docs.kie.ai/market/bytedance/seed3d-3-0-mesh-to-texture.md",
+        "file": "/market/bytedance/seed3d-3-0-mesh-to-texture.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
         "title": "Bytedance Seedance 2.5 Draft",
         "url": "https://docs.kie.ai/market/bytedance/seedance-2-5-draft.md",
         "file": "/market/bytedance/seedance-2-5-draft.md"
@@ -5389,6 +5697,13 @@
         "title": "Bytedance Seedance 2.5",
         "url": "https://docs.kie.ai/market/bytedance/seedance-2-5.md",
         "file": "/market/bytedance/seedance-2-5.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "Bytedance Seedance 2.6",
+        "url": "https://docs.kie.ai/market/bytedance/seedance-2-6.md",
+        "file": "/market/bytedance/seedance-2-6.md"
       },
       {
         "method": "POST",
@@ -5620,6 +5935,20 @@
         "title": "Google - Nano Banana 3 Layer Decomposition",
         "url": "https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md",
         "file": "/market/google/nano-banana-3-layer-decomposition.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "Google - Nano Banana 3 Segment",
+        "url": "https://docs.kie.ai/market/google/nano-banana-3-segment.md",
+        "file": "/market/google/nano-banana-3-segment.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "Google - Nano Banana 3 Upscale",
+        "url": "https://docs.kie.ai/market/google/nano-banana-3-upscale.md",
+        "file": "/market/google/nano-banana-3-upscale.md"
       },
       {
         "method": "POST",
@@ -5988,6 +6317,20 @@
       {
         "method": "POST",
         "path": "/api/v1/jobs/createTask",
+        "title": "Ideogram 4.6 Dev Edit",
+        "url": "https://docs.kie.ai/market/ideogram/v4-6-dev-edit.md",
+        "file": "/market/ideogram/v4-6-dev-edit.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "Ideogram 4.6 Dev Text to Image",
+        "url": "https://docs.kie.ai/market/ideogram/v4-6-dev-text-to-image.md",
+        "file": "/market/ideogram/v4-6-dev-text-to-image.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
         "title": "Infinitalk - From Audio",
         "url": "https://docs.kie.ai/market/infinitalk/from-audio.md",
         "file": "/market/infinitalk/from-audio.md"
@@ -6163,6 +6506,20 @@
       {
         "method": "POST",
         "path": "/api/v1/jobs/createTask",
+        "title": "Kling 4.5 Preview Image To Video",
+        "url": "https://docs.kie.ai/market/kling/v4-5-preview-image-to-video.md",
+        "file": "/market/kling/v4-5-preview-image-to-video.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "Kling 4.5 Preview Text To Video",
+        "url": "https://docs.kie.ai/market/kling/v4-5-preview-text-to-video.md",
+        "file": "/market/kling/v4-5-preview-text-to-video.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
         "title": "Kling 4.0 Flash Keyframe To Video",
         "url": "https://docs.kie.ai/market/kling/v4-flash-keyframe-to-video.md",
         "file": "/market/kling/v4-flash-keyframe-to-video.md"
@@ -6268,6 +6625,13 @@
       {
         "method": "POST",
         "path": "/api/v1/jobs/createTask",
+        "title": "Muse Video 2.0",
+        "url": "https://docs.kie.ai/market/muse/video-2-0.md",
+        "file": "/market/muse/video-2-0.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
         "title": "Nemotron 3.5 Transcribe",
         "url": "https://docs.kie.ai/market/nvidia/nemotron-3-5-transcribe.md",
         "file": "/market/nvidia/nemotron-3-5-transcribe.md"
@@ -6348,6 +6712,27 @@
         "title": "PixVerse V6 Max Text-to-Video",
         "url": "https://docs.kie.ai/market/pixverse/v6-max-text-to-video.md",
         "file": "/market/pixverse/v6-max-text-to-video.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "PixVerse V7 Image-to-Video",
+        "url": "https://docs.kie.ai/market/pixverse/v7-image-to-video.md",
+        "file": "/market/pixverse/v7-image-to-video.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "PixVerse V7 Fusion / Reference-to-Video",
+        "url": "https://docs.kie.ai/market/pixverse/v7-reference-to-video.md",
+        "file": "/market/pixverse/v7-reference-to-video.md"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/createTask",
+        "title": "PixVerse V7 Text-to-Video",
+        "url": "https://docs.kie.ai/market/pixverse/v7-text-to-video.md",
+        "file": "/market/pixverse/v7-text-to-video.md"
       },
       {
         "method": "POST",
@@ -6984,6 +7369,20 @@
       {
         "method": "",
         "path": "/api/v1/jobs/recordInfo",
+        "title": "Ideogram 4.6 Dev Edit",
+        "url": "https://docs.kie.ai/market/ideogram/v4-6-dev-edit.md",
+        "file": "/market/ideogram/v4-6-dev-edit.md"
+      },
+      {
+        "method": "",
+        "path": "/api/v1/jobs/recordInfo",
+        "title": "Ideogram 4.6 Dev Text to Image",
+        "url": "https://docs.kie.ai/market/ideogram/v4-6-dev-text-to-image.md",
+        "file": "/market/ideogram/v4-6-dev-text-to-image.md"
+      },
+      {
+        "method": "",
+        "path": "/api/v1/jobs/recordInfo",
         "title": "Market",
         "url": "https://docs.kie.ai/market/quickstart.md",
         "file": "/market/quickstart.md"
@@ -7323,6 +7722,13 @@
         "title": "GPT 6.2 Sol",
         "url": "https://docs.kie.ai/market/chat/gpt-6-2-sol.md",
         "file": "/market/chat/gpt-6-2-sol.md"
+      },
+      {
+        "method": "POST",
+        "path": "/codex/v1/responses",
+        "title": "GPT 6.3 Astra",
+        "url": "https://docs.kie.ai/market/chat/gpt-6-3-astra.md",
+        "file": "/market/chat/gpt-6-3-astra.md"
       },
       {
         "method": "POST",

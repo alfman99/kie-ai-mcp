@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.4.0 - 2026-12-21
+
+- **Official KIE catalog refresh:** Refresh 345 official pages, 308 OpenAPI operations, and 245 Market models (up from 230 in 1.3.0) with zero failures.
+  - Added on 2026-12-21: `bytedance/seedance-2-6`, `bytedance/seed3d-3-0-image-to-3d`, `bytedance/seed3d-3-0-mesh-to-texture`, `ideogram/v4-6-dev-edit`, `ideogram/v4-6-dev-text-to-image`, `kling-4.5-preview/image-to-video`, `kling-4.5-preview/text-to-video`, `muse/video-2-0`, `nano-banana-3-segment`, `nano-banana-3-upscale`, `pixverse-v7/image-to-video`, `pixverse-v7/reference-to-video`, `pixverse-v7/text-to-video`, and the `POST /codex/v1/responses` GPT 6.3 Astra endpoint.
+  - Added on 2026-12-09: `nano-banana-3` and `nano-banana-3-layer-decomposition`.
+  - Updated schemas include optional `mask_url`, `output_format`, and `video_url` on `nano-banana-3`, `aspect_ratio`/`layer_prompts`/`num_layers` on `nano-banana-3-layer-decomposition`, `dynamic_range` on `happywan/video-prime`, and `max_mode`/`model` additions across `ai-music-api/*`.
+- **Seedance 2.6 in `kie_create_video`:** Add `bytedance/seedance-2-6` with 720p/1080p/4k resolution, `mp4`/`mov` output, `adaptive` aspect ratio, 4–30s or `-1` auto duration bounds, and mutual-exclusion checks for first/last frames vs multimodal references. Pass `omni_reference_task_type`, `return_last_frame`, `web_search`, and `nsfw_checker` through `additionalInput`.
+- **Nano Banana 3 in `kie_create_image`:** Route `nano-banana-3` directly through `kie_create_image` (reference images mapped to `image_input`) and list both Nano Banana 3 and Seedance 2.6 in tool descriptions and the creator guide.
+- **Optional Sentry error tracking:** Wire `@sentry/node` (disabled unless `SENTRY_DSN` is set) with header redaction, `sendDefaultPii: false`, and flush on shutdown.
+- **Docs sync fix:** Send `Accept: */*` in `scripts/kie-docs.ts` so `docs.kie.ai` serves cached Markdown consistently instead of returning an HTML shell on pages such as `common-api/download-url.md`.
+- **Dependencies:** Bump `fast-uri` to 3.1.9 (#13) and `body-parser` to 2.4.0 (#14).
+
 ## 1.3.0 - 2026-12-07
 
 - **Security and dependencies:** Update `@modelcontextprotocol/sdk` to 1.32.2, `zod` to 4.6.7, `yaml` to 2.9.1, and `vitest` to 4.1.12. This clears all 12 reported npm audit vulnerabilities. Raise the declared Node engine floor to `>=20.19.0` to match the updated runtime and toolchain.
