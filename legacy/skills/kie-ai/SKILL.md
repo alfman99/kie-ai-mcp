@@ -1,5 +1,6 @@
 ---
 name: kie-ai
+disable-model-invocation: true
 description: Operate, install, diagnose, update, or use the local KIE.AI MCP server from an agent. Use when asked to create KIE media, upload local or remote media through KIE, inspect KIE models or endpoints, verify the MCP connection, refresh catalogs from official KIE documentation, or cleanly initialize and shut down a KIE MCP session.
 ---
 

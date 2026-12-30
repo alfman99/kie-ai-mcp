@@ -1,5 +1,8 @@
 # KIE.AI MCP setup for Claude, Codex, Cursor, and VS Code
 
+> These instructions cover the archived MCP release. For agents with a terminal, use the
+> [direct API guide](KIE_DIRECT_API.md). Availability of the legacy hosted relay is not guaranteed.
+
 Get a key from [kie.ai/api-key](https://kie.ai/api-key). Choose a hosted connection or a local
 installation. Both use your own KIE credits.
 

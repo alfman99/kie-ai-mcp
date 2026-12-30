@@ -1,69 +1,51 @@
-# KIE.AI MCP: image, video, and voice generation
+# KIE.AI MCP
 
-An open-source [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for
-Claude Code, Codex, Cursor, and VS Code. Create images, videos, and voiceovers with your
-[KIE.ai](https://kie.ai) account.
-Use models such as Seedream, GPT Image, Seedance, Wan, Veo, and ElevenLabs.
+**Archived · [v1.4.1](https://github.com/alfman99/kie-ai-mcp/releases/tag/v1.4.1) is the final release.**
+This independent MCP server connected desktop apps and coding agents to Kie's image, video and
+speech models. The source and release files remain available under the [MIT license](LICENSE).
+There are no planned catalog refreshes, fixes or security updates.
 
-The software is free and open source. You pay KIE for generations through your own account.
-This is an independent project, not an official KIE.ai product.
+**[Use the Kie API directly from your agent →](docs/KIE_DIRECT_API.md)**
 
-## Connect to the hosted server
+## Why I switched
 
-Get your key at [kie.ai/api-key](https://kie.ai/api-key), then add a remote MCP server in your app:
+My coding agent already has a terminal and can make HTTPS requests. Maintaining a second copy
+of Kie's model catalog became the most fragile part of the workflow. For example, Kie added
+word timestamps to [ElevenLabs Turbo 2.5](https://docs.kie.ai/market/elevenlabs/text-to-speech-turbo-2-5.md).
+The validator in this release rejects `timestamps` because that field is missing from its
+[December 21 snapshot](src/data/docs_manifest.json).
 
-| Setting | Value |
-| --- | --- |
-| Name | `kie-ai` |
-| Transport | Streamable HTTP |
-| URL | `https://kie-mcp.alfredomanresa.com/mcp` |
-| `Authorization` | `Bearer YOUR_KIE_API_KEY` |
+I now ask Kie for the available models and the selected model's schema before every job.
+That lets the agent discover new parameters without waiting for a release of this server.
+The same user-level API key works across projects. There is no MCP process to register or
+restart, and requests go straight to Kie without a hosted relay.
 
-Use the app's key field or private configuration. Keep your key out of chats and Git.
+The local MCP server also calls Kie directly. Its typed tools, batching and progress reporting
+can still help clients that lack terminal access. The trade-off with this implementation is
+that its built-in model lists and validation rules are frozen.
 
-[App-by-app setup](docs/INSTALL_OTHER_APPS.md#remote-setup) covers Claude Code, Codex, Cursor,
-and VS Code. The [connection page](https://kie-mcp.alfredomanresa.com) also has setup examples.
+## Try it without generating anything
 
-The hosted server forwards your key and requests to KIE. Use a local installation if you want
-requests to go directly from your computer to KIE.
+Give your agent access to `KIE_API_KEY` through your environment or secret manager, then ask it
+to do the following.
 
-## Make your first image
+> Use the Kie API directly. Search the live catalog for an image model, get its schema and
+> show me the price and the request you would use for a square photo of a ceramic mug.
+> Only make GET requests. Do not upload files, generate media or print the key.
 
-Start a new chat after connecting and ask:
+The [migration guide](docs/KIE_DIRECT_API.md) includes a runnable read-only example,
+the official API endpoints, and instructions for resuming a task without paying twice.
+Kie also provides [agent skills](https://docs.kie.ai/ai-agent/what-can-do) and a
+[standalone CLI](https://kie.ai/cli).
 
-> Use Seedream 5.5 to create a square photo of a red ceramic mug on a wooden table in morning light.
+## Existing installations
 
-The agent submits the request and returns an image link. This uses your KIE credits.
+Keep any outstanding task IDs before disconnecting. Removing the MCP server does not cancel
+a task already running at Kie. Check [your Kie logs](https://kie.ai/logs) before resubmitting
+if you lost the response. Availability of the legacy hosted service is not guaranteed.
 
-You can also ask for a video or voiceover:
+- [Final extension and checksum](https://github.com/alfman99/kie-ai-mcp/releases/tag/v1.4.1)
+- [Legacy setup and documentation](docs/README.md)
+- [Release history](CHANGELOG.md) and [key handling](SECURITY.md)
 
-> Use Seedance 2.5 to create a five-second video of waves reaching a sandy beach, at 720p in 16:9.
-
-> Read this in a calm voice: “Your order is ready for collection.”
-
-For edits, provide a reference image URL and describe the change. Videos can take several minutes.
-Keep the task ID and ask the agent to check it again rather than submit the same request twice.
-See the [creator guide](docs/CREATOR_GUIDE.md) for models, references, and costs.
-
-## Run it locally
-
-- Claude Desktop: [download the extension](https://github.com/alfman99/kie-ai-mcp/releases/latest/download/kie-ai-mcp.mcpb)
-  and follow the [installation steps](docs/INSTALL_OTHER_APPS.md#claude).
-- Other apps: [build from source](docs/INSTALL_OTHER_APPS.md#one-time-source-setup) with Node.js 20.19 or newer.
-
-Local installations can upload files from a folder you select. The hosted server cannot read your disk.
-Check [client compatibility](docs/CLIENT_COMPATIBILITY.md) before connecting a web chat app.
-
-## More help
-
-- [Documentation index](docs/README.md): choose a guide for your task.
-- [Setup and troubleshooting](docs/INSTALL_OTHER_APPS.md#troubleshooting)
-- [Technical reference](docs/TECHNICAL_REFERENCE.md) and [local process](docs/HOW_IT_RUNS.md)
-- [Host your own server](docs/REMOTE_SERVER.md)
-- [Contribute](CONTRIBUTING.md), [security](SECURITY.md), and [changes](CHANGELOG.md)
-- [Model catalog](src/data/MARKET_MODEL_REGISTRY.md) and [official KIE documentation](https://docs.kie.ai/)
-
-For server bugs, [open an issue](https://github.com/alfman99/kie-ai-mcp/issues).
-For account or billing questions, contact KIE. Keep keys and private media out of public reports.
-
-[MIT license](LICENSE).
+This was a community project. For billing and service questions, contact [Kie](https://kie.ai).

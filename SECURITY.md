@@ -17,7 +17,7 @@ adds a separate access gate. Keep these headers and tokens out of proxy logs.
 
 ## Reporting Issues
 
-For security-sensitive reports, avoid posting live secrets or private media URLs in public issues. Open a minimal GitHub issue describing the affected area, or contact the repository owner through GitHub.
+This repository is archived and will receive no further security updates. For a maintained fork, use its private reporting channel. Keep live secrets and private media URLs out of reports. Rotate any exposed API key with Kie.
 
 ## Claude Desktop extension
 

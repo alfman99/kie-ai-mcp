@@ -301,7 +301,7 @@ npm run docs:update
 
 `docs:check` is read-only and exits non-zero when official drift exists. `docs:update` writes generated artifacts in `src/data/` transactionally.
 
-The installed `$kie-ai` skill in `.agents/skills/kie-ai` provides `check` and `update` workflows. Its updater runs the full validation suite and restores the previous snapshot if validation fails.
+The [legacy MCP skill](../legacy/skills/kie-ai/SKILL.md) contains the original `check` and `update` workflows for forks. It lives outside the agent discovery directory so opening this checkout will not override a personal Kie skill. For new agent projects, see [direct API access](KIE_DIRECT_API.md).
 
 ## Validation
 

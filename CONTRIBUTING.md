@@ -1,6 +1,7 @@
 # Contribute to KIE.AI MCP
 
-Thanks for improving this KIE.AI MCP server.
+This repository is archived. These development instructions are for people maintaining a fork.
+For a new agent integration, start with [the direct API guide](docs/KIE_DIRECT_API.md).
 
 For setup help, use the [documentation index](docs/README.md). For a code change, build the
 repository and run the checks below. Describe the problem and how your change fixes it in the pull request.

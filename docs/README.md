@@ -1,7 +1,7 @@
 # KIE.AI MCP documentation
 
-Use KIE image generation, video generation, and text-to-speech tools in your AI app.
-Choose a guide below. If this is your first visit, start with the [project README](../README.md).
+For a coding agent with terminal access, start with [the direct Kie API guide](KIE_DIRECT_API.md).
+The guides below document the final MCP release, v1.4.1. Model names, availability and pricing can change.
 
 ## Connect and create
 
@@ -39,5 +39,4 @@ Model and API schemas come from [KIE's official documentation](https://docs.kie.
 The [snapshot manifest](../src/data/docs_manifest.json) records the source, update time, hashes,
 and failure count. Client setup guides link to the relevant vendor documentation.
 
-For project bugs, [open a GitHub issue](https://github.com/alfman99/kie-ai-mcp/issues).
-Contact KIE for account, billing, or model-service questions. Keep keys and private media out of reports.
+This project is archived. Contact KIE for account, billing, or model-service questions. Keep keys and private media out of reports.

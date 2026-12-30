@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.1 - 2026-12-30
+
+Final MCP release. Coding agents with terminal access can [use the Kie API directly](docs/KIE_DIRECT_API.md).
+
+- Moved the MCP skill to `legacy/skills/kie-ai` so this checkout no longer shadows a user's Kie workflow.
+- Updated the locked Hono dependency from 4.13.23 to 4.13.28 ([#19](https://github.com/alfman99/kie-ai-mcp/pull/19)).
+- Preserved the MCP tools, server entry points and December 21 catalog for existing clients. Check Kie for current model availability and prices.
+
 ## 1.4.0 - 2026-12-21
 
 - **Official KIE catalog refresh:** Refresh 345 official pages, 308 OpenAPI operations, and 245 Market models (up from 230 in 1.3.0) with zero failures.

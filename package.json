@@ -1,6 +1,6 @@
 {
   "name": "kie-ai-mcp",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Open-source KIE.ai MCP server for AI image, video, and voice generation in Claude Code, Codex, Cursor, and VS Code.",
   "type": "module",
   "license": "MIT",
@@ -42,7 +42,7 @@
     "LICENSE",
     "CHANGELOG.md",
     "docs",
-    ".agents/skills/kie-ai"
+    "legacy/skills/kie-ai"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
